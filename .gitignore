@@ -24,3 +24,6 @@ renders/
 # ---- v2 build outputs that must be regenerated, not committed --------------------------
 data/v2.0.0/cache/*.stl
 data/v2.0.0/native_results.jsonl.tmp
+
+# v2 reproduction builds
+build/

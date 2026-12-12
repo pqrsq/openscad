@@ -16,7 +16,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -24,9 +26,43 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "audit/scripts"))
 import lib_data as L  # noqa: E402  (shared parser/normaliser from Task 1)
 
-VERSION = "2.0.0"
-DATA = REPO / "data/v2.0.0"
+# --- versioning -------------------------------------------------------------------------
+# Every published version is immutable.  `make v2` refuses to write into a directory whose
+# manifest is already committed (see guard_frozen); a change means a new version directory.
+#   VERSION=2.0.1 make v2        -> writes data/v2.0.1/
+#   V2_SCRATCH=1 make v2         -> writes build/v<ver>-repro/ and compares (gate G9(i))
+VERSION = os.environ.get("VERSION", "2.0.0")
+SCRATCH = os.environ.get("V2_SCRATCH") == "1"
+# owner sign-off switch: promote torx rows whose native verdict is COMPILED+valid (never automatic)
+ACCEPT_NATIVE = os.environ.get("V2_ACCEPT_NATIVE") == "1"
+DATA = (REPO / "build" / f"v{VERSION}-repro") if SCRATCH else (REPO / "data" / f"v{VERSION}")
+# SELF = the directory this version owns (whether or not it exists yet).  PUBLISHED = the newest
+# directory that actually carries a manifest, i.e. the only place inputs may be read from: for
+# VERSION=2.0.0 that is itself, for VERSION=2.0.1 it is data/v2.0.0.  Keeping them apart is what
+# lets a bump inherit the frozen schema/cache/native verdicts without ever writing to them.
+SELF = REPO / "data" / f"v{VERSION}"
+def _published_dir() -> Path:
+    """Newest data/v*/ holding a *committed* manifest.  An uncommitted half-built version is not
+    published, so it can never become the source of another version's inputs."""
+    cands = sorted(p for p in (REPO / "data").glob("v*/manifest.sha256")) if (REPO / "data").exists() else []
+    try:
+        tracked = set(subprocess.run(["git", "ls-files", "data"], cwd=REPO, capture_output=True,
+                                     text=True).stdout.split())
+    except Exception:  # noqa: BLE001 - git absent: any manifest counts
+        tracked = {str(p.relative_to(REPO)) for p in cands}
+    ok = [p for p in cands if str(p.relative_to(REPO)) in tracked]
+    return ok[-1].parent if ok else SELF
+
+
+PUBLISHED = _published_dir()
 CACHE = DATA / "cache"
+
+# older version directories whose cache may be reused as *input* (never written)
+CACHE_FALLBACK = sorted({p for p in (REPO / "data").glob("v*/cache")}) if (REPO / "data").exists() else []
+
+NATIVE_RESULTS_KEYS = ("id", "openscad_version", "openscad_build", "openscad_build_sha256",
+                       "bosl2_commit", "backend", "flags", "wasm_reference", "verdict",
+                       "geometry_verdict", "stderr_tail")
 
 # --- environment pins -------------------------------------------------------------------
 # Any change here invalidates every cached verdict, by construction (see cache_key()).
@@ -69,19 +105,74 @@ def uid_of(code: str) -> str:
     return L.sha256(L.normalize_code(code))[:16]
 
 
-def cache_key(code: str, backend: str) -> str:
-    """Compile-cache key.  Includes everything that can change a verdict."""
-    parts = [L.sha256(L.normalize_code(code)), NORM_VERSION, BOSL2_COMMIT, OPENSCAD_BUILD,
+def cache_key(code: str, backend: str, build: str | None = None) -> str:
+    """Compile-cache key.  Includes everything that can change a verdict.
+
+    `build` lets a native-CLI verdict carry its own toolchain identity instead of the WASM one;
+    a native verdict keyed to the WASM build would be a lie about what produced it.
+    """
+    parts = [L.sha256(L.normalize_code(code)), NORM_VERSION, BOSL2_COMMIT, build or OPENSCAD_BUILD,
              backend, RENDER_FLAGS]
     return sha256("|".join(parts))[:32]
 
 
-def cache_parts(backend: str) -> dict:
+def is_frozen() -> bool:
+    """True when this version's manifest exists and is committed (i.e. the version is published)."""
+    manifest = SELF / "manifest.sha256"
+    if not manifest.exists():
+        return False
+    try:
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(manifest.relative_to(REPO))],
+                                 cwd=REPO, capture_output=True, text=True)
+        return tracked.returncode == 0
+    except Exception:  # noqa: BLE001 - git absent: be conservative
+        return True
+
+
+def guard_frozen() -> None:
+    """Refuse to overwrite a published version.  Enforced in code, not in prose."""
+    manifest = SELF / "manifest.sha256"
+    if SCRATCH or not manifest.exists():
+        return
+    try:
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(manifest.relative_to(REPO))],
+                                 cwd=REPO, capture_output=True, text=True)
+        committed = tracked.returncode == 0
+    except Exception:  # noqa: BLE001 - git absent: be conservative and treat a manifest as frozen
+        committed = True
+    if committed:
+        sys.exit(
+            f"REFUSING TO WRITE: data/v{VERSION}/ is frozen (manifest.sha256 is committed).\n"
+            f"\n"
+            f"  A change to the corpus means a NEW version:\n"
+            f"      make v2 VERSION=2.0.1        (writes data/v2.0.1/, leaves v{VERSION} untouched)\n"
+            f"\n"
+            f"  To prove reproducibility without mutating anything:\n"
+            f"      make v2-reproduce            (builds into build/v{VERSION}-repro/ and diffs the hashes)\n"
+            f"\n"
+            f"  Then: bump VERSION in scripts/v2/v2_lib.py defaults only when you publish v2.0.1,\n"
+            f"        and add a docs/DATASET_CHANGELOG.md entry with the exact deltas."
+        )
+
+
+def cache_parts(backend: str, build: str | None = None) -> dict:
     return {"normalization": NORM_VERSION, "bosl2_commit": BOSL2_COMMIT,
-            "openscad_build": OPENSCAD_BUILD, "backend": backend, "render_flags": RENDER_FLAGS}
+            "openscad_build": build or OPENSCAD_BUILD, "backend": backend, "render_flags": RENDER_FLAGS}
 
 
 # --- verdict artefacts produced by Task 1 (and by the Task-2 CGAL retest) ----------------
+def cache_file(name: str) -> Path:
+    """Cache artefact for this version, falling back to an earlier version's copy (read-only)."""
+    p = CACHE / name
+    if p.exists():
+        return p
+    for d in CACHE_FALLBACK:
+        q = d / name
+        if q.exists():
+            return q
+    return p
+
+
 def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -95,7 +186,7 @@ def verdicts() -> dict[str, dict]:
         out.setdefault(row["uid"], {})["compile"] = row
     for row in load_jsonl(REPO / "audit/geometry_results.jsonl"):
         out.setdefault(row["uid"], {})["geometry"] = row
-    for row in load_jsonl(CACHE / "cgal_retest.jsonl"):
+    for row in load_jsonl(cache_file("cgal_retest.jsonl")):
         out.setdefault(row["uid"], {})["cgal"] = row
     return out
 

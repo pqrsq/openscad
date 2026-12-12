@@ -1,9 +1,25 @@
 name: native-compile (torx pending rows)
 
-# The 236 torx rows in data/v2.0.0/pending_native.jsonl cannot be judged by the WASM build
-# (audit/torx_probe.json: 354 attempts, 0 successes).  This job runs the same programs through a
-# native OpenSCAD and uploads the verdicts, so the owner can reintegrate passes and quarantine
-# failures with a recorded reason instead of guessing.
+# WHY THIS JOB EXISTS
+#   The 236 torx programs in data/v2.0.0/pending_native.jsonl crash the WebAssembly build of
+#   OpenSCAD deterministically (audit/torx_probe.json: 354 attempts, 0 successes).  A crash is not
+#   a verdict, so those rows are neither broken nor acquitted -- they wait for a *native* build.
+#
+# TRIGGERING -- READ THIS
+#   `workflow_dispatch` only appears for workflows present on the DEFAULT branch.  On a feature
+#   branch use the push trigger below (touch data/v2.0.0/pending_native.jsonl or this file), or run
+#   scripts/native_retest.sh locally.  Do not expect a "Run workflow" button on a non-default branch.
+#
+# TOOLCHAIN PIN -- READ THIS TOO
+#   The corpus is pinned to OpenSCAD 2025.01.19 (WASM, openscad-wasm-prebuilt 1.2.0) + BOSL2
+#   2.0.791.  There is **no official 2025.01 AppImage**: the project's release list is
+#   2026.11-RC0, 2021.01, 2019.05, ... (checked 2026-12-12 via the GitHub API), because 2025.01.19
+#   is a development snapshot.  apt's `openscad` on ubuntu-latest is 2021.01 and is *not* an
+#   acceptable substitute -- it predates the pinned BOSL2 and the Manifold backend.
+#   So this job pins the newest official AppImage (digest-verified) and records BOTH toolchain
+#   identities in every row.  Override OSCAD_APPIMAGE_URL / OSCAD_APPIMAGE_SHA256 to pin a nightly
+#   that matches the WASM snapshot more closely.  Any disagreement between native and WASM is
+#   recorded as DIVERGENT_BACKEND and escalated -- it is never auto-quarantined.
 
 on:
   workflow_dispatch:
@@ -15,8 +31,15 @@ on:
   push:
     paths:
       - "data/v2.0.0/pending_native.jsonl"
+      - "data/v2.0.0/native_results.jsonl"
       - "scripts/native_retest.sh"
       - "third_party/BOSL2/**"
+      - ".github/workflows/native-compile.yml"
+
+env:
+  OSCAD_APPIMAGE_URL: https://github.com/openscad/openscad/releases/download/openscad-2026.11-RC0/OpenSCAD-2026.11-RC0-x86_64.AppImage
+  OSCAD_APPIMAGE_SHA256: 78c2050aedcf52cca0186151cdcda1118a771491e3bec934b3172d0b03a9de96
+  BOSL2_COMMIT: 8158a70535ac09fd6d84235a168610f941e10217
 
 jobs:
   native:
@@ -25,26 +48,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: install native OpenSCAD
+      - name: verify BOSL2 pin before trusting any verdict
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends openscad
-          openscad --version
+          test -f third_party/BOSL2/version.scad || { echo "third_party/BOSL2 missing"; exit 1; }
+          grep -q "BOSL_VERSION = \[2,0,791\]" third_party/BOSL2/version.scad \
+            || { echo "BOSL2 version is not the pinned 2.0.791"; exit 1; }
+          echo "BOSL2 pin ok: $BOSL2_COMMIT (2.0.791)"
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      - name: install the pinned geometry stack (trimesh) for the STL probe
+        run: pip install -r requirements.txt
+
+      - name: install pinned native OpenSCAD (AppImage, digest-verified)
+        run: ./scripts/native_retest.sh --install-only
+
       - name: retest torx rows on the native CLI
-        run: ./scripts/native_retest.sh --limit "${{ github.event.inputs.limit || 0 }}"
+        run: ./scripts/native_retest.sh --limit "${{ github.event.inputs.limit || 0 }}" --no-install
 
       - name: summary
         run: |
           python3 - <<'PY'
           import json, collections
           rows = [json.loads(l) for l in open("data/v2.0.0/native_results.jsonl")]
-          print(len(rows), "rows,", sum(r["ok"] for r in rows), "compiled")
-          print(collections.Counter(r["backend"] for r in rows))
+          print(len(rows), "rows,", sum(r["verdict"] == "COMPILED" for r in rows), "compiled")
+          print("toolchain:", rows[0]["openscad_version"] if rows else "-")
+          print("backend flags:", collections.Counter(r["backend"] for r in rows))
+          print("verdicts:", collections.Counter(r["verdict"] for r in rows))
           PY
 
       - uses: actions/upload-artifact@v4

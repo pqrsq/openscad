@@ -1,4 +1,16 @@
-"""Build data/v2.0.0/dataset.jsonl from the three sources, with per-record dispositions.
+"""Build data/v<VER>/dataset.jsonl from the three sources, with per-record dispositions.
+
+VERSIONING POLICY -- ENFORCED HERE, NOT JUST DOCUMENTED
+    A published version is immutable: once data/v<X.Y.Z>/manifest.sha256 is committed, nothing may
+    rewrite that directory.  guard_frozen() (v2_lib) raises before this script touches the
+    filesystem, so `make v2` on a frozen version fails with instructions instead of silently
+    regenerating a dataset that other people already hold hashes for.  Any change -- torx
+    reintegration, a corrected verdict, a new split -- is `make v2 VERSION=<next>`: a new directory,
+    a new manifest, an entry in docs/DATASET_CHANGELOG.md.  Reproducibility is checked without
+    publishing: `make v2-reproduce` builds into build/v<VER>-repro/ and diffs the manifest.
+
+    The schema is inherited from the newest published version (bootstrap_version) so a bump cannot
+    silently fork the schema; if a bump needs new schema fields, edit the inherited copy and log it.
 
 This step *selects and annotates*; it does not rewrite code or prompts.  Task 1 found no
 defensible repair that would not change the task itself (an M2 cheese-head with a phillips drive
@@ -79,9 +91,146 @@ def disposition(rec, verd: dict, source: str, dup_of: str | None) -> tuple[str, 
     return ("include", backend, f"compiled and geometry-valid under {backend}", transforms)
 
 
+def native_index() -> dict[str, dict]:
+    """Native-CLI verdicts for the torx rows, if the owner has run native_retest.sh.
+
+    Each row must carry its own toolchain identity (OpenSCAD version + build hash, BOSL2 commit,
+    backend flag, WASM reference).  A native verdict without that metadata is ignored: an
+    unpinned verdict cannot be compared with a pinned one.
+    """
+    path = V.DATA / "native_results.jsonl"
+    if not path.exists():
+        path = V.PUBLISHED / "native_results.jsonl"
+    if not path.exists():
+        return {}
+    out, rejected = {}, 0
+    for row in V.load_jsonl(path):
+        missing = [k for k in ("id", "openscad_version", "openscad_build", "bosl2_commit", "backend")
+                   if not row.get(k)]
+        if missing or row.get("bosl2_commit") != V.BOSL2_COMMIT:
+            rejected += 1
+            continue
+        out[row["id"]] = row
+    if rejected:
+        print(f"native_results: {rejected} rows ignored (missing metadata or BOSL2 pin mismatch)")
+    return out
+
+
+def native_disposition(rec, comp: dict, nv: dict) -> tuple[str, str, str]:
+    """WASM crashed; what does the native build say?  Never auto-quarantine a disagreement."""
+    wasm = {"verdict": "TOOLCHAIN_CRASH", "error_class": comp.get("error_class"),
+            "openscad_build": V.OPENSCAD_BUILD}
+    native = {"verdict": nv.get("verdict"), "geometry": nv.get("geometry_verdict"),
+              "openscad_version": nv.get("openscad_version"), "openscad_build": nv.get("openscad_build"),
+              "backend": nv.get("backend"), "flags": nv.get("flags"),
+              "stderr_tail": (nv.get("stderr_tail") or "")[-200:]}
+    native_ok = nv.get("verdict") == "COMPILED" and nv.get("geometry_verdict") == "VALID"
+    if native_ok and not nv.get("bbox_extents"):
+        # no STL measurement -> the analytic parameter gate (G4) cannot run -> not admissible
+        return ("divergent", "DIVERGENT_BACKEND",
+                f"native compiles it but emitted no geometry measurements, so the prompt cannot be "
+                f"checked (re-run scripts/native_retest.sh with trimesh installed); escalated to owner")
+    if native_ok and V.ACCEPT_NATIVE:
+        return ("include_native", "native",
+                f"native {nv.get('openscad_version')} compiles it; WASM crashed (owner-accepted)")
+    if native_ok:
+        return ("divergent", "DIVERGENT_BACKEND",
+                f"toolchains disagree: {wasm['verdict']} under {V.OPENSCAD_BUILD}, "
+                f"{native['verdict']} under native {nv.get('openscad_version')}; escalated to owner")
+    if V.ACCEPT_NATIVE:
+        return ("quarantine", "DEFECT_UNSUPPORTED_SPEC",
+                f"native and WASM both fail: native verdict {nv.get('verdict')} "
+                f"({(nv.get('stderr_tail') or '')[-120:].strip()})")
+    return ("divergent", "DIVERGENT_BACKEND",
+            f"toolchains disagree in mechanism: WASM crashed, native failed with "
+            f"{nv.get('verdict')}; escalated to owner")
+
+
+def bootstrap_version(has_native: bool = False) -> None:
+    """A new version directory inherits the schema of the latest published one.
+
+    The schema is versioned content, so it is copied rather than imported: v2.0.1 may legitimately
+    add fields, and that edit has to be visible in the diff instead of happening silently in code.
+    """
+    DATA.mkdir(parents=True, exist_ok=True)
+    target = DATA / "schema.json"
+    if target.exists():
+        return
+    candidates = sorted((V.REPO / "data").glob("v*/schema.json"))
+    if not candidates:
+        raise SystemExit(f"no schema to inherit for v{V.VERSION} and none published; create {target} first")
+    src = candidates[-1]
+    target.write_bytes(src.read_bytes())
+    print(f"schema inherited from {src.relative_to(V.REPO)} -> {target.relative_to(V.REPO)} "
+          f"(review it: schema changes belong in the changelog)")
+    if has_native:
+        schema = json.loads(target.read_text(encoding="utf-8"))
+        vprops = schema["properties"]["validation"]["properties"]
+        vp = schema["properties"]["validation"]["properties"]
+        st = vp["compile"]["properties"]["status"]
+        if "TOOLING_CRASH" not in st.get("enum", []):
+            # a native-admitted row keeps the truthful WASM status (the WASM build crashed); the
+            # general rule "every row COMPILED" is re-imposed below for every non-native backend,
+            # so the gate does not get weaker, it gets two branches.
+            st.setdefault("enum", []).append("TOOLING_CRASH")
+            st["description"] = ("WASM compile status; TOOLING_CRASH only on a row admitted on a "
+                                 "native verdict (backend=native), where the crash is the reason a "
+                                 "native verdict was needed at all")
+            schema.setdefault("allOf", []).append({
+                "if": {"properties": {"validation": {"properties": {"backend": {"not": {"const": "native"}}}}},
+                       "required": ["validation"]},
+                "then": {"properties": {"validation": {"properties": {"compile": {"properties": {
+                    "status": {"const": "COMPILED"}}}}}}},
+            })
+        # `backend` appears twice -- as the declared backend and inside compile.cache_parts (the
+        # cache key's identity).  Both must learn the third value, or the key cannot describe the
+        # row it belongs to.
+        def _allow_native(node):
+            if isinstance(node, dict):
+                if isinstance(node.get("enum"), list) and "manifold" in node["enum"] \
+                        and "native" not in node["enum"]:
+                    node["enum"].append("native")
+                    node.setdefault("description",
+                                    "manifold (primary) | cgal (Manifold mesh not watertight, CGAL is "
+                                    "a valid solid) | native (WASM crashed, admitted on the native "
+                                    "STL probe)")
+                for value in node.values():
+                    _allow_native(value)
+            elif isinstance(node, list):
+                for value in node:
+                    _allow_native(value)
+
+        _allow_native(schema["properties"]["validation"])
+        if "native" not in vprops:
+            # rows admitted on a native-CLI verdict must carry that verdict, or the dataset cannot
+            # say which toolchain acquitted them.  The published schema forbids unknown keys
+            # (additionalProperties: false), so the extension is explicit and shows up in the diff.
+            vprops["native"] = {
+                "type": "object",
+                "description": "native-CLI verdict for a row whose WASM compile crashed (torx)",
+                "properties": {
+                    "verdict": {"type": "string"},
+                    "openscad_version": {"type": "string"},
+                    "openscad_build": {"type": "string"},
+                    "openscad_build_sha256": {"type": "string"},
+                    "bosl2_commit": {"type": "string"},
+                    "backend": {"type": "string"},
+                    "geometry_verdict": {"type": ["string", "null"]},
+                },
+                "required": ["verdict", "openscad_version", "openscad_build", "bosl2_commit", "backend"],
+                "additionalProperties": True,
+            }
+            target.write_text(json.dumps(schema, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"schema extended with validation.native (native verdicts present) -- "
+                  f"log this in docs/DATASET_CHANGELOG.md")
+
+
 def main() -> None:
+    V.guard_frozen()
+    native = native_index()
+    bootstrap_version(has_native=bool(native))
     verd = V.verdicts()
-    included, quarantine, pending, log = [], [], [], []
+    included, quarantine, pending, divergent, log = [], [], [], [], []
     seen_program: dict[str, str] = {}
     counts: dict[str, Counter] = defaultdict(Counter)
 
@@ -104,6 +253,10 @@ def main() -> None:
                 seen_program[uid] = rec.record_id
 
             bucket, reason, detail, transforms = disposition(rec, verd.get(uid, {}), source, dup_of)
+            native_block = None
+            if bucket == "pending_native" and rec.record_id in native:
+                bucket, reason, detail = native_disposition(rec, comp, native[rec.record_id])
+                native_block = native[rec.record_id]
             counts[source][bucket] += 1
 
             base = {
@@ -115,7 +268,7 @@ def main() -> None:
                 "prompt": rec.prompt,
                 "code": rec.code,
             }
-            if bucket == "include":
+            if bucket in ("include", "include_native"):
                 backend = reason  # for includes, `reason` carries the declared backend name
                 row = dict(base)
                 row.update({
@@ -124,23 +277,37 @@ def main() -> None:
                         "includes": sorted(rec.includes),
                         "external": sorted(rec.external_deps),
                         "bosl2": {"version": V.BOSL2_VERSION, "commit": V.BOSL2_COMMIT},
-                        "openscad": {"version": "2025.01.19", "build": V.OPENSCAD_BUILD},
+                        "openscad": (
+                            {"version": "native", "build": native_block.get("openscad_build")}
+                            if bucket == "include_native" else
+                            {"version": "2025.01.19", "build": V.OPENSCAD_BUILD}),
                     },
                     "validation": {
                         "compile": {"status": comp.get("status"), "error_class": comp.get("error_class"),
                                     "warnings": comp.get("warnings", 0), "wall_ms": comp.get("wall_ms"),
-                                    "cache_key": V.cache_key(rec.code, backend),
-                                    "cache_parts": V.cache_parts(backend)},
-                        "manifold": {"watertight": geo.get("watertight"), "n_bodies": geo.get("n_bodies"),
-                                     "verdict": geo.get("geometry_verdict")},
+                                    "cache_key": V.cache_key(rec.code, backend, native_block.get("openscad_build") if bucket == "include_native" else None),
+                                    "cache_parts": V.cache_parts(backend, native_block.get("openscad_build") if bucket == "include_native" else None)},
+                        "manifold": (
+                            {"watertight": native_block.get("watertight"),
+                             "n_bodies": native_block.get("n_bodies"),
+                             "verdict": native_block.get("geometry_verdict")}
+                            if bucket == "include_native" else
+                            {"watertight": geo.get("watertight"), "n_bodies": geo.get("n_bodies"),
+                             "verdict": geo.get("geometry_verdict")}),
                         # bbox/volume always belong to the declared backend (manifold, or CGAL when
-                        # the Manifold mesh was not watertight but the CGAL one is)
-                        "bbox": {"extents": (cgal.get("bbox_extents") if backend == "cgal"
-                                             else geo.get("bbox_extents"))},
-                        "volume": {"mm3": (cgal.get("volume_mm3") if backend == "cgal"
-                                           else geo.get("volume_mm3"))},
+                        # the Manifold mesh was not watertight but the CGAL one is; for a row
+                        # admitted on a native verdict they come from the native STL)
+                        "bbox": {"extents": (native_block.get("bbox_extents")
+                                             if bucket == "include_native" else
+                                             (cgal.get("bbox_extents") if backend == "cgal"
+                                              else geo.get("bbox_extents")))},
+                        "volume": {"mm3": (native_block.get("volume_mm3")
+                                           if bucket == "include_native" else
+                                           (cgal.get("volume_mm3") if backend == "cgal"
+                                            else geo.get("volume_mm3")))},
                         "param_checks": [],           # filled by validate.py (G4)
                         "backend": backend,
+                        **({"native": native_block} if bucket == "include_native" else {}),
                     },
                     "groups": {"program_uid": uid, "skeleton_id": L.skeleton_id(rec.prompt),
                                "twin_group": None},   # filled below (needs every row of the program)
@@ -160,8 +327,15 @@ def main() -> None:
                                           "compile_status": comp.get("status"),
                                           "geometry_manifold": geo.get("geometry_verdict"),
                                           "geometry_cgal": cgal.get("geometry_verdict")}})
+                if native_block:
+                    row["native_verdict"] = native_block
+                    row["exclusion"]["wasm_verdict"] = {"verdict": "TOOLCHAIN_CRASH",
+                                                        "error_class": comp.get("error_class"),
+                                                        "openscad_build": V.OPENSCAD_BUILD}
                 if bucket == "quarantine":
                     quarantine.append(row)
+                elif bucket == "divergent":
+                    divergent.append(row)
                 else:
                     pending.append(row)
                 log.append({"id": rec.record_id, "outcome": bucket, "reason": reason, "detail": detail,
@@ -181,6 +355,7 @@ def main() -> None:
     V.write_jsonl(DATA / "dataset.jsonl", included)
     V.write_jsonl(DATA / "quarantine.jsonl", quarantine)
     V.write_jsonl(DATA / "pending_native.jsonl", pending)
+    V.write_jsonl(DATA / "native_divergent.jsonl", divergent)
     V.write_jsonl(DATA / "transform_log.jsonl", log)
 
     # ---- geometry triage (owner request: categorise before fixing) ------------------------
@@ -227,8 +402,10 @@ def main() -> None:
         "included": len(included),
         "quarantine": len(quarantine),
         "pending_native": len(pending),
+        "native_divergent": len(divergent),
         "quarantine_by_reason": dict(Counter(r["exclusion"]["reason"] for r in quarantine)),
         "pending_by_reason": dict(Counter(r["exclusion"]["reason"] for r in pending)),
+        "divergent_by_reason": dict(Counter(r["exclusion"]["reason"] for r in divergent)),
         "included_by_family": dict(Counter(r["family"] for r in included).most_common()),
         "included_by_language": dict(Counter(r["language"] for r in included).most_common()),
         "included_by_backend": dict(Counter(r["validation"]["backend"] for r in included)),

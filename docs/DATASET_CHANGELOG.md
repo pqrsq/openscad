@@ -1,8 +1,137 @@
 # Dataset changelog
 
+## Versioning policy (enforced in code)
+
+`data/v<X.Y.Z>/` is **immutable the moment its `manifest.sha256` is committed**.  This is not a
+convention: `scripts/v2/v2_lib.py::guard_frozen()` refuses to run `build.py`, `split.py`,
+`validate.py`, `cgal_retest.py` or `backfill_cgal.py` when the version's `manifest.sha256` exists, so
+
+```bash
+make v2                      # -> "REFUSING TO WRITE: data/v2.0.0/ is frozen ..."
+make v2 VERSION=2.0.1        # -> a NEW version directory, new manifest, new hashes
+make v2-reproduce            # -> rebuilds into build/v2.0.0-repro/ and diffs the manifest
+```
+
+* **Never mutate a published version.**  Not for a bug fix, not for a doc tweak, not for a re-run.
+  A correction is a new version with a new manifest and an entry in this file.
+* **Torx reintegration produces v2.0.1.**  When the native verdicts arrive
+  (`data/v2.0.0/native_results.jsonl`), rebuilding is `make v2 VERSION=2.0.1`; the 236 pending rows
+  either enter the dataset (native PASS) or move to `quarantine.jsonl` with a reason code (native
+  FAIL), and the *published* v2.0.0 keeps its 3,519 rows and its hashes forever.
+  A v2.0.1 that changes no row is not written — the guard makes this an explicit decision, not an
+  accident.
+* The only mutation a frozen version tolerates is a **new file that is not in the manifest** (e.g.
+  the `native_results.jsonl` that a CI run drops in).  Adding one to the manifest requires a
+  version bump by definition.
+* `make v2-reproduce` (gate G9(i)) must print `PASS (9 files)` before any version is called
+  reproducible; it compares the rebuilt scratch directory against the committed manifest.
+
+
 Exact deltas only. Every number here is produced by `make v2`; none is estimated.
 
 ---
+
+
+## Closure round — 2026-12-12 (documentation + tooling; **no data change**, v2.0.0 untouched)
+
+### Reconciliation: 27 duplicate candidates, 26 `DEFECT_DUPLICATE` rows
+
+The newnut source has 49 rows in 22 groups, i.e. 27 rows are nominal duplicates.  The quarantine
+holds **26** `DEFECT_DUPLICATE` rows plus 7 `DEFECT_UNSUPPORTED_SPEC` rows (33 newnut rows in
+total).  The missing 27th duplicate is **`newnut:0012`**:
+
+* `newnut:0012` is a duplicate of `newnut:0004`, the *kept* row of its group.
+* `newnut:0004` carries `DEFECT_UNSUPPORTED_SPEC` (a square M12 nut 2 mm thick — no honest edit of
+  the source makes it a supported spec under the pinned BOSL2).
+
+So the group is unsupported, and `newnut:0012` is filed under the reason that explains its group's
+first real failure rather than being counted twice.
+
+**Reason-precedence rule** (applied uniformly, and the reason the arithmetic closes):
+
+> A row gets exactly one reason: the one for its **first real failure**, in the order
+> `LICENSE_UNVERIFIED` → `DEFECT_*` (compile, geometry, semantic, unsupported spec) →
+> `DEFECT_DUPLICATE` → `PENDING_NATIVE`.
+> Duplication is a property *relative to a kept twin*; when the twin the row duplicates is itself
+> excluded, the duplicate inherits the twin's defect class and is not double-counted.  A row is
+> never listed under two reasons, and `sum(reason counts) == excluded rows` is asserted by
+> `make audit`.
+
+Consequence: "27 duplicates" is the raw pairwise count, "26 `DEFECT_DUPLICATE`" is the disposition
+count, and the difference is explained by one row, not rounded away.
+
+### Native verdicts: pin, divergence, and what is *not* a quarantine
+
+`scripts/native_retest.sh` + `.github/workflows/native-compile.yml` produce
+`native_results.jsonl`.  Each row carries its own toolchain identity — OpenSCAD version, build file
+name and sha256, BOSL2 commit `8158a705…` (2.0.791), backend flag, render flags, and the WASM
+reference it is compared against.  `build.py::native_index()` **ignores** any row missing that
+metadata or carrying a different BOSL2 pin: an unpinned verdict cannot be compared with a pinned
+one, so it is not a verdict.
+
+* native PASS + WASM PASS → row included (`include_native` if WASM alone could not decide).
+* native FAIL → `quarantine.jsonl` with a reason code.  This is the *only* route by which a torx
+  row may be called broken; the WASM crash is `UNTESTABLE_TOOLING`, never a defect.
+* native ≠ WASM → **`DIVERGENT_BACKEND`**, written to `native_divergent.jsonl` with *both* verdicts
+  and **escalated to the owner**.  It is never auto-quarantined: a disagreement is evidence about
+  the toolchain, not about the program, and it is not our call to resolve it silently.
+* Promotion of native passes needs `V2_ACCEPT_NATIVE=1` (owner switch).  Default is to escalate.
+
+Toolchain caveat, recorded so it cannot be discovered later: there is **no official 2025.01
+AppImage** (2025.01.19 exists only as the WASM snapshot; the release list is 2026.11-RC0, 2021.01,
+2019.05, …).  The workflow therefore pins the newest official AppImage by digest and records it as
+a *different* toolchain; `apt`'s 2021.01 is rejected as an unusable substitute.  Native verdicts are
+cross-version by construction until a 2025.01.x native build exists, and they are labelled so.
+
+
+### Three code-level findings from enforcing the freeze (all fixed here, no data change)
+
+**1. `make eval` used to rewrite a frozen directory.**  The harness wrote
+`data/v2.0.0/eval_report_*.json` unconditionally, and those reports embed `wall_ms` and the
+`Total rendering time: 0:00:00.143` line from OpenSCAD's stderr — i.e. a frozen, committed artifact
+contained the clock.  Running `make eval` therefore produced a dirty tree on every machine, and no
+one could tell a real corpus change from a faster CPU.  Fixed both ways: the harness now canonicalises
+its reports (drops `wall_ms`, replaces the render-time line with `<elapsed>`) and, when the version is
+frozen (`V.is_frozen()`: manifest committed), writes reports to `build/eval/v<VER>/` instead of the
+published directory.  `make eval` now leaves `git status` clean: 120/120 gold PASS, 11/11 fixtures
+rejected, identical verdicts.  The v2.0.0 reports keep their `wall_ms` values — they are frozen, and
+that is the point of a version bump; the canonical form starts with v2.0.1.
+
+**2. Version 2.0.1 could not inherit anything from 2.0.0.**  `V.PUBLISHED` was
+`data/v<VERSION>`, so a bump looked for its inputs (schema, cgAL cache, native verdicts) in a
+directory that did not exist yet, and the freeze guard would have read the *new* manifest.  Split into
+`SELF` (this version's directory) and `PUBLISHED` (newest `data/v*/` whose manifest is **committed** —
+an uncommitted half-built version never counts).  `bootstrap_version()` now inherits the schema of the
+newest published version, so a bump cannot silently fork it, and refuses to run when there is nothing
+to inherit.
+
+The native path was exercised end to end on a throwaway `VERSION=2.0.1` build with three synthetic
+verdicts and one deliberately mis-pinned row (all deleted afterwards; v2.0.0 untouched):
+
+| synthetic native verdict | disposition |
+|---|---|
+| `COMPILED` + `VALID` + measured geometry | included, `backend: native`, `validation.native` populated |
+| `COMPILED` but **no** STL measurements | `DIVERGENT_BACKEND` — a row whose prompt cannot be checked is not admissible |
+| `FAILED` | `DIVERGENT_BACKEND` by default; quarantine only under `V2_ACCEPT_NATIVE=1` |
+| wrong `bosl2_commit` | ignored (`native_results: 1 rows ignored`) |
+
+**3. The CGAL cache producers ignored `VERSION` and wrote timings into a committed artifact.**
+`scripts/v2/cgal_retest.py` and `backfill_cgal.py` hard-coded `data/v2.0.0/cache/`, so a
+`VERSION=2.0.1` build would have warmed the frozen v2.0.0 cache, and `cgal_retest.jsonl` (a manifest
+entry) recorded `wall_ms`, which is exactly what makes a "reproducible" cache not reproducible the
+moment a row is re-rendered.  Both now resolve the path through `V.CACHE`, call `V.guard_frozen()`
+before doing any work (so `make v2` fails at the first step, not after re-rendering), seed a scratch
+build from the published cache instead of re-rendering 78 programs, and no longer store `wall_ms`.
+`make v2-reproduce` still reports `PASS (9 files)`; the committed v2.0.0 cache is untouched.
+
+The fabricated geometry (`[10,10,5]`, 300 mm³) was then rejected by **G4** (`param_checks FAIL` on
+exactly that row) — the analytic gate doing its job, and the reason `scripts/native_retest.sh` now
+refuses to emit a `COMPILED` row without a trimesh measurement of the STL.  Two schema gaps surfaced
+the same way and are handled in `bootstrap_version()`: `validation.backend` and
+`validation.compile.cache_parts.backend` need the third value `native`, and `compile.status` needs
+`TOOLING_CRASH` — but only on `backend: native` rows, re-imposed as `const: COMPILED` for every other
+row by an `allOf` branch so the gate is not weakened.  All of this is a **schema change**, so it is
+printed by the build and belongs in the v2.0.1 entry, not in this one.
 
 ## v2.0.0 — 2026-12-12
 
@@ -91,5 +220,10 @@ to leak 69.7 % exact programs and 68.3 % twins into train; the new split measure
    EN twins) — prompt sync would change the task, so it is a roadmap item, not a silent edit.
 2. `Screw+Gear` = 65.8 % of included rows; class weights published, macro-averaging required.
 3. Pulley (313) and torx (236) still absent — roadmap items 1 and 2.
-4. Native OpenSCAD remains unavailable in the build environment; the torx verdict depends on
-   `.github/workflows/native-compile.yml`.
+4. `data/v2.0.0/manifest.sha256` covers the 9 data products but **not** `schema.json` (it is
+   hashed by git, not by the manifest).  Adding it changes the manifest, so it is a v2.0.1 item —
+   recorded here rather than retrofitted.
+5. Native OpenSCAD remains unavailable in the build environment; the torx verdict depends on
+   `.github/workflows/native-compile.yml` (now pinned to a digest-verified AppImage — see the
+   closure-round note above; there is no 2025.01 native build, so those verdicts are cross-version
+   by construction and labelled as such).

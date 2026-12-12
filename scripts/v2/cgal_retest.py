@@ -5,7 +5,7 @@ suggested 92 % of them are backend artefacts, not defects.  This script settles 
 whole population, because the triage categories (ENVIRONMENT_LIMITATION vs DEFECT_*) decide
 whether a row is included with backend=CGAL or quarantined.
 
-Output: data/v2.0.0/cache/cgal_retest.jsonl  (verdicts only -- no STL blobs)
+Output: data/v<VER>/cache/cgal_retest.jsonl  (verdicts only -- no STL blobs, no timings)
 """
 from __future__ import annotations
 
@@ -18,11 +18,20 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "audit/scripts"))
 import lib_data as L          # noqa: E402
 import render as R            # noqa: E402
+import v2_lib as V            # noqa: E402
 
-OUT = REPO / "data/v2.0.0/cache/cgal_retest.jsonl"
+OUT = V.CACHE / "cgal_retest.jsonl"
 
 
 def main() -> None:
+    V.guard_frozen()          # a published version's cache is already complete; warming it is a change
+    if V.SCRATCH and not OUT.exists():
+        # a reproduction build reuses the published verdicts instead of re-rendering 78 programs
+        src = V.cache_file("cgal_retest.jsonl")
+        if src.exists():
+            OUT.parent.mkdir(parents=True, exist_ok=True)
+            OUT.write_bytes(src.read_bytes())
+            print(f"cache seeded from {src.relative_to(REPO)}")
     workers = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 2
     geom = [json.loads(line) for line in open(REPO / "audit/geometry_results.jsonl", encoding="utf-8")]
     bad = sorted(r["uid"] for r in geom if r.get("geometry_verdict") != "VALID")
@@ -39,8 +48,9 @@ def main() -> None:
             meta = R.run_one(uid, codes[uid]["code"], "CGAL")
             stl = Path(meta["stl"]) if meta.get("stl") else None
             g = R.geometry_proc(stl) if stl and stl.exists() else {}
+            # no wall_ms: a committed verdict must be reproducible, and a stopwatch is not a verdict
             return {"uid": uid, "ok": bool(meta.get("ok")), "error_class": meta.get("error_class"),
-                    "wall_ms": meta.get("wall_ms"), "backend": "CGAL",
+                    "backend": "CGAL",
                     "geometry_verdict": g.get("geometry_verdict"), "watertight": g.get("watertight"),
                     "n_bodies": g.get("n_bodies"), "volume_mm3": g.get("volume_mm3")}
 

@@ -29,7 +29,9 @@ import v2_lib as V  # noqa: E402
 import lib_data as L  # noqa: E402
 
 DATA = V.DATA
-SCHEMA = DATA / "schema.json"
+# the schema is versioned content of the *published* directory; a reproduction build reads it there
+# this version's own schema wins; the published one is only the fallback for a scratch build
+SCHEMA = (DATA / "schema.json") if (DATA / "schema.json").exists() else (V.PUBLISHED / "schema.json")
 
 # ISO 4032 across-flats for hex nuts (mm), the table BOSL2's metric nut spec follows
 AF_ISO4032 = {"M2": 4.0, "M2.5": 5.0, "M3": 5.5, "M4": 7.0, "M5": 8.0, "M6": 10.0,
@@ -133,6 +135,7 @@ def param_checks(row: dict) -> list[dict]:
 
 
 def main() -> None:
+    V.guard_frozen()
     import jsonschema
 
     rows = V.load_jsonl(DATA / "dataset.jsonl")
@@ -144,7 +147,7 @@ def main() -> None:
     gates: dict[str, dict] = {}
 
     # ---- G4 first: it annotates the rows, and G1 must validate the annotated file ----------
-    cgal = {r["uid"]: r for r in V.load_jsonl(V.CACHE / "cgal_retest.jsonl")}
+    cgal = {r["uid"]: r for r in V.load_jsonl(V.cache_file("cgal_retest.jsonl"))}
     for row in rows:
         checks = param_checks(row)
         row["validation"]["param_checks"] = checks
@@ -183,8 +186,12 @@ def main() -> None:
     bad_geo = []
     for r in rows:
         backend = r["validation"]["backend"]
-        ok = (r["validation"]["manifold"]["verdict"] == "VALID" if backend == "manifold"
-              else cgal.get(r["groups"]["program_uid"], {}).get("geometry_verdict") == "VALID")
+        if backend == "native":     # admitted on the native STL probe, not on a WASM render
+            ok = r["validation"]["manifold"]["verdict"] == "VALID" and bool(r["validation"]["bbox"]["extents"])
+        elif backend == "manifold":
+            ok = r["validation"]["manifold"]["verdict"] == "VALID"
+        else:
+            ok = cgal.get(r["groups"]["program_uid"], {}).get("geometry_verdict") == "VALID"
         if not ok:
             bad_geo.append(r["id"])
     backends = Counter(r["validation"]["backend"] for r in rows)
@@ -193,7 +200,9 @@ def main() -> None:
         "rows": len(rows), "valid_under_declared_backend": len(rows) - len(bad_geo),
         "backends": dict(backends), "failures": bad_geo[:10],
         "note": "Manifold is primary; rows whose Manifold mesh is not watertight but whose CGAL "
-                "mesh is a valid solid are included with backend=cgal and manifold verdict kept",
+                "mesh is a valid solid are included with backend=cgal and manifold verdict kept; "
+                "backend=native means the WASM build crashed and the row was admitted on the native "
+                "STL probe, which must supply both the verdict and the measured geometry",
     }
 
     # ---- G4 param checks ------------------------------------------------------------------
@@ -251,13 +260,16 @@ def main() -> None:
                  "split_test_ood.jsonl", "dataset.jsonl", "quarantine.jsonl", "pending_native.jsonl",
                  "cache/cgal_retest.jsonl", "cache/spec_probe.json"):
         p = DATA / name
+        if not p.exists():
+            # a reproduction build reuses the published cache as *input*; hash the same bytes
+            p = V.cache_file(name.split("/")[-1])
         h = hashlib.sha256(p.read_bytes()).hexdigest()
         man.append(f"{h}  {name}")
     (DATA / "manifest.sha256").write_text("\n".join(man) + "\n", encoding="utf-8")
     frozen = [l for l in man if "test_" in l]
     gates["G7_test_frozen"] = {
         "status": "PASS" if len(frozen) == 2 else "FAIL",
-        "manifest": "data/v2.0.0/manifest.sha256", "entries": len(man),
+        "manifest": str((DATA / "manifest.sha256").relative_to(V.REPO)), "entries": len(man),
         "test_set_hashes": {l.split("  ")[1]: l.split("  ")[0] for l in frozen},
     }
 

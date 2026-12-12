@@ -60,6 +60,7 @@ class DSU:
 
 
 def main() -> None:
+    V.guard_frozen()
     rows = V.load_v2("dataset.jsonl")
     dsu = DSU()
     for r in rows:

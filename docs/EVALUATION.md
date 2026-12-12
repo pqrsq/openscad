@@ -57,7 +57,40 @@ never counted as a pass — the gate states both numbers.
 * No verdict in this repository may be quoted without its backend. "Watertight" alone is not a
   measurement; "watertight on CGAL, not on Manifold" is.
 
-## 4. Toolchain lock (regression-tested)
+## 4. Leakage (gate G6) — formal definition
+
+This section is the prose mirror of `gates.json → gates.G6_no_leakage`; the numbers below are the
+committed v2.0.0 values, not illustrations.
+
+A split is leakage-free when **all four** of the following hold:
+
+1. **No shared programs.** No normalized program appears in more than one split
+   (`programs_spanning_splits = 0`). "Program" means the normalized code hash, not the file.
+2. **No straddling twins.** A twin pair — two rows whose programs are equal up to numeric
+   substitution or language of the prompt — is **atomic**: both rows land in the same split
+   (`twins_spanning_splits = 0`).
+3. **No numeric instantiation shared.** No numeric instantiation of a program (same skeleton,
+   different dimensions) appears in two splits. This is the stricter form of (1): it is not enough
+   to move the file, the *task* must move with it.
+4. **OOD skeletons are 100 % disjoint.** Skeleton families in `test_ood` share no skeleton with
+   train, val or `test_in_domain` (`skeletons_spanning_ood_and_rest = 0`). OOD means unseen task
+   family, and a family seen in training is not OOD no matter how the prompt is worded.
+
+And one equality that is **not** a violation:
+
+5. **In-domain skeleton overlap is 100 % BY DESIGN.** Every `test_in_domain` row
+   (`in_domain_rows_whose_skeleton_is_in_train = 235`, `in_domain_skeleton_overlap_pct = 100.0`)
+   shares its prompt skeleton with a train row, and `in_domain_rows_with_train_program = 0`
+   says none of them shares a *program*. `test_in_domain` measures whether the model still solves a
+   task family it has seen when the numbers change; requiring disjoint skeletons there would make
+   it a second OOD set and delete the only in-distribution generalisation measurement we have.
+   The split summary states the same thing in one line: *"in-domain rows share a prompt skeleton
+   with train BY DESIGN; they share no program, no twin and no numeric instantiation."*
+
+Consequence for reporting: `test_in_domain` is an **interpolation** score and `test_ood` an
+**extrapolation** score. They are not comparable and must never be averaged into one number.
+
+## 5. Toolchain lock (regression-tested)
 
 | component | pin | where enforced |
 |---|---|---|
@@ -69,7 +102,7 @@ never counted as a pass — the gate states both numbers.
 A changed pin changes every `cache_key`, so stale verdicts cannot survive a bump: the pipeline
 re-renders what the key no longer covers.
 
-## 5. How to run
+## 6. How to run
 
 ```bash
 make test          # unit tests incl. the 8 defect fixtures (must be rejected) and the runtime lock
@@ -96,7 +129,7 @@ Calibration artefacts committed with v2.0.0:
 The full gold run over all 3,519 rows is available (`--limit 0`, ≈2.5 h of rendering) but is not
 required: gate G9(i) already rebuilds every committed number from the cache.
 
-## 6. What is *not* measured yet
+## 7. What is *not* measured yet
 
 * **No model was run for v2.0.0.** The GGUF is not in this repository and no generation log exists.
   The harness is model-agnostic and calibrated on gold answers only; any accuracy claim still needs

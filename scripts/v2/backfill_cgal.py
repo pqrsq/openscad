@@ -15,8 +15,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "audit/scripts"))
 import render as R  # noqa: E402
+import v2_lib as V  # noqa: E402
 
-SRC = REPO / "data/v2.0.0/cache/cgal_retest.jsonl"
+V.guard_frozen()
+SRC = V.CACHE / "cgal_retest.jsonl"
 STL = REPO / "audit/workspace/render/stl"
 
 rows = [json.loads(line) for line in open(SRC, encoding="utf-8")]
