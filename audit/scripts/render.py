@@ -37,8 +37,10 @@ import lib_data as L  # noqa: E402
 
 REPO = L.REPO
 SCRIPTS = REPO / "audit/scripts"
-WORK = REPO / "audit/workspace/render"
-BOSL2 = REPO / "audit/workspace/BOSL2"
+WORK = Path(os.environ.get("RENDER_WORK", str(REPO / "audit/workspace/render")))
+# v2 vendors BOSL2 at the same pin; BOSL2_DIR lets the v2 pipeline render from third_party/
+# so a fresh clone needs no network and no audit workspace.
+BOSL2 = Path(os.environ.get("BOSL2_DIR", str(REPO / "audit/workspace/BOSL2")))
 NODE_PKG = os.environ.get("OSCAD_WASM_DIR", "/tmp/oscadwb/package")
 TIMEOUT = int(os.environ.get("RENDER_TIMEOUT", "180"))
 

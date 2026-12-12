@@ -1,0 +1,53 @@
+name: native-compile (torx pending rows)
+
+# The 236 torx rows in data/v2.0.0/pending_native.jsonl cannot be judged by the WASM build
+# (audit/torx_probe.json: 354 attempts, 0 successes).  This job runs the same programs through a
+# native OpenSCAD and uploads the verdicts, so the owner can reintegrate passes and quarantine
+# failures with a recorded reason instead of guessing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "only the first N rows (0 = all)"
+        required: false
+        default: "0"
+  push:
+    paths:
+      - "data/v2.0.0/pending_native.jsonl"
+      - "scripts/native_retest.sh"
+      - "third_party/BOSL2/**"
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install native OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openscad
+          openscad --version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: retest torx rows on the native CLI
+        run: ./scripts/native_retest.sh --limit "${{ github.event.inputs.limit || 0 }}"
+
+      - name: summary
+        run: |
+          python3 - <<'PY'
+          import json, collections
+          rows = [json.loads(l) for l in open("data/v2.0.0/native_results.jsonl")]
+          print(len(rows), "rows,", sum(r["ok"] for r in rows), "compiled")
+          print(collections.Counter(r["backend"] for r in rows))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-results
+          path: data/v2.0.0/native_results.jsonl

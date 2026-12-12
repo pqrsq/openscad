@@ -1,0 +1,42 @@
+# Modelfile.chat -- the only correct runtime for this project (recreated 2026-12-12).
+#
+# Why this file exists
+#   The preserved Modelfile (versions/.../last-modelfile/Modelfile) runs the model at
+#   temperature 1.5 / min_p 0.1 with a SYSTEM turn and a multi-turn tool template.
+#   The dataset is single-turn ChatML: [user, assistant], no system turn, ever
+#   (audit/fact_check.json 0.4, 0.8).  Sampling that far off-distribution turns a
+#   fine-tune into noise; the audit measured the mismatch and the README's fix was
+#   never committed.
+#
+#   Base model: Qwen2.5-7B-Instruct.Q8_0.gguf   (Apache-2.0 upstream)
+#   Training base: UNKNOWN -- no adapter, training log or config survives.  The README's
+#   "Qwen2.5-Coder + LoRA" is not supported by any artefact in the repository.
+#
+# Usage
+#   ollama create openscad-v2 -f Modelfile.chat
+#   ollama run  openscad-v2 "M8 hex nut, 6mm thick"
+#
+# Rules encoded here (each one is a measured finding, not taste)
+#   1. temperature 0        -> the task is deterministic code generation, not creative writing
+#   2. no SYSTEM turn       -> matches the training distribution exactly
+#   3. single user turn     -> same
+#   4. stop tokens from the model's own chat template, nothing else
+
+FROM Qwen2.5-7B-Instruct.Q8_0.gguf
+
+PARAMETER temperature 0
+PARAMETER top_p 1
+PARAMETER top_k 0
+PARAMETER repeat_penalty 1.0
+PARAMETER num_ctx 4096
+PARAMETER num_predict 1024
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
+
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "geometry_triage": {
+    "ENVIRONMENT_LIMITATION": 176,
+    "DEFECT_GEOMETRY": 4
+  },
+  "sources": {
+    "main": {
+      "include": 2907,
+      "quarantine": 322,
+      "pending_native": 236
+    },
+    "helical": {
+      "include": 435
+    },
+    "newnut": {
+      "include": 177,
+      "quarantine": 33
+    }
+  },
+  "included": 3519,
+  "quarantine": 355,
+  "pending_native": 236,
+  "quarantine_by_reason": {
+    "LICENSE_UNVERIFIED": 313,
+    "DEFECT_GEOMETRY": 4,
+    "DEFECT_UNSUPPORTED_SPEC": 11,
+    "DEFECT_SEMANTIC": 1,
+    "DEFECT_DUPLICATE": 26
+  },
+  "pending_by_reason": {
+    "PENDING_NATIVE": 236
+  },
+  "included_by_family": {
+    "Gear": 1369,
+    "Screw": 944,
+    "Nut": 436,
+    "Boolean/Hole": 402,
+    "Prim-Cylinder": 156,
+    "Prim-Cube": 149,
+    "Extrude": 41,
+    "Prim-Sphere": 20,
+    "Screw+Nut": 2
+  },
+  "included_by_language": {
+    "EN": 1783,
+    "FA": 1736
+  },
+  "included_by_backend": {
+    "manifold": 3343,
+    "cgal": 176
+  },
+  "unique_programs_included": 2290,
+  "fixes_applied": 0
+}

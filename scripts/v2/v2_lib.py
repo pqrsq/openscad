@@ -1,0 +1,181 @@
+"""Shared definitions for the v2.0.0 build (Task 2/3).
+
+Everything the build and the gates use is defined here once: paths, the compile-cache key,
+parameter extraction, and the verdict lookups into the Task-1 audit artefacts.
+
+Determinism rules
+-----------------
+* No wall-clock, no randomness, no dict-order dependence that is not explicitly sorted.
+* Every hash is sha256 over UTF-8 bytes of a canonical string.
+* The compile cache key changes if *any* input to a verdict changes (normalisation method,
+  BOSL2 commit, OpenSCAD build, backend, render flags).  A verdict whose key no longer
+  matches the current environment is treated as absent, never as valid.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "audit/scripts"))
+import lib_data as L  # noqa: E402  (shared parser/normaliser from Task 1)
+
+VERSION = "2.0.0"
+DATA = REPO / "data/v2.0.0"
+CACHE = DATA / "cache"
+
+# --- environment pins -------------------------------------------------------------------
+# Any change here invalidates every cached verdict, by construction (see cache_key()).
+NORM_VERSION = "norm-v1"                     # lib_data.strip_comments + whitespace collapse
+BOSL2_COMMIT = "8158a70535ac09fd6d84235a168610f941e10217"
+BOSL2_VERSION = "2.0.791"
+OPENSCAD_BUILD = "2025.01.19-wasm-openscad-wasm-prebuilt-1.2.0"
+RENDER_FLAGS = "keep_stl=false;timeout=180;fn=default;fa=default;fs=default"
+BACKENDS = ("manifold", "cgal")
+
+SOURCES = {
+    "main": REPO / "versions/Current/V.1.5.0/data/dataset-shuffled.json",
+    "helical": REPO / "versions/Current/V.1.5.0/data/helical-dataset.json",
+    "newnut": REPO / "versions/Current/V.1.5.0/data/new-nut-dataset.json",
+}
+
+FAMILY_TASK = {
+    "Screw": "fastener", "Nut": "fastener", "Screw+Nut": "fastener",
+    "Gear": "gear", "Pulley": "pulley", "Boolean/Hole": "boolean",
+    "Prim-Cube": "primitive", "Prim-Cylinder": "primitive", "Prim-Sphere": "primitive",
+    "Extrude": "profile",
+}
+
+EXCLUSION_REASONS = (
+    "LICENSE_UNVERIFIED",     # (a) pulley family depends on an unlicensed library
+    "PENDING_NATIVE",         # (d) torx: WASM crashes, native verdict not yet available
+    "DEFECT_UNSUPPORTED_SPEC",  # prompt asks for a part BOSL2 cannot build (empty object)
+    "DEFECT_DUPLICATE",       # redundant re-instantiation of a program already in the corpus
+    "DEFECT_GEOMETRY",        # invalid geometry under every backend
+    "DEFECT_SEMANTIC",        # valid geometry that does not answer the prompt (per-record evidence)
+)
+
+
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def uid_of(code: str) -> str:
+    """Program id: identical to the Task-1 render uid, so verdicts join without translation."""
+    return L.sha256(L.normalize_code(code))[:16]
+
+
+def cache_key(code: str, backend: str) -> str:
+    """Compile-cache key.  Includes everything that can change a verdict."""
+    parts = [L.sha256(L.normalize_code(code)), NORM_VERSION, BOSL2_COMMIT, OPENSCAD_BUILD,
+             backend, RENDER_FLAGS]
+    return sha256("|".join(parts))[:32]
+
+
+def cache_parts(backend: str) -> dict:
+    return {"normalization": NORM_VERSION, "bosl2_commit": BOSL2_COMMIT,
+            "openscad_build": OPENSCAD_BUILD, "backend": backend, "render_flags": RENDER_FLAGS}
+
+
+# --- verdict artefacts produced by Task 1 (and by the Task-2 CGAL retest) ----------------
+def load_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+
+
+def verdicts() -> dict[str, dict]:
+    """uid -> {compile:…, geometry:…, cgal:…} merged from the committed artefacts."""
+    out: dict[str, dict] = {}
+    for row in load_jsonl(REPO / "audit/compile_results.jsonl"):
+        out.setdefault(row["uid"], {})["compile"] = row
+    for row in load_jsonl(REPO / "audit/geometry_results.jsonl"):
+        out.setdefault(row["uid"], {})["geometry"] = row
+    for row in load_jsonl(CACHE / "cgal_retest.jsonl"):
+        out.setdefault(row["uid"], {})["cgal"] = row
+    return out
+
+
+# --- parameter extraction ----------------------------------------------------------------
+_NUM = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def _num(v: str):
+    try:
+        f = float(v)
+    except ValueError:
+        return v
+    return int(f) if f.is_integer() else f
+
+
+def extract_params(code: str) -> dict:
+    """Pull the modelling parameters a human would name.  Regex-based, deliberately shallow:
+    the authoritative check of a parameter is the compiler (see EVALUATION.md)."""
+    p: dict = {}
+    pats = {
+        "spec": r'spec\s*=\s*"([^"]+)"',
+        "head": r'head\s*=\s*"([^"]+)"',
+        "drive": r'drive\s*=\s*"([^"]+)"',
+        "shape": r'shape\s*=\s*"([^"]+)"',
+        "thread": r'thread\s*=\s*"([^"]+)"',
+        "tolerance": r'tolerance\s*=\s*"([^"]+)"',
+    }
+    for k, rx in pats.items():
+        m = re.search(rx, code)
+        if m:
+            p[k] = m.group(1)
+    for k in ("length", "thickness", "teeth", "shaft", "nutwidth", "pitch", "thread_len", "width"):
+        m = re.search(rf"\b{k}\s*=\s*({_NUM.pattern})", code)
+        if m:
+            p[k] = _num(m.group(1))
+    for k in ("mod", "module", "height", "h", "d", "r", "diameter"):
+        m = re.search(rf"\b{k}\s*=\s*({_NUM.pattern})", code)
+        if m:
+            p["module" if k in ("mod", "module") else k] = _num(m.group(1))
+    m = re.search(r"cube\(\s*(?:size\s*=\s*)?\[([^\]]+)\]", code)
+    if m:
+        p["size"] = [_num(x) for x in _NUM.findall(m.group(1))]
+    m = re.search(r"cylinder\(([^)]*)\)", code)
+    if m:
+        args = m.group(1)
+        if "d" in p and "r" not in p:
+            p["r"] = round(float(p["d"]) / 2, 6)
+    # gear parameters: the two arguments appear in either order, often across lines
+    t = re.search(r"\bteeth\s*=\s*(\d+)", code)
+    mo = re.search(r"\b(?:mod|module)\s*=\s*([\d.]+)", code)
+    if t and mo:
+        p["teeth"], p["module"] = int(t.group(1)), float(mo.group(1))
+        p["pitch_diameter"] = round(p["teeth"] * p["module"], 6)
+    m = re.search(r"pulley3DP\(\s*([^)]*)\)", code)
+    if m:
+        p["pulley_args"] = [x.strip() for x in m.group(1).split(",")]
+    return p
+
+
+def provenance(rec, index: int, transforms: list | None = None) -> dict:
+    src = SOURCES[rec.source]
+    return {
+        "source_file": str(src.relative_to(REPO)),
+        "source_index": index,
+        "source_record_id": rec.record_id,
+        "source_sha256": sha256(rec.prompt + "\x00" + rec.code),
+        "transforms": transforms or [{"op": "identity", "detail": "copied unchanged from source"}],
+    }
+
+
+def write_jsonl(path: Path, rows) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    n = 0
+    with open(path, "w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False, sort_keys=False) + "\n")
+            n += 1
+    return n
+
+
+def load_v2(name: str) -> list[dict]:
+    return load_jsonl(DATA / name)

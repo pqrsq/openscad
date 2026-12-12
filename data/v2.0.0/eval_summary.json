@@ -1,0 +1,22 @@
+{
+  "gold_calibration": {
+    "label": "gold_calibration",
+    "n": 120,
+    "pass": 120,
+    "rate": 1.0,
+    "reject_reasons": {},
+    "all_rejected": null,
+    "expected": "100 % PASS -- the gold answers are, by construction, the corpus"
+  },
+  "negative_fixtures": {
+    "label": "negative_fixtures",
+    "n": 11,
+    "pass": 0,
+    "rate": 0.0,
+    "reject_reasons": {
+      "EMPTY_OBJECT": 11
+    },
+    "all_rejected": true,
+    "expected": "all REJECTED (these programs are the v2.0.0 defect fixtures)"
+  }
+}

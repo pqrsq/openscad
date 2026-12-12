@@ -1,0 +1,307 @@
+{
+  "summary": {
+    "label": "negative_fixtures",
+    "n": 11,
+    "pass": 0,
+    "rate": 0.0,
+    "reject_reasons": {
+      "EMPTY_OBJECT": 11
+    },
+    "by_backend": {
+      "Manifold": 11
+    },
+    "failures": [
+      {
+        "id": "main:1140",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "main:1670",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "main:1686",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "main:3387",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "newnut:0004",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "newnut:0012",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "newnut:0130",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "newnut:0171",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "newnut:0182",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "newnut:0207",
+        "reason": "EMPTY_OBJECT"
+      },
+      {
+        "id": "newnut:0208",
+        "reason": "EMPTY_OBJECT"
+      }
+    ],
+    "expected": "all REJECTED (these programs are the v2.0.0 defect fixtures)",
+    "all_rejected": true,
+    "backend_policy": "verdicts recorded per row; CGAL is used when the row's declared backend is cgal, otherwise Manifold"
+  },
+  "results": [
+    {
+      "id": "main:1140",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 834,
+      "stderr_tail": "file /libraries/BOSL2/screws.scad, line 3011\nTRACE: called by '_validate_screw_spec' in file /libraries/BOSL2/screws.scad, line 587\nTRACE: assignment to \"dummy\" in file /libraries/BOSL2/screws.scad, line 587\nTRACE: called by 'screw' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "main:1670",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 830,
+      "stderr_tail": "file /libraries/BOSL2/screws.scad, line 3011\nTRACE: called by '_validate_screw_spec' in file /libraries/BOSL2/screws.scad, line 587\nTRACE: assignment to \"dummy\" in file /libraries/BOSL2/screws.scad, line 587\nTRACE: called by 'screw' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "main:1686",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 825,
+      "stderr_tail": "file /libraries/BOSL2/screws.scad, line 3011\nTRACE: called by '_validate_screw_spec' in file /libraries/BOSL2/screws.scad, line 587\nTRACE: assignment to \"dummy\" in file /libraries/BOSL2/screws.scad, line 587\nTRACE: called by 'screw' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "main:3387",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 882,
+      "stderr_tail": "file /libraries/BOSL2/screws.scad, line 3011\nTRACE: called by '_validate_screw_spec' in file /libraries/BOSL2/screws.scad, line 587\nTRACE: assignment to \"dummy\" in file /libraries/BOSL2/screws.scad, line 587\nTRACE: called by 'screw' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "newnut:0004",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 939,
+      "stderr_tail": "etric' in file /libraries/BOSL2/screws.scad, line 2001\nTRACE: called by 'nut_info' in file /libraries/BOSL2/screws.scad, line 503\nTRACE: assignment to \"tempspec\" in file /libraries/BOSL2/screws.scad, line 1655\nTRACE: called by 'nut' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "newnut:0012",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 819,
+      "stderr_tail": "etric' in file /libraries/BOSL2/screws.scad, line 2001\nTRACE: called by 'nut_info' in file /libraries/BOSL2/screws.scad, line 503\nTRACE: assignment to \"tempspec\" in file /libraries/BOSL2/screws.scad, line 1655\nTRACE: called by 'nut' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "newnut:0130",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 863,
+      "stderr_tail": "etric' in file /libraries/BOSL2/screws.scad, line 2001\nTRACE: called by 'nut_info' in file /libraries/BOSL2/screws.scad, line 503\nTRACE: assignment to \"tempspec\" in file /libraries/BOSL2/screws.scad, line 1655\nTRACE: called by 'nut' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "newnut:0171",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 922,
+      "stderr_tail": "etric' in file /libraries/BOSL2/screws.scad, line 2001\nTRACE: called by 'nut_info' in file /libraries/BOSL2/screws.scad, line 503\nTRACE: assignment to \"tempspec\" in file /libraries/BOSL2/screws.scad, line 1655\nTRACE: called by 'nut' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "newnut:0182",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2.5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 840,
+      "stderr_tail": "etric' in file /libraries/BOSL2/screws.scad, line 2001\nTRACE: called by 'nut_info' in file /libraries/BOSL2/screws.scad, line 503\nTRACE: assignment to \"tempspec\" in file /libraries/BOSL2/screws.scad, line 1655\nTRACE: called by 'nut' in file /work/model.scad, line 3\nCurrent top level object is empty."
+    },
+    {
+      "id": "newnut:0207",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M12",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 1888,
+      "stderr_tail": "ts.scad, line 2549\nTRACE: called by '_show_highlight' in file /libraries/BOSL2/attachments.scad, line 2565\nTRACE: called by 'if' in file /libraries/BOSL2/attachments.scad, line 2560\nTRACE: call of '_show_ghost()' in file /libraries/BOSL2/attachments.scad, line 2558\nCurrent top level object is empty."
+    },
+    {
+      "id": "newnut:0208",
+      "verdict": "REJECT",
+      "reason": "EMPTY_OBJECT",
+      "backend": "Manifold",
+      "compile_ok": false,
+      "geometry": null,
+      "volume_mm3": null,
+      "bbox": null,
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M12",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        }
+      ],
+      "wall_ms": 1942,
+      "stderr_tail": "ts.scad, line 2549\nTRACE: called by '_show_highlight' in file /libraries/BOSL2/attachments.scad, line 2565\nTRACE: called by 'if' in file /libraries/BOSL2/attachments.scad, line 2560\nTRACE: call of '_show_ghost()' in file /libraries/BOSL2/attachments.scad, line 2558\nCurrent top level object is empty."
+    }
+  ]
+}

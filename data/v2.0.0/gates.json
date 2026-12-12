@@ -1,0 +1,98 @@
+{
+  "version": "2.0.0",
+  "gate_status": {
+    "G1_schema_validity": "PASS",
+    "G2_compile": "PASS",
+    "G3_geometry": "PASS",
+    "G4_param_checks": "PASS",
+    "G5_no_duplicates": "PASS",
+    "G6_no_leakage": "PASS",
+    "G7_test_frozen": "PASS",
+    "G8_provenance": "PASS"
+  },
+  "all_pass": true,
+  "counts": {
+    "included": 3519,
+    "quarantine": 355,
+    "pending_native": 236,
+    "sources_in": 4110
+  },
+  "gates": {
+    "G1_schema_validity": {
+      "status": "PASS",
+      "rows_validated": 3519,
+      "errors": [],
+      "duplicate_ids": [],
+      "schema": "data/v2.0.0/schema.json"
+    },
+    "G2_compile": {
+      "status": "PASS",
+      "eligible": 3519,
+      "compiled": 3519,
+      "failed": [],
+      "excluded_total": 591,
+      "excluded_by_reason": {
+        "DEFECT_DUPLICATE": 26,
+        "DEFECT_GEOMETRY": 4,
+        "DEFECT_SEMANTIC": 1,
+        "DEFECT_UNSUPPORTED_SPEC": 11,
+        "LICENSE_UNVERIFIED": 313,
+        "PENDING_NATIVE": 236
+      }
+    },
+    "G3_geometry": {
+      "status": "PASS",
+      "rows": 3519,
+      "valid_under_declared_backend": 3519,
+      "backends": {
+        "manifold": 3343,
+        "cgal": 176
+      },
+      "failures": [],
+      "note": "Manifold is primary; rows whose Manifold mesh is not watertight but whose CGAL mesh is a valid solid are included with backend=cgal and manifold verdict kept"
+    },
+    "G4_param_checks": {
+      "status": "PASS",
+      "checks": {
+        "SKIP": 324,
+        "PASS": 7955
+      },
+      "rows_with_failure": 0,
+      "examples": [],
+      "tolerances": "docs/EVALUATION.md §2"
+    },
+    "G5_no_duplicates": {
+      "status": "PASS",
+      "duplicate_pairs_within_splits": 0,
+      "programs_spanning_splits": 0,
+      "examples": [],
+      "cross_examples": {}
+    },
+    "G6_no_leakage": {
+      "status": "PASS",
+      "programs_spanning_splits": 0,
+      "twins_spanning_splits": 0,
+      "skeletons_spanning_ood_and_rest": 0,
+      "in_domain_rows_with_train_program": 0,
+      "in_domain_rows_whose_skeleton_is_in_train": 235,
+      "in_domain_skeleton_overlap_pct": 100.0,
+      "note": "in-domain rows share a prompt skeleton with train BY DESIGN; they share no program, no twin and no numeric instantiation",
+      "assertion_problems": []
+    },
+    "G7_test_frozen": {
+      "status": "PASS",
+      "manifest": "data/v2.0.0/manifest.sha256",
+      "entries": 9,
+      "test_set_hashes": {
+        "split_test_in_domain.jsonl": "537e66b804efc91290d9f45d05c3c871792c05f7433d2145dc684720818385c2",
+        "split_test_ood.jsonl": "7881582f7e2bb4fa8d6814e921fa5e437bdb0aa90e8bdd07fee6ea5e42296bfb"
+      }
+    },
+    "G8_provenance": {
+      "status": "PASS",
+      "rows_checked": 3519,
+      "problems": [],
+      "checks": "source_file exists, index in range, prompt+code byte-equal to the source row, sha256 matches"
+    }
+  }
+}

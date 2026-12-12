@@ -1,0 +1,905 @@
+{
+  "command": "python scripts/v2/verify.py --n 50 --seed 42",
+  "seed": 42,
+  "requested": 50,
+  "sampled": 49,
+  "strata_sampled": {
+    "Boolean": 7,
+    "Extrude": 5,
+    "Gear": 13,
+    "Nut": 7,
+    "Primitive": 7,
+    "Screw": 10
+  },
+  "strata_not_applicable": {
+    "Pulley": "quarantined (LICENSE_UNVERIFIED) - not in dataset.jsonl",
+    "Torx": "pending native verdict (PENDING_NATIVE) - not in dataset.jsonl"
+  },
+  "cache_key_mismatches": 0,
+  "mismatches": [],
+  "all_match": true,
+  "results": [
+    {
+      "id": "main:2832",
+      "family": "Boolean/Hole",
+      "stratum": "Boolean",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 276
+    },
+    {
+      "id": "main:0603",
+      "family": "Boolean/Hole",
+      "stratum": "Boolean",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 310
+    },
+    {
+      "id": "main:0106",
+      "family": "Boolean/Hole",
+      "stratum": "Boolean",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 282
+    },
+    {
+      "id": "main:3280",
+      "family": "Boolean/Hole",
+      "stratum": "Boolean",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 288
+    },
+    {
+      "id": "main:1256",
+      "family": "Boolean/Hole",
+      "stratum": "Boolean",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 297
+    },
+    {
+      "id": "main:1131",
+      "family": "Boolean/Hole",
+      "stratum": "Boolean",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 291
+    },
+    {
+      "id": "main:1062",
+      "family": "Boolean/Hole",
+      "stratum": "Boolean",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 288
+    },
+    {
+      "id": "main:0664",
+      "family": "Extrude",
+      "stratum": "Extrude",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 264
+    },
+    {
+      "id": "main:0427",
+      "family": "Extrude",
+      "stratum": "Extrude",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 282
+    },
+    {
+      "id": "main:2892",
+      "family": "Extrude",
+      "stratum": "Extrude",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 278
+    },
+    {
+      "id": "main:0345",
+      "family": "Extrude",
+      "stratum": "Extrude",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 274
+    },
+    {
+      "id": "main:3194",
+      "family": "Extrude",
+      "stratum": "Extrude",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 280
+    },
+    {
+      "id": "main:1584",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3077
+    },
+    {
+      "id": "helical:0065",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3231
+    },
+    {
+      "id": "helical:0061",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3458
+    },
+    {
+      "id": "helical:0191",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 4468
+    },
+    {
+      "id": "main:0029",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2766
+    },
+    {
+      "id": "main:0153",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2894
+    },
+    {
+      "id": "main:2222",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3168
+    },
+    {
+      "id": "main:2912",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3104
+    },
+    {
+      "id": "helical:0054",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3404
+    },
+    {
+      "id": "main:2638",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3170
+    },
+    {
+      "id": "helical:0407",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3649
+    },
+    {
+      "id": "main:3279",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3219
+    },
+    {
+      "id": "main:2528",
+      "family": "Gear",
+      "stratum": "Gear",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3338
+    },
+    {
+      "id": "main:2696",
+      "family": "Nut",
+      "stratum": "Nut",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2099
+    },
+    {
+      "id": "main:1302",
+      "family": "Nut",
+      "stratum": "Nut",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2115
+    },
+    {
+      "id": "main:2949",
+      "family": "Nut",
+      "stratum": "Nut",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2290
+    },
+    {
+      "id": "newnut:0055",
+      "family": "Nut",
+      "stratum": "Nut",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2294
+    },
+    {
+      "id": "main:1677",
+      "family": "Nut",
+      "stratum": "Nut",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2105
+    },
+    {
+      "id": "newnut:0184",
+      "family": "Nut",
+      "stratum": "Nut",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2159
+    },
+    {
+      "id": "main:0078",
+      "family": "Screw+Nut",
+      "stratum": "Nut",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2866
+    },
+    {
+      "id": "main:0804",
+      "family": "Prim-Cube",
+      "stratum": "Primitive",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 260
+    },
+    {
+      "id": "main:2305",
+      "family": "Prim-Cube",
+      "stratum": "Primitive",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 314
+    },
+    {
+      "id": "main:1880",
+      "family": "Prim-Cube",
+      "stratum": "Primitive",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 289
+    },
+    {
+      "id": "main:1480",
+      "family": "Prim-Cylinder",
+      "stratum": "Primitive",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 269
+    },
+    {
+      "id": "main:0783",
+      "family": "Prim-Cylinder",
+      "stratum": "Primitive",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 285
+    },
+    {
+      "id": "main:1150",
+      "family": "Prim-Cube",
+      "stratum": "Primitive",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 273
+    },
+    {
+      "id": "main:1855",
+      "family": "Prim-Cylinder",
+      "stratum": "Primitive",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 293
+    },
+    {
+      "id": "main:0469",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "cgal",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "NOT_WATERTIGHT",
+        "backend": "cgal"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 10712
+    },
+    {
+      "id": "main:0336",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 1418
+    },
+    {
+      "id": "main:1429",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2170
+    },
+    {
+      "id": "main:0369",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2511
+    },
+    {
+      "id": "main:1343",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "cgal",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "NOT_WATERTIGHT",
+        "backend": "cgal"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 10761
+    },
+    {
+      "id": "main:3204",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 1703
+    },
+    {
+      "id": "main:1281",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 1910
+    },
+    {
+      "id": "main:2278",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 4837
+    },
+    {
+      "id": "main:0944",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 2124
+    },
+    {
+      "id": "main:3052",
+      "family": "Screw",
+      "stratum": "Screw",
+      "backend": "manifold",
+      "cache_key_match": true,
+      "expected": {
+        "compile": "COMPILED",
+        "geometry": "VALID",
+        "backend": "manifold"
+      },
+      "observed": {
+        "compile": "COMPILED",
+        "geometry": "VALID"
+      },
+      "match": true,
+      "wall_ms": 3844
+    }
+  ]
+}

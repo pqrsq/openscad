@@ -1,0 +1,4714 @@
+{
+  "summary": {
+    "label": "gold_calibration",
+    "n": 120,
+    "pass": 120,
+    "rate": 1.0,
+    "reject_reasons": {},
+    "by_backend": {
+      "Manifold": 113,
+      "CGAL": 7
+    },
+    "failures": [],
+    "expected": "100 % PASS -- the gold answers are, by construction, the corpus",
+    "backend_policy": "verdicts recorded per row; CGAL is used when the row's declared backend is cgal, otherwise Manifold"
+  },
+  "results": [
+    {
+      "id": "main:0000",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 389017.0,
+      "bbox": [
+        73.0,
+        73.0,
+        73.0
+      ],
+      "checks": [
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 267,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0001",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 385.285,
+      "bbox": [
+        9.784,
+        9.784,
+        20.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[19.00,40.00]",
+          "actual": 20.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 2347,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 385528\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.143\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1048\n   Facets:       2092"
+    },
+    {
+      "id": "main:0002",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 1000.0,
+      "bbox": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "checks": [
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 260,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0003",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 190588.6092,
+      "bbox": [
+        100.0,
+        100.0,
+        20.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<200000.00",
+          "actual": 190588.6092,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 291,
+      "stderr_tail": "tion path is '/').\nGeometries in cache: 10\nGeometry cache size in bytes: 23712\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.038\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      7\n   Vertices:      188\n   Facets:        400"
+    },
+    {
+      "id": "main:0004",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 20037.461,
+      "bbox": [
+        73.9957,
+        73.9957,
+        5.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=73.260",
+          "actual": 73.9957,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=222.000",
+          "actual": 73.9957,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 72.0,
+          "actual": 72.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 20037.461,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3658,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 2146728\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.115\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   8128"
+    },
+    {
+      "id": "main:0006",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 706747.5959,
+      "bbox": [
+        172.4044,
+        173.4453,
+        36.3
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=171.785",
+          "actual": 173.4453,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=520.560",
+          "actual": 173.4453,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 159.06,
+          "actual": 159.06,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 706747.5959,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2742,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 668328\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.050\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2528"
+    },
+    {
+      "id": "main:0007",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 67732.5776,
+      "bbox": [
+        70.0,
+        70.0,
+        18.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<88200.00",
+          "actual": 67732.5776,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 293,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 5\nGeometry cache size in bytes: 18072\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.032\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:      188\n   Facets:        384"
+    },
+    {
+      "id": "main:0008",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 93.5357,
+      "bbox": [
+        7.0,
+        8.0021,
+        3.2
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "across_flats_iso4032",
+          "status": "PASS",
+          "expected": 7.0,
+          "actual": 7.0,
+          "tolerance": 0.08,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2075,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 112368\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.049\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      180\n   Facets:        360"
+    },
+    {
+      "id": "main:0010",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 163175.0653,
+      "bbox": [
+        89.9735,
+        89.9735,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=89.100",
+          "actual": 89.9735,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=270.000",
+          "actual": 89.9735,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 84.0,
+          "actual": 84.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 163175.0653,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2956,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 845736\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.059\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   3200"
+    },
+    {
+      "id": "main:0011",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 1123974.9637,
+      "bbox": [
+        249.9707,
+        249.9707,
+        25.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=247.500",
+          "actual": 249.9707,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=750.000",
+          "actual": 249.9707,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 240.0,
+          "actual": 240.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 1123974.9637,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3035,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 1419864\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.082\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   5372"
+    },
+    {
+      "id": "main:0012",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 1159945.5591,
+      "bbox": [
+        291.7827,
+        291.7827,
+        19.5
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=288.922",
+          "actual": 291.7827,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=875.520",
+          "actual": 291.7827,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 276.48,
+          "actual": 276.48,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 1159945.5591,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3012,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 1082280\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.066\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   4096"
+    },
+    {
+      "id": "main:0013",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 57.3794,
+      "bbox": [
+        5.1887,
+        5.2687,
+        8.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[7.60,16.00]",
+          "actual": 8.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1554,
+      "stderr_tail": "tion path is '/').\nGeometries in cache: 9\nGeometry cache size in bytes: 235320\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.094\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      611\n   Facets:       1218"
+    },
+    {
+      "id": "main:0014",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 47.1985,
+      "bbox": [
+        5.0,
+        5.0,
+        7.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2.5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[4.75,10.00]",
+          "actual": 7.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1648,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 19\nGeometry cache size in bytes: 235176\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.095\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      561\n   Facets:       1118"
+    },
+    {
+      "id": "main:0015",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 1907251.737,
+      "bbox": [
+        317.9601,
+        317.9601,
+        29.7
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=314.939",
+          "actual": 317.9601,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=954.360",
+          "actual": 317.9601,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 289.20000000000005,
+          "actual": 289.2,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 1907251.737,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2644,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 609192\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.045\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2304"
+    },
+    {
+      "id": "main:0016",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 435.0966,
+      "bbox": [
+        9.5,
+        9.448,
+        22.75
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[19.00,40.00]",
+          "actual": 22.75,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1889,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 19\nGeometry cache size in bytes: 515760\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.164\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1356\n   Facets:       2708"
+    },
+    {
+      "id": "main:0017",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 239950.3067,
+      "bbox": [
+        250.0,
+        120.0,
+        8.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<240000.00",
+          "actual": 239950.3067,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 289,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 4\nGeometry cache size in bytes: 13248\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.026\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:      104\n   Facets:        212"
+    },
+    {
+      "id": "main:0018",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 639.6726,
+      "bbox": [
+        11.085,
+        10.9166,
+        25.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M6",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[23.75,50.00]",
+          "actual": 25.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1846,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 31\nGeometry cache size in bytes: 411064\nCGAL Polyhedrons in cache: 14\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.170\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1159\n   Facets:       2314"
+    },
+    {
+      "id": "main:0019",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 51169.7949,
+      "bbox": [
+        51.9964,
+        51.9964,
+        36.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=51.143",
+          "actual": 51.9964,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=154.980",
+          "actual": 51.9964,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 45.92,
+          "actual": 45.92,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 51169.7949,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2724,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 502536\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.046\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1900"
+    },
+    {
+      "id": "main:0020",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 634.5009,
+      "bbox": [
+        8.5,
+        8.2869,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[23.75,50.00]",
+          "actual": 30.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 2057,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 545880\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.181\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1518\n   Facets:       3032"
+    },
+    {
+      "id": "main:0021",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 30.0072,
+      "bbox": [
+        4.3015,
+        4.55,
+        6.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2.5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[5.70,12.00]",
+          "actual": 6.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1467,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 194864\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.083\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      490\n   Facets:        976"
+    },
+    {
+      "id": "main:0022",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 45895.2052,
+      "bbox": [
+        71.5371,
+        71.969,
+        14.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=71.280",
+          "actual": 71.969,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=216.000",
+          "actual": 71.969,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 66.0,
+          "actual": 66.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 45895.2052,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2869,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 668328\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.052\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2528"
+    },
+    {
+      "id": "main:0023",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 44634.9821,
+      "bbox": [
+        84.9795,
+        84.9795,
+        9.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=84.150",
+          "actual": 84.9795,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=255.000",
+          "actual": 84.9795,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 80.0,
+          "actual": 80.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 44634.9821,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2973,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 964008\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.064\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   3648"
+    },
+    {
+      "id": "main:0024",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 8003.66,
+      "bbox": [
+        25.9903,
+        25.9903,
+        18.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=25.740",
+          "actual": 25.9903,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=78.000",
+          "actual": 25.9903,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 24.0,
+          "actual": 24.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 8003.66,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2810,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 710232\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.060\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2684"
+    },
+    {
+      "id": "main:0025",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 51169.7949,
+      "bbox": [
+        51.9964,
+        51.9964,
+        36.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=51.143",
+          "actual": 51.9964,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=154.980",
+          "actual": 51.9964,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 45.92,
+          "actual": 45.92,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 51169.7949,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2826,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 502536\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.051\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1900"
+    },
+    {
+      "id": "main:0026",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 24758.516,
+      "bbox": [
+        24.0,
+        27.5868,
+        130.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M16",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[114.00,240.00]",
+          "actual": 130.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 4670,
+      "stderr_tail": "n path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 2022600\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.646\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     6286\n   Facets:      12568"
+    },
+    {
+      "id": "main:0027",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 68997.8624,
+      "bbox": [
+        64.9757,
+        64.9757,
+        25.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=64.350",
+          "actual": 64.9757,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=195.000",
+          "actual": 64.9757,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 60.0,
+          "actual": 60.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 68997.8624,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2951,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 727464\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.059\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2752"
+    },
+    {
+      "id": "main:0028",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 1731.9517,
+      "bbox": [
+        16.0,
+        15.8833,
+        29.8
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[23.75,50.00]",
+          "actual": 29.8,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 2007,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 16\nGeometry cache size in bytes: 486072\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.152\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1158\n   Facets:       2312"
+    },
+    {
+      "id": "main:0029",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 2366.8486,
+      "bbox": [
+        29.1796,
+        29.1796,
+        5.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=27.720",
+          "actual": 29.1796,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=84.000",
+          "actual": 29.1796,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 24.0,
+          "actual": 24.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 2366.8486,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2690,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 397992\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.041\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1504"
+    },
+    {
+      "id": "main:0030",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "CGAL",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 107.0915,
+      "bbox": [
+        5.6,
+        5.5149,
+        14.4
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[11.40,24.00]",
+          "actual": 14.4,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 8560,
+      "stderr_tail": "\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 12533984\nTotal rendering time: 0:00:06.910\nTop level object is a 3D object (Nef polyhedron):\n   Simple:     yes\n   Vertices:     1187\n   Halfedges:    5856\n   Edges:        2928\n   Halffacets:   3488\n   Facets:       1744\n   Volumes:         2"
+    },
+    {
+      "id": "main:0031",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 24364.6513,
+      "bbox": [
+        25.0,
+        24.863,
+        50.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cylinder",
+          "status": "PASS",
+          "expected": 24543.692606170258,
+          "actual": 24364.6513,
+          "tolerance": 0.04,
+          "note": ""
+        },
+        {
+          "check": "bbox_diameter",
+          "status": "PASS",
+          "expected": 25.0,
+          "actual": 25.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 50.0,
+          "actual": 50.0,
+          "tolerance": 0.01,
+          "note": ""
+        }
+      ],
+      "wall_ms": 342,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 5160\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.013\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:        32"
+    },
+    {
+      "id": "main:0032",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 107566.7582,
+      "bbox": [
+        198.2078,
+        198.2078,
+        3.9
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=196.258",
+          "actual": 198.2078,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=594.720",
+          "actual": 198.2078,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 188.79999999999998,
+          "actual": 188.8,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 107566.7582,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3193,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 1210056\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.077\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   4580"
+    },
+    {
+      "id": "main:0033",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "CGAL",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 740.3325,
+      "bbox": [
+        10.0,
+        9.9452,
+        28.7743
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M6",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[23.75,50.00]",
+          "actual": 28.7743,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 13108,
+      "stderr_tail": "\nCGAL Polyhedrons in cache: 18\nCGAL cache size in bytes: 14606688\nTotal rendering time: 0:00:11.254\nTop level object is a 3D object (Nef polyhedron):\n   Simple:     yes\n   Vertices:     1435\n   Halfedges:    6860\n   Edges:        3430\n   Halffacets:   3996\n   Facets:       1998\n   Volumes:         2"
+    },
+    {
+      "id": "main:0034",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 337348.2691,
+      "bbox": [
+        123.9901,
+        123.9901,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=122.760",
+          "actual": 123.9901,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=372.000",
+          "actual": 123.9901,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 120.0,
+          "actual": 120.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 337348.2691,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3611,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 1791912\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.098\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   6784"
+    },
+    {
+      "id": "main:0035",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 1528.4017,
+      "bbox": [
+        15.7138,
+        15.7449,
+        30.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[28.50,60.00]",
+          "actual": 30.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 2268,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 397120\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.146\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1102\n   Facets:       2200"
+    },
+    {
+      "id": "main:0036",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 1540.5636,
+      "bbox": [
+        16.0,
+        15.8833,
+        24.8
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[19.00,40.00]",
+          "actual": 24.8,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1958,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 16\nGeometry cache size in bytes: 422712\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.146\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      950\n   Facets:       1896"
+    },
+    {
+      "id": "main:0037",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 17735.4966,
+      "bbox": [
+        60.0,
+        30.0,
+        10.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<18000.00",
+          "actual": 17735.4966,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 289,
+      "stderr_tail": "cation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 4392\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.020\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:       28\n   Facets:         56"
+    },
+    {
+      "id": "main:0038",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 63.8976,
+      "bbox": [
+        5.1887,
+        5.2687,
+        10.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[9.50,20.00]",
+          "actual": 10.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1743,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 31\nGeometry cache size in bytes: 325384\nCGAL Polyhedrons in cache: 14\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.141\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      900\n   Facets:       1796"
+    },
+    {
+      "id": "main:0039",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 26230.0144,
+      "bbox": [
+        61.4222,
+        64.1364,
+        12.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=59.400",
+          "actual": 64.1364,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=180.000",
+          "actual": 64.1364,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 50.0,
+          "actual": 50.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 26230.0144,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2398,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 334632\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.037\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1264"
+    },
+    {
+      "id": "main:0040",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 115200.0,
+      "bbox": [
+        120.0,
+        120.0,
+        8.0
+      ],
+      "checks": [
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 8.0,
+          "actual": 8.0,
+          "tolerance": 0.01,
+          "note": ""
+        }
+      ],
+      "wall_ms": 262,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 2\nGeometry cache size in bytes: 944\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Triangles:     12"
+    },
+    {
+      "id": "main:0041",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 18245.719,
+      "bbox": [
+        59.6142,
+        59.9742,
+        8.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=59.400",
+          "actual": 59.9742,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=180.000",
+          "actual": 59.9742,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 55.0,
+          "actual": 55.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 18245.719,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2947,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 668328\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.051\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2528"
+    },
+    {
+      "id": "main:0042",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 115.739,
+      "bbox": [
+        7.0,
+        7.0,
+        3.2
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 2017,
+      "stderr_tail": "tion path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 99888\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.046\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      132\n   Facets:        264"
+    },
+    {
+      "id": "main:0043",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 203817.6744,
+      "bbox": [
+        120.0,
+        60.0,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<216000.00",
+          "actual": 203817.6744,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 288,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 11112\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.022\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:       68\n   Facets:        132"
+    },
+    {
+      "id": "main:0045",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 47403.4773,
+      "bbox": [
+        50.0,
+        49.7261,
+        25.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<62157.63",
+          "actual": 47403.4773,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 292,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 5\nGeometry cache size in bytes: 11016\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.025\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:      108\n   Facets:        224"
+    },
+    {
+      "id": "main:0046",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 42000.0,
+      "bbox": [
+        350.0,
+        120.0,
+        1.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cube",
+          "status": "PASS",
+          "expected": 42000.0,
+          "actual": 42000.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_x",
+          "status": "PASS",
+          "expected": 350.0,
+          "actual": 350.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_y",
+          "status": "PASS",
+          "expected": 120.0,
+          "actual": 120.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_z",
+          "status": "PASS",
+          "expected": 1.0,
+          "actual": 1.0,
+          "tolerance": 0.02,
+          "note": ""
+        }
+      ],
+      "wall_ms": 268,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0047",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 539.1516,
+      "bbox": [
+        10.8029,
+        10.9166,
+        20.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M6",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[19.00,40.00]",
+          "actual": 20.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1650,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 310272\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.118\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      840\n   Facets:       1676"
+    },
+    {
+      "id": "main:0048",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 5735.4966,
+      "bbox": [
+        30.0,
+        20.0,
+        10.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<6000.00",
+          "actual": 5735.4966,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 281,
+      "stderr_tail": "cation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 4392\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.019\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:       28\n   Facets:         56"
+    },
+    {
+      "id": "main:0049",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 6055.82,
+      "bbox": [
+        29.1796,
+        29.1796,
+        15.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=27.720",
+          "actual": 29.1796,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=84.000",
+          "actual": 29.1796,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 24.0,
+          "actual": 24.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 6055.82,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2729,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 397992\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.036\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1504"
+    },
+    {
+      "id": "main:0050",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 61779.0557,
+      "bbox": [
+        80.0,
+        40.0,
+        20.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<64000.00",
+          "actual": 61779.0557,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 286,
+      "stderr_tail": "cation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 7416\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.021\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:       46\n   Facets:         92"
+    },
+    {
+      "id": "main:0051",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 36859629.924,
+      "bbox": [
+        1081.5271,
+        1081.5271,
+        42.3
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=1070.764",
+          "actual": 1081.5271,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=3244.740",
+          "actual": 1081.5271,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 1055.2,
+          "actual": 1055.2,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 36859629.924,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3709,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 2394888\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.126\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   9068"
+    },
+    {
+      "id": "main:0052",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 14114.4683,
+      "bbox": [
+        60.0,
+        60.0,
+        5.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cylinder",
+          "status": "PASS",
+          "expected": 14137.166941154068,
+          "actual": 14114.4683,
+          "tolerance": 0.04,
+          "note": ""
+        },
+        {
+          "check": "bbox_diameter",
+          "status": "PASS",
+          "expected": 60.0,
+          "actual": 60.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 5.0,
+          "actual": 5.0,
+          "tolerance": 0.01,
+          "note": ""
+        }
+      ],
+      "wall_ms": 269,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 10872\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.010\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:        66"
+    },
+    {
+      "id": "main:0053",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 376.349,
+      "bbox": [
+        9.5,
+        9.448,
+        18.75
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[15.20,32.00]",
+          "actual": 18.75,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1737,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 19\nGeometry cache size in bytes: 442320\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.141\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1116\n   Facets:       2228"
+    },
+    {
+      "id": "main:0055",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 461.9435,
+      "bbox": [
+        10.5,
+        10.4425,
+        15.3
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M6",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[11.40,24.00]",
+          "actual": 15.3,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1551,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 19\nGeometry cache size in bytes: 324792\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.106\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      732\n   Facets:       1460"
+    },
+    {
+      "id": "main:0056",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 595791.602,
+      "bbox": [
+        250.0,
+        120.0,
+        20.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<600000.00",
+          "actual": 595791.602,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 327,
+      "stderr_tail": "tion path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 42312\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.055\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      4\n   Vertices:      392\n   Facets:        796"
+    },
+    {
+      "id": "main:0057",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 376.349,
+      "bbox": [
+        9.5,
+        9.448,
+        18.75
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[15.20,32.00]",
+          "actual": 18.75,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1839,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 19\nGeometry cache size in bytes: 442320\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.197\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1116\n   Facets:       2228"
+    },
+    {
+      "id": "main:0058",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 715.4592,
+      "bbox": [
+        10.8978,
+        10.8978,
+        15.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=9.900",
+          "actual": 10.8978,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=30.000",
+          "actual": 10.8978,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 8.0,
+          "actual": 8.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 715.4592,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2868,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 271272\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.039\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1024"
+    },
+    {
+      "id": "main:0059",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 450698.4565,
+      "bbox": [
+        245.988,
+        245.988,
+        10.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=243.540",
+          "actual": 245.988,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=738.000",
+          "actual": 245.988,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 240.0,
+          "actual": 240.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 450698.4565,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3611,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 2383272\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.121\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   9024"
+    },
+    {
+      "id": "main:0060",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 3767.4312,
+      "bbox": [
+        40.0,
+        40.0,
+        3.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cylinder",
+          "status": "PASS",
+          "expected": 3769.9111843077517,
+          "actual": 3767.4312,
+          "tolerance": 0.04,
+          "note": ""
+        },
+        {
+          "check": "bbox_diameter",
+          "status": "PASS",
+          "expected": 40.0,
+          "actual": 40.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 3.0,
+          "actual": 3.0,
+          "tolerance": 0.01,
+          "note": ""
+        }
+      ],
+      "wall_ms": 265,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 16920\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.011\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:       102"
+    },
+    {
+      "id": "main:0061",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 68997.8624,
+      "bbox": [
+        64.9757,
+        64.9757,
+        25.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=64.350",
+          "actual": 64.9757,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=195.000",
+          "actual": 64.9757,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 60.0,
+          "actual": 60.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 68997.8624,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2795,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 727464\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.053\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2752"
+    },
+    {
+      "id": "main:0062",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 9184.4024,
+      "bbox": [
+        10.0,
+        10.0,
+        120.0
+      ],
+      "checks": [
+        {
+          "check": "volume_prism",
+          "status": "PASS",
+          "expected": 9184.402376762155,
+          "actual": 9184.4024,
+          "tolerance": 0.03,
+          "note": "n=16 segments (OpenSCAD fragment rule): regular 16-gon, not a circle"
+        },
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 120.0,
+          "actual": 120.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_diameter",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "$fn/16: bbox of a low-segment prism depends on its rotation"
+        }
+      ],
+      "wall_ms": 279,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 2808\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.009\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:        18"
+    },
+    {
+      "id": "main:0063",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 58475.163,
+      "bbox": [
+        50.0,
+        49.7261,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cylinder",
+          "status": "PASS",
+          "expected": 58904.86225480862,
+          "actual": 58475.163,
+          "tolerance": 0.04,
+          "note": ""
+        },
+        {
+          "check": "bbox_diameter",
+          "status": "PASS",
+          "expected": 50.0,
+          "actual": 50.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 30.0,
+          "actual": 30.0,
+          "tolerance": 0.01,
+          "note": ""
+        }
+      ],
+      "wall_ms": 267,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 5160\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.009\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:        32"
+    },
+    {
+      "id": "main:0064",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 2370614.6281,
+      "bbox": [
+        277.7255,
+        277.7255,
+        44.1
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=275.002",
+          "actual": 277.7255,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=833.340",
+          "actual": 277.7255,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 263.15999999999997,
+          "actual": 263.16,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 2370614.6281,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3116,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 1088616\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.100\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   4120"
+    },
+    {
+      "id": "main:0065",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 23585.4741,
+      "bbox": [
+        40.0,
+        40.0,
+        20.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<32000.00",
+          "actual": 23585.4741,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 322,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 22536\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.032\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      232\n   Facets:        464"
+    },
+    {
+      "id": "main:0066",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "CGAL",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 67.493,
+      "bbox": [
+        5.7,
+        5.6134,
+        9.65
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[7.60,16.00]",
+          "actual": 9.65,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 7904,
+      "stderr_tail": "4\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 8828544\nTotal rendering time: 0:00:05.789\nTop level object is a 3D object (Nef polyhedron):\n   Simple:     yes\n   Vertices:      850\n   Halfedges:    4144\n   Edges:        2072\n   Halffacets:   2452\n   Facets:       1226\n   Volumes:         2"
+    },
+    {
+      "id": "main:0067",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 108000.0,
+      "bbox": [
+        120.0,
+        60.0,
+        15.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cube",
+          "status": "PASS",
+          "expected": 108000.0,
+          "actual": 108000.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_x",
+          "status": "PASS",
+          "expected": 120.0,
+          "actual": 120.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_y",
+          "status": "PASS",
+          "expected": 60.0,
+          "actual": 60.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_z",
+          "status": "PASS",
+          "expected": 15.0,
+          "actual": 15.0,
+          "tolerance": 0.02,
+          "note": ""
+        }
+      ],
+      "wall_ms": 280,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.008\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0068",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 47982.4714,
+      "bbox": [
+        40.0,
+        39.7809,
+        40.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<63649.44",
+          "actual": 47982.4714,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 284,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 4\nGeometry cache size in bytes: 12072\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.021\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:       88\n   Facets:        176"
+    },
+    {
+      "id": "main:0069",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 115.739,
+      "bbox": [
+        7.0,
+        7.0,
+        3.2
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 2044,
+      "stderr_tail": "tion path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 99888\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.047\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      132\n   Facets:        264"
+    },
+    {
+      "id": "main:0070",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 63.8976,
+      "bbox": [
+        5.1887,
+        5.2687,
+        10.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[9.50,20.00]",
+          "actual": 10.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1728,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 31\nGeometry cache size in bytes: 325384\nCGAL Polyhedrons in cache: 14\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.138\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      900\n   Facets:       1796"
+    },
+    {
+      "id": "main:0071",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 5957.8813,
+      "bbox": [
+        37.2219,
+        38.8666,
+        12.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=35.996",
+          "actual": 38.8666,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=109.080",
+          "actual": 38.8666,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 30.299999999999997,
+          "actual": 30.3,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 5957.8813,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2409,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 349416\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.032\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1320"
+    },
+    {
+      "id": "main:0072",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 64.7885,
+      "bbox": [
+        5.0431,
+        5.2687,
+        10.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[9.50,20.00]",
+          "actual": 10.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1658,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 298032\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.115\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      814\n   Facets:       1624"
+    },
+    {
+      "id": "main:0073",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 6919.969,
+      "bbox": [
+        21.9889,
+        21.9889,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=21.780",
+          "actual": 21.9889,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=66.000",
+          "actual": 21.9889,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 20.0,
+          "actual": 20.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 6919.969,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2686,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 609192\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.048\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2304"
+    },
+    {
+      "id": "main:0077",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 75167.0828,
+      "bbox": [
+        64.2618,
+        65.4123,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=63.360",
+          "actual": 65.4123,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=192.000",
+          "actual": 65.4123,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 56.0,
+          "actual": 56.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 75167.0828,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2925,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 461352\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.043\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1744"
+    },
+    {
+      "id": "main:0078",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 621.2374,
+      "bbox": [
+        8.5,
+        8.2869,
+        17.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 3058,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 28\nGeometry cache size in bytes: 443040\nCGAL Polyhedrons in cache: 16\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.235\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     1107\n   Facets:       2214"
+    },
+    {
+      "id": "main:0079",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 600000.0,
+      "bbox": [
+        250.0,
+        120.0,
+        20.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cube",
+          "status": "PASS",
+          "expected": 600000.0,
+          "actual": 600000.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_x",
+          "status": "PASS",
+          "expected": 250.0,
+          "actual": 250.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_y",
+          "status": "PASS",
+          "expected": 120.0,
+          "actual": 120.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_z",
+          "status": "PASS",
+          "expected": 20.0,
+          "actual": 20.0,
+          "tolerance": 0.02,
+          "note": ""
+        }
+      ],
+      "wall_ms": 297,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.008\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0080",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 16960.5063,
+      "bbox": [
+        24.0,
+        23.8685,
+        76.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M16",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[57.00,120.00]",
+          "actual": 76.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 3086,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 1109640\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.396\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     3160\n   Facets:       6316"
+    },
+    {
+      "id": "main:0081",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 4670.4079,
+      "bbox": [
+        25.9903,
+        25.9903,
+        14.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=25.740",
+          "actual": 25.9903,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=78.000",
+          "actual": 25.9903,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 24.0,
+          "actual": 24.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 4670.4079,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3004,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 730632\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.054\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2764"
+    },
+    {
+      "id": "main:0082",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 105.6085,
+      "bbox": [
+        5.3342,
+        5.4164,
+        11.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[7.60,16.00]",
+          "actual": 11.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1620,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 309576\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.105\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      775\n   Facets:       1546"
+    },
+    {
+      "id": "main:0083",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 12500.0,
+      "bbox": [
+        50.0,
+        50.0,
+        5.0
+      ],
+      "checks": [
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 5.0,
+          "actual": 5.0,
+          "tolerance": 0.01,
+          "note": ""
+        }
+      ],
+      "wall_ms": 270,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 2\nGeometry cache size in bytes: 944\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Triangles:     12"
+    },
+    {
+      "id": "main:0084",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 16960.5063,
+      "bbox": [
+        24.0,
+        23.8685,
+        76.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M16",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[57.00,120.00]",
+          "actual": 76.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 2993,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 1109640\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.346\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     3160\n   Facets:       6316"
+    },
+    {
+      "id": "main:0085",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 89664.5705,
+      "bbox": [
+        250.0,
+        120.0,
+        3.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<90000.00",
+          "actual": 89664.5705,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 296,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 6\nGeometry cache size in bytes: 21552\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.034\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      4\n   Vertices:      200\n   Facets:        412"
+    },
+    {
+      "id": "main:0086",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 24000.0,
+      "bbox": [
+        80.0,
+        60.0,
+        5.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cube",
+          "status": "PASS",
+          "expected": 24000.0,
+          "actual": 24000.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_x",
+          "status": "PASS",
+          "expected": 80.0,
+          "actual": 80.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_y",
+          "status": "PASS",
+          "expected": 60.0,
+          "actual": 60.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_z",
+          "status": "PASS",
+          "expected": 5.0,
+          "actual": 5.0,
+          "tolerance": 0.02,
+          "note": ""
+        }
+      ],
+      "wall_ms": 260,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0087",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "CGAL",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 144.2402,
+      "bbox": [
+        7.0,
+        6.9287,
+        10.5015
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[7.60,16.00]",
+          "actual": 10.5015,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 7936,
+      "stderr_tail": "2\nCGAL Polyhedrons in cache: 18\nCGAL cache size in bytes: 7172000\nTotal rendering time: 0:00:06.316\nTop level object is a 3D object (Nef polyhedron):\n   Simple:     yes\n   Vertices:      727\n   Halfedges:    3364\n   Edges:        1682\n   Halffacets:   1916\n   Facets:        958\n   Volumes:         2"
+    },
+    {
+      "id": "main:0088",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 73125.0,
+      "bbox": [
+        45.0,
+        25.0,
+        65.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cube",
+          "status": "PASS",
+          "expected": 73125.0,
+          "actual": 73125.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_x",
+          "status": "PASS",
+          "expected": 45.0,
+          "actual": 45.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_y",
+          "status": "PASS",
+          "expected": 25.0,
+          "actual": 25.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_z",
+          "status": "PASS",
+          "expected": 65.0,
+          "actual": 65.0,
+          "tolerance": 0.02,
+          "note": ""
+        }
+      ],
+      "wall_ms": 279,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0089",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 44957.3646,
+      "bbox": [
+        54.4888,
+        54.4888,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=49.500",
+          "actual": 54.4888,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=150.000",
+          "actual": 54.4888,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 40.0,
+          "actual": 40.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 44957.3646,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2581,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 254040\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.027\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:    956"
+    },
+    {
+      "id": "main:0090",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 791149.1578,
+      "bbox": [
+        208.4419,
+        208.4419,
+        27.7
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=206.435",
+          "actual": 208.4419,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=625.560",
+          "actual": 208.4419,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 192.48,
+          "actual": 192.48,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 791149.1578,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2853,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 727464\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.051\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2752"
+    },
+    {
+      "id": "main:0091",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 93530.7449,
+      "bbox": [
+        120.0,
+        103.923,
+        10.0
+      ],
+      "checks": [
+        {
+          "check": "volume_prism",
+          "status": "PASS",
+          "expected": 93530.74360871936,
+          "actual": 93530.7449,
+          "tolerance": 0.03,
+          "note": "n=6 segments (OpenSCAD fragment rule): regular 6-gon, not a circle"
+        },
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 10.0,
+          "actual": 10.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_diameter",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "$fn/6: bbox of a low-segment prism depends on its rotation"
+        }
+      ],
+      "wall_ms": 273,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 1128\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.008\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         8"
+    },
+    {
+      "id": "main:0093",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 138.6226,
+      "bbox": [
+        5.3342,
+        5.4164,
+        19.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[15.20,32.00]",
+          "actual": 19.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 2629,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 16\nGeometry cache size in bytes: 555024\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.188\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1555\n   Facets:       3106"
+    },
+    {
+      "id": "main:0094",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 70929.4018,
+      "bbox": [
+        144.2664,
+        145.1375,
+        5.2
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=143.748",
+          "actual": 145.1375,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=435.600",
+          "actual": 145.1375,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 133.1,
+          "actual": 133.1,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 70929.4018,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2824,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 668328\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.048\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   2528"
+    },
+    {
+      "id": "main:0095",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 37772.0059,
+      "bbox": [
+        74.9779,
+        74.9779,
+        10.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=74.250",
+          "actual": 74.9779,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=225.000",
+          "actual": 74.9779,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 70.0,
+          "actual": 70.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 37772.0059,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2961,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 845736\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.058\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   3200"
+    },
+    {
+      "id": "main:0096",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 12800.0,
+      "bbox": [
+        40.0,
+        40.0,
+        8.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cube",
+          "status": "PASS",
+          "expected": 12800.0,
+          "actual": 12800.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_x",
+          "status": "PASS",
+          "expected": 40.0,
+          "actual": 40.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_y",
+          "status": "PASS",
+          "expected": 40.0,
+          "actual": 40.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_z",
+          "status": "PASS",
+          "expected": 8.0,
+          "actual": 8.0,
+          "tolerance": 0.02,
+          "note": ""
+        }
+      ],
+      "wall_ms": 277,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.008\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0097",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 789.1474,
+      "bbox": [
+        13.0,
+        13.0,
+        6.5
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 2290,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 201552\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.072\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      336\n   Facets:        672"
+    },
+    {
+      "id": "main:0098",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 77650.9707,
+      "bbox": [
+        119.9646,
+        119.9646,
+        8.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=118.800",
+          "actual": 119.9646,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=360.000",
+          "actual": 119.9646,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 112.0,
+          "actual": 112.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 77650.9707,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2879,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 845736\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.064\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   3200"
+    },
+    {
+      "id": "main:0099",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 13962962.9801,
+      "bbox": [
+        617.124,
+        617.124,
+        49.5
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=610.988",
+          "actual": 617.124,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=1851.480",
+          "actual": 617.124,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 600.48,
+          "actual": 600.48,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 13962962.9801,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3798,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 2146728\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.117\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   8128"
+    },
+    {
+      "id": "main:0100",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 308.3513,
+      "bbox": [
+        10.0,
+        11.547,
+        5.2
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M6",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "across_flats_iso4032",
+          "status": "PASS",
+          "expected": 10.0,
+          "actual": 10.0,
+          "tolerance": 0.08,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2202,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 164496\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.066\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      256\n   Facets:        512"
+    },
+    {
+      "id": "main:0101",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 2486.823,
+      "bbox": [
+        18.0,
+        20.6901,
+        14.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M12",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "across_flats_iso4032",
+          "status": "PASS",
+          "expected": 18.0,
+          "actual": 18.0,
+          "tolerance": 0.08,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2563,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 360840\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.129\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      744\n   Facets:       1488"
+    },
+    {
+      "id": "main:0102",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 193.6866,
+      "bbox": [
+        8.0,
+        7.9417,
+        11.0489
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[7.60,16.00]",
+          "actual": 11.0489,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1508,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 19\nGeometry cache size in bytes: 267784\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.101\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      632\n   Facets:       1260"
+    },
+    {
+      "id": "main:0103",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 938527.156,
+      "bbox": [
+        204.99,
+        204.99,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=202.950",
+          "actual": 204.99,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=615.000",
+          "actual": 204.99,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 200.0,
+          "actual": 200.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 938527.156,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3545,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 2383272\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.120\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   9024"
+    },
+    {
+      "id": "main:0105",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 241.631,
+      "bbox": [
+        8.8928,
+        9.07,
+        12.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[11.40,24.00]",
+          "actual": 12.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1510,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 232536\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.092\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      588\n   Facets:       1172"
+    },
+    {
+      "id": "main:0106",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 3187.5767,
+      "bbox": [
+        40.0,
+        20.0,
+        4.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<3200.00",
+          "actual": 3187.5767,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 292,
+      "stderr_tail": "cation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 9096\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.028\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:       56\n   Facets:        112"
+    },
+    {
+      "id": "main:0107",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 57.3794,
+      "bbox": [
+        5.1887,
+        5.2687,
+        8.01
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[7.60,16.00]",
+          "actual": 8.01,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1459,
+      "stderr_tail": "tion path is '/').\nGeometries in cache: 9\nGeometry cache size in bytes: 235320\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.092\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      611\n   Facets:       1218"
+    },
+    {
+      "id": "main:0108",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 683932.4729,
+      "bbox": [
+        194.0085,
+        194.0085,
+        25.9
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=192.100",
+          "actual": 194.0085,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=582.120",
+          "actual": 194.0085,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 184.8,
+          "actual": 184.8,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 683932.4729,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2928,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 1211112\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.076\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   4584"
+    },
+    {
+      "id": "main:0110",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 324294.647,
+      "bbox": [
+        275.6736,
+        275.6736,
+        6.2
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=272.983",
+          "actual": 275.6736,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=827.220",
+          "actual": 275.6736,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 259.52,
+          "actual": 259.52,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 324294.647,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3030,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 964008\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.065\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   3648"
+    },
+    {
+      "id": "main:0111",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 115.739,
+      "bbox": [
+        7.0,
+        7.0,
+        3.2
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 1988,
+      "stderr_tail": "tion path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 99888\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.046\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      132\n   Facets:        264"
+    },
+    {
+      "id": "main:0112",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 308.817,
+      "bbox": [
+        6.8582,
+        6.9288,
+        24.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[19.00,40.00]",
+          "actual": 24.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 2506,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 16\nGeometry cache size in bytes: 504336\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.178\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1394\n   Facets:       2784"
+    },
+    {
+      "id": "main:0113",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 3229.7707,
+      "bbox": [
+        29.1796,
+        29.1796,
+        8.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=27.720",
+          "actual": 29.1796,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=84.000",
+          "actual": 29.1796,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 24.0,
+          "actual": 24.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 3229.7707,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2756,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 397992\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.042\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   1504"
+    },
+    {
+      "id": "main:0114",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 150000.0,
+      "bbox": [
+        250.0,
+        120.0,
+        5.0
+      ],
+      "checks": [
+        {
+          "check": "volume_cube",
+          "status": "PASS",
+          "expected": 150000.0,
+          "actual": 150000.0,
+          "tolerance": 0.01,
+          "note": ""
+        },
+        {
+          "check": "bbox_x",
+          "status": "PASS",
+          "expected": 250.0,
+          "actual": 250.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_y",
+          "status": "PASS",
+          "expected": 120.0,
+          "actual": 120.0,
+          "tolerance": 0.02,
+          "note": ""
+        },
+        {
+          "check": "bbox_z",
+          "status": "PASS",
+          "expected": 5.0,
+          "actual": 5.0,
+          "tolerance": 0.02,
+          "note": ""
+        }
+      ],
+      "wall_ms": 271,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 1\nGeometry cache size in bytes: 792\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.009\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Facets:         6"
+    },
+    {
+      "id": "main:0116",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 144810.6361,
+      "bbox": [
+        150.0,
+        150.0,
+        10.0
+      ],
+      "checks": [
+        {
+          "check": "no_analytic_expectation",
+          "status": "SKIP",
+          "expected": null,
+          "actual": null,
+          "tolerance": null,
+          "note": "family/params not analytically checkable"
+        }
+      ],
+      "wall_ms": 305,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 50760\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.044\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      400\n   Facets:        796"
+    },
+    {
+      "id": "main:0117",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 23505.9428,
+      "bbox": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<27000.00",
+          "actual": 23505.9428,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 279,
+      "stderr_tail": "cation path is '/').\nGeometries in cache: 3\nGeometry cache size in bytes: 9096\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.019\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:       56\n   Facets:        108"
+    },
+    {
+      "id": "main:0118",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "CGAL",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 498.9537,
+      "bbox": [
+        8.4713,
+        8.4856,
+        28.2596
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[23.75,50.00]",
+          "actual": 28.2596,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 12047,
+      "stderr_tail": "\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 16870384\nTotal rendering time: 0:00:10.192\nTop level object is a 3D object (Nef polyhedron):\n   Simple:     yes\n   Vertices:     1610\n   Halfedges:    7910\n   Edges:        3955\n   Halffacets:   4696\n   Facets:       2348\n   Volumes:         2"
+    },
+    {
+      "id": "main:0119",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "CGAL",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 155.7542,
+      "bbox": [
+        7.6,
+        7.6,
+        12.2
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M4",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[9.50,20.00]",
+          "actual": 12.2,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 7204,
+      "stderr_tail": "2\nCGAL Polyhedrons in cache: 12\nCGAL cache size in bytes: 8263296\nTotal rendering time: 0:00:05.135\nTop level object is a 3D object (Nef polyhedron):\n   Simple:     yes\n   Vertices:      796\n   Halfedges:    3880\n   Edges:        1940\n   Halffacets:   2296\n   Facets:       1148\n   Volumes:         2"
+    },
+    {
+      "id": "main:0120",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 104724.3967,
+      "bbox": [
+        171.9985,
+        171.9985,
+        5.2
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=170.320",
+          "actual": 171.9985,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=516.120",
+          "actual": 171.9985,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 161.92,
+          "actual": 161.92,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 104724.3967,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3175,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 975624\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.085\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   3692"
+    },
+    {
+      "id": "main:0121",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 15576.2832,
+      "bbox": [
+        24.0,
+        23.8685,
+        76.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M16",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[57.00,120.00]",
+          "actual": 76.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 3481,
+      "stderr_tail": "on path is '/').\nGeometries in cache: 16\nGeometry cache size in bytes: 1120080\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.360\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     3172\n   Facets:       6340"
+    },
+    {
+      "id": "main:0123",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 971.2369,
+      "bbox": [
+        10.0,
+        10.0,
+        31.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M6",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[23.75,50.00]",
+          "actual": 31.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1856,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 462864\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.149\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1224\n   Facets:       2444"
+    },
+    {
+      "id": "main:0124",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 303861.4197,
+      "bbox": [
+        185.9852,
+        185.9852,
+        12.0
+      ],
+      "checks": [
+        {
+          "check": "tip_not_below_pitch_plus_2mod",
+          "status": "PASS",
+          "expected": ">=184.140",
+          "actual": 185.9852,
+          "tolerance": 0.01,
+          "note": "lower bound; hubs may exceed it, undercut compensation may add up to ~10 %"
+        },
+        {
+          "check": "tip_upper_sanity",
+          "status": "PASS",
+          "expected": "<=558.000",
+          "actual": 185.9852,
+          "tolerance": null,
+          "note": "catches nonsense geometry, not hub geometry"
+        },
+        {
+          "check": "pitch_diameter",
+          "status": "PASS",
+          "expected": 180.0,
+          "actual": 180.0,
+          "tolerance": null,
+          "note": ""
+        },
+        {
+          "check": "volume_positive",
+          "status": "PASS",
+          "expected": null,
+          "actual": 303861.4197,
+          "tolerance": null,
+          "note": ""
+        }
+      ],
+      "wall_ms": 3536,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 12\nGeometry cache size in bytes: 1791912\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.119\nTop level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:   6784"
+    },
+    {
+      "id": "main:0125",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 668.9468,
+      "bbox": [
+        13.0,
+        14.861,
+        6.8
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M8",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "across_flats_iso4032",
+          "status": "PASS",
+          "expected": 13.0,
+          "actual": 13.0,
+          "tolerance": 0.08,
+          "note": ""
+        }
+      ],
+      "wall_ms": 2295,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 14\nGeometry cache size in bytes: 226704\nCGAL Polyhedrons in cache: 6\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.104\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:      444\n   Facets:        888"
+    },
+    {
+      "id": "main:0126",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 8559.5089,
+      "bbox": [
+        54.2705,
+        57.0634,
+        4.0
+      ],
+      "checks": [
+        {
+          "check": "bbox_height",
+          "status": "PASS",
+          "expected": 4.0,
+          "actual": 4.0,
+          "tolerance": 0.01,
+          "note": ""
+        }
+      ],
+      "wall_ms": 284,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 2\nGeometry cache size in bytes: 1152\nCGAL Polyhedrons in cache: 0\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.007\nTop level object is a 3D object (PolySet):\n   Convex:       yes\n   Triangles:     16"
+    },
+    {
+      "id": "main:0127",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 971.2369,
+      "bbox": [
+        10.0,
+        10.0,
+        31.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M6",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[23.75,50.00]",
+          "actual": 31.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1860,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 462864\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.146\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1224\n   Facets:       2444"
+    },
+    {
+      "id": "main:0128",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "CGAL",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 45.1853,
+      "bbox": [
+        4.4508,
+        4.4753,
+        9.5459
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M2.5",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[7.60,16.00]",
+          "actual": 9.5459,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 9681,
+      "stderr_tail": "\nCGAL Polyhedrons in cache: 18\nCGAL cache size in bytes: 10174192\nTotal rendering time: 0:00:07.938\nTop level object is a 3D object (Nef polyhedron):\n   Simple:     yes\n   Vertices:     1011\n   Halfedges:    4788\n   Edges:        2394\n   Halffacets:   2772\n   Facets:       1386\n   Volumes:         2"
+    },
+    {
+      "id": "main:0129",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 234633.1288,
+      "bbox": [
+        250.0,
+        120.0,
+        8.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<240000.00",
+          "actual": 234633.1288,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 304,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 8\nGeometry cache size in bytes: 29856\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.048\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      6\n   Vertices:      296\n   Facets:        612"
+    },
+    {
+      "id": "main:0130",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 147.0835,
+      "bbox": [
+        5.3342,
+        5.4164,
+        19.0
+      ],
+      "checks": [
+        {
+          "check": "bosl2_spec_exists",
+          "status": "PASS",
+          "expected": "BOSL2 accepts it",
+          "actual": "M3",
+          "tolerance": null,
+          "note": "verified by compiling a probe"
+        },
+        {
+          "check": "length_band",
+          "status": "PASS",
+          "expected": "[15.20,32.00]",
+          "actual": 19.0,
+          "tolerance": null,
+          "note": "sanity band incl. head; not metrology"
+        }
+      ],
+      "wall_ms": 1981,
+      "stderr_tail": "ion path is '/').\nGeometries in cache: 11\nGeometry cache size in bytes: 544584\nCGAL Polyhedrons in cache: 8\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.185\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1543\n   Facets:       3082"
+    },
+    {
+      "id": "main:0131",
+      "verdict": "PASS",
+      "reason": "OK",
+      "backend": "Manifold",
+      "compile_ok": true,
+      "geometry": "VALID",
+      "volume_mm3": 52803.5122,
+      "bbox": [
+        150.0,
+        150.0,
+        3.0
+      ],
+      "checks": [
+        {
+          "check": "material_removed",
+          "status": "PASS",
+          "expected": "<67500.00",
+          "actual": 52803.5122,
+          "tolerance": 1e-06,
+          "note": "a boolean must remove material; how much is a design choice, and small holes on a large plate are legitimate"
+        }
+      ],
+      "wall_ms": 313,
+      "stderr_tail": "ation path is '/').\nGeometries in cache: 5\nGeometry cache size in bytes: 44280\nCGAL Polyhedrons in cache: 1\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.050\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:      440\n   Facets:        888"
+    }
+  ]
+}

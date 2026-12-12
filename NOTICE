@@ -1,0 +1,28 @@
+openscad-bilingual-dataset
+Copyright 2026 the repository authors
+
+This product includes software developed at:
+
+  * BOSL2 (BelfrySCAD) -- BSD 2-Clause License, Copyright (c) 2017-2019 Revar Desmera.
+    Vendored verbatim at commit 8158a70535ac09fd6d84235a168610f941e10217 (BOSL_VERSION 2.0.791)
+    under third_party/BOSL2/. Its LICENSE file is retained there. Every .scad file in this
+    repository that says `include <BOSL2/...>` exercises that code; the vendored copy is what
+    makes the compile verdicts reproducible.
+
+  * OpenSCAD -- GPL-2.0-or-later. Used here as a *tool* (command-line compiler, WebAssembly
+    build 2025.01.19) to compile and measure the models. It is not vendored and is not linked
+    into any distributed work in this repository; its output (STL geometry) is not a derivative
+    work of the compiler. Verdicts record which build produced them.
+
+  * Qwen2.5-7B-Instruct -- Apache-2.0, Copyright 2024 Alibaba Cloud. Named as the *runtime*
+    model in Modelfile.chat. Neither the weights nor any fine-tuned adapter are distributed in
+    this repository.
+
+NOT distributed, on purpose:
+
+  * pulley-generator.scad (IanSC/openscad.pulley-generator, rbuckland/openscad.parametric-pulley,
+    original by droftarts). No licence is declared by any upstream copy, so the file is not
+    vendored and the 313 records that depend on it are quarantined with reason
+    LICENSE_UNVERIFIED (data/v2.0.0/quarantine.jsonl).
+
+Data in data/ and the dataset files under versions/ are licensed CC-BY-4.0 -- see DATA_LICENSE.md.

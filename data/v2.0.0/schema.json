@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pqrsq/openscad/data/v2.0.0/schema.json",
+  "title": "OpenSCAD bilingual dataset record (v2.0.0)",
+  "description": "One (prompt, code) training record with full provenance and per-record validation. Records live in data/v2.0.0/dataset.jsonl (one JSON object per line).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "provenance", "language", "family", "task_type", "prompt", "code",
+               "params", "deps", "validation", "groups", "splits", "synthetic"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(main|helical|newnut):[0-9]{4}$",
+      "description": "Stable record id: <source>:<zero-padded index in that source file>."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_file", "source_index", "source_record_id", "source_sha256", "transforms"],
+      "properties": {
+        "source_file": {"type": "string", "pattern": "^versions/.*\\.json$"},
+        "source_index": {"type": "integer", "minimum": 0},
+        "source_record_id": {"type": "string"},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "transforms": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["op", "detail"],
+            "properties": {
+              "op": {"enum": ["identity", "backend_fallback", "dedup_keep", "prompt_sync", "code_repair"]},
+              "detail": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "language": {"enum": ["FA", "EN"]},
+    "family": {
+      "enum": ["Screw", "Nut", "Screw+Nut", "Gear", "Pulley", "Boolean/Hole",
+               "Prim-Cube", "Prim-Cylinder", "Prim-Sphere", "Extrude"]
+    },
+    "task_type": {"enum": ["fastener", "gear", "pulley", "boolean", "primitive", "profile", "other"]},
+    "prompt": {"type": "string", "minLength": 1},
+    "code": {"type": "string", "minLength": 1},
+    "params": {
+      "type": "object",
+      "description": "Modelling parameters recovered from the code (regex-level; the compiler is the authority).",
+      "properties": {
+        "spec": {"type": "string"}, "head": {"type": "string"}, "drive": {"type": "string"},
+        "shape": {"type": "string"}, "thread": {"type": "string"}, "tolerance": {"type": "string"},
+        "length": {"type": "number"}, "thickness": {"type": ["number", "string"]},
+        "teeth": {"type": "integer"}, "module": {"type": "number"},
+        "pitch_diameter": {"type": "number"}, "shaft": {"type": "number"},
+        "nutwidth": {"type": "number"}, "width": {"type": "number"},
+        "h": {"type": "number"}, "d": {"type": "number"}, "r": {"type": "number"},
+        "height": {"type": "number"},
+        "size": {"type": "array", "items": {"type": "number"}},
+        "pulley_args": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "deps": {
+      "type": "object", "additionalProperties": false,
+      "required": ["includes", "external", "bosl2", "openscad"],
+      "properties": {
+        "includes": {"type": "array", "items": {"type": "string"}},
+        "external": {"type": "array", "items": {"type": "string"}},
+        "bosl2": {
+          "type": "object", "additionalProperties": false,
+          "required": ["version", "commit"],
+          "properties": {"version": {"const": "2.0.791"},
+                         "commit": {"const": "8158a70535ac09fd6d84235a168610f941e10217"}}
+        },
+        "openscad": {
+          "type": "object", "additionalProperties": false,
+          "required": ["version", "build"],
+          "properties": {"version": {"enum": ["2025.01.19", "native"]}, "build": {"type": "string"}}
+        }
+      }
+    },
+    "validation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["compile", "manifold", "bbox", "volume", "param_checks", "backend"],
+      "properties": {
+        "compile": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "error_class", "warnings", "wall_ms", "cache_key", "cache_parts"],
+          "properties": {
+            "status": {"enum": ["COMPILED"]},
+            "error_class": {"type": "string"},
+            "warnings": {"type": "integer", "minimum": 0},
+            "wall_ms": {"type": ["integer", "null"]},
+            "cache_key": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+            "cache_parts": {
+              "type": "object", "additionalProperties": false,
+              "required": ["normalization", "bosl2_commit", "openscad_build", "backend", "render_flags"],
+              "properties": {
+                "normalization": {"type": "string"},
+                "bosl2_commit": {"type": "string"},
+                "openscad_build": {"type": "string"},
+                "backend": {"enum": ["manifold", "cgal"]},
+                "render_flags": {"type": "string"}
+              }
+            }
+          }
+        },
+        "manifold": {
+          "type": "object", "additionalProperties": false,
+          "required": ["watertight", "n_bodies", "verdict"],
+          "properties": {
+            "watertight": {"type": "boolean"},
+            "n_bodies": {"type": "integer"},
+            "verdict": {"enum": ["VALID", "NOT_WATERTIGHT", "EMPTY", "LOAD_FAILED", "OUT_OF_SCALE"]}
+          }
+        },
+        "bbox": {
+          "type": "object", "additionalProperties": false, "required": ["extents"],
+          "properties": {"extents": {"type": "array", "minItems": 3, "maxItems": 3,
+                                     "items": {"type": "number", "minimum": 0}}}
+        },
+        "volume": {
+          "type": "object", "additionalProperties": false, "required": ["mm3"],
+          "properties": {"mm3": {"type": "number", "exclusiveMinimum": 0}}
+        },
+        "param_checks": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["check", "status"],
+            "properties": {
+              "check": {"type": "string"},
+              "status": {"enum": ["PASS", "FAIL", "SKIP"]},
+              "expected": {"type": ["number", "string", "array", "null"]},
+              "actual": {"type": ["number", "string", "array", "null"]},
+              "tolerance": {"type": ["number", "null"]},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "backend": {"enum": ["manifold", "cgal"]}
+      }
+    },
+    "groups": {
+      "type": "object", "additionalProperties": false,
+      "required": ["program_uid", "skeleton_id", "twin_group"],
+      "properties": {
+        "program_uid": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "skeleton_id": {"type": "string", "pattern": "^sk_[0-9a-f]{12}$"},
+        "twin_group": {"type": ["string", "null"]}
+      }
+    },
+    "splits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["split", "group_id"],
+      "properties": {
+        "split": {"enum": ["train", "val", "test_in_domain", "test_ood"]},
+        "group_id": {"type": "string", "pattern": "^g_[0-9a-f]{12}$"}
+      }
+    },
+    "synthetic": {"type": "boolean"}
+  }
+}
