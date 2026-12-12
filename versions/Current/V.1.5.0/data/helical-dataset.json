@@ -1,0 +1,5222 @@
+[
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ضخامت 6 میلیمتر، ماژول 1، با 55 دندانه، زاویه مارپیچ 12° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=55, thickness=6, helical=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with helical angle of 22°, with 26 teeth, thickness 25mm, module 1.25"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=26, thickness=25, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال تعداد دندانه ۳۲، مدول ۲ میلیمتر، ضخامت ۱۴ میلی‌متر، با زاویه ۱۸ درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=32, thickness=14, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with 23 teeth, mod 3, 35mm thick, helix angle 20 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=23, thickness=35, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه ۲۶، مدول ۶ میلیمتر، به ضخامت ۱۶، زاویه دنده ۳۸ درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=26, thickness=16, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with 44 teeth, module of 1, 10mm thick, 35° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=44, thickness=10, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ 54 دندانه، ماژول 1.5، ضخامت 18، زاویه مارپیچ 15° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=54, thickness=18, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, module 6, with 20 teeth, thickness of 28mm, 22 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=20, thickness=28, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال با ۲۲ دندانه، مدول ۴ میلیمتر، ضخامت ۲۸ میلی‌متر، زاویه هلیکس ۲۲ درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=22, thickness=28, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with 34 teeth, module of 1.5, 18mm thickness, helical angle of 30°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=34, thickness=18, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ 30 دندانه، مدول 1 میلیمتر، ضخامت 16 میلیمتر، زاویه هلیکس 18 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=30, thickness=16, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with tooth count 68, module of 2.5, 14mm thickness, helical angle of 30°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=68, thickness=14, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال زاویه مارپیچ 22 درجه، تعداد دندانه 24، ضخامت 35 میلیمتر، مدول 1 میلیمتر طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=24, thickness=35, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with tooth count 60, mod 2.5, 14mm thick, 15 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=60, thickness=14, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب با ۴۱ دندانه، مدول ۲، ضخامت ۴۰ میلیمتر، زاویه دنده ۲۵ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=41, thickness=40, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 62 teeth, module 1, thickness 14mm, helical angle of 28°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=62, thickness=14, helical=28);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 40، مدول 1.5، ضخامت 40، زاویه مارپیچ 10 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=40, thickness=40, helical=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 41 teeth, module 1, 22mm thick, helix angle 28 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=41, thickness=22, helical=28);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال ۳۱ دندانه، مدول ۸، به ضخامت ۲۸، با زاویه ۲۰ درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=8, teeth=31, thickness=28, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with tooth count 64, mod 1.25, thickness of 10mm, helix angle 35 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=64, thickness=10, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال با ۳۰ دندانه، مدول ۲.۵، ضخامت ۲۵، زاویه مارپیچ ۳۸ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=30, thickness=25, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, with 53 teeth, mod 1, 5mm thickness, helix angle 25 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=53, thickness=5, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه ۴۲، مدول ۰.۸، ضخامت ۱۰ میلی‌متر، با زاویه ۳۵ درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=42, thickness=10, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 57 teeth, module of 0.5, 18mm thickness, 38 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=57, thickness=18, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ضخامت ۱۸، مدول ۴، زاویه دنده ۴۰ درجه، تعداد دندانه ۴۰ طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=40, thickness=18, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 19 teeth, module 2.5, 20mm thickness, 15 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=19, thickness=20, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب 64 دندانه، ماژول 1.25، ضخامت 22 میلی‌متر، زاویه مارپیچ 35 درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=64, thickness=22, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with 64 teeth, module 2, 40mm thick, 30 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=64, thickness=40, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال ۵۳ دندانه، مدول ۰.۸ میلیمتر، ضخامت ۱۲، زاویه دنده ۱۸ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=53, thickness=12, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with tooth count 37, module 4, thickness 40mm, 25 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=37, thickness=40, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با ۶۶ دندانه، ماژول ۲، به ضخامت ۱۸، زاویه مارپیچ ۳۵° ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=66, thickness=18, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, tooth count 22, module 3, 12mm thick, 25 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=22, thickness=12, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ تعداد دندانه 51، ماژول 1، زاویه مارپیچ 35 درجه، به ضخامت 14"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=51, thickness=14, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, tooth count 30, module of 2, 22mm thick, 28 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=30, thickness=22, helical=28);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال ۵۸ دندانه، ماژول ۵، به ضخامت ۲۲، با زاویه ۳۸ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=58, thickness=22, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with tooth count 20, module 2, 12mm thick, helix angle 45 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=20, thickness=12, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال با ۳۴ دندانه، ماژول ۲.۵، ضخامت ۱۶، زاویه هلیکس ۲۰ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=34, thickness=16, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with 18 teeth, module 1.5, 10mm thickness, 35° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=18, thickness=10, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ 34 دندانه، ماژول 5، ضخامت 12 میلیمتر، زاویه دنده 20 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=34, thickness=12, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with module 1, thickness 6mm, 15 deg helical angle, tooth count 52"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=52, thickness=6, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با 36 دندانه، ماژول 1.25، ضخامت 25 میلی‌متر، زاویه دنده 35 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=36, thickness=25, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 68 teeth, module of 0.8, thickness of 20mm, helical angle of 22°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=68, thickness=20, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال ضخامت 25 میلیمتر، مدول 1.25، 26 دندانه، زاویه دنده 30 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=26, thickness=25, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, tooth count 28, module 1, 15mm thick, helix angle 15 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=28, thickness=15, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۲۴ دندانه، ماژول ۲، ضخامت ۲۵ میلی‌متر، با زاویه ۲۰ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=24, thickness=25, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with helix angle 15 degrees, with 27 teeth, thickness of 16mm, mod 4"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=27, thickness=16, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ تعداد دندانه ۳۸، زاویه هلیکس ۴۵ درجه، ضخامت ۱۲ میلیمتر، مدول ۱.۵ میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=38, thickness=12, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 28 teeth, 35mm thick, module 1.25, 18 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=28, thickness=35, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال مدول 2، با 30 دندانه، به ضخامت 20، زاویه هلیکس 35 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=30, thickness=20, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with module 3, 15mm thickness, helix angle 35 degrees, tooth count 68"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=68, thickness=15, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه ۲۴، مدول ۳، به ضخامت ۱۸، زاویه مارپیچ ۱۵ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=24, thickness=18, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, module of 3, thickness 8mm, 28 deg helical angle, with 54 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=54, thickness=8, helical=28);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال با 44 دندانه، مدول 2، ضخامت 16، با زاویه 30 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=44, thickness=16, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with 58 teeth, module 2, 40mm thick, 25 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=58, thickness=40, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ 60 دندانه، مدول 2، ضخامت 8 میلیمتر، با زاویه 20 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=60, thickness=8, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, 66 teeth, module 1, thickness of 22mm, 15° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=66, thickness=22, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال با ۴۹ دندانه، مدول ۲.۵، ضخامت ۴۰ میلیمتر، زاویه هلیکس ۱۵ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=49, thickness=40, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, 45 teeth, 40 deg helical angle, module of 3, thickness 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=45, thickness=8, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب با 18 دندانه، ماژول 2.5، ضخامت 10 میلیمتر، زاویه هلیکس 30 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=18, thickness=10, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with tooth count 19, module of 2.5, 8mm thickness, helical angle of 25°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=19, thickness=8, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با ۶۷ دندانه، مدول ۲، ضخامت ۱۶ میلیمتر، زاویه دنده ۱۵ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=67, thickness=16, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 62 teeth, module of 1, 18mm thickness, 30 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=62, thickness=18, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال ماژول ۳، ضخامت ۱۲ میلی‌متر، تعداد دندانه ۷۰، با زاویه ۳۰ درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=70, thickness=12, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 48 teeth, module of 1.5, 10mm thick, helix angle 20 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=48, thickness=10, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ زاویه مارپیچ ۳۵ درجه، تعداد دندانه ۶۴، مدول ۱ میلیمتر، به ضخامت ۳۰ ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=64, thickness=30, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, helical angle of 10°, module of 5, 20mm thick, tooth count 52"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=52, thickness=20, helical=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ 24 دندانه، مدول 5، ضخامت 30، با زاویه 22 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=24, thickness=30, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, tooth count 60, module 0.8, 30mm thick, 35 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=60, thickness=30, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال با ۶۲ دندانه، مدول ۰.۵، ضخامت ۱۲ میلی‌متر، زاویه مارپیچ ۲۵° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=62, thickness=12, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 42 teeth, module of 5, thickness 35mm, 35° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=42, thickness=35, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با ۲۱ دندانه، مدول ۱.۵ میلیمتر، ضخامت ۲۵، زاویه هلیکس ۱۵ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=21, thickness=25, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, 15° helix angle, module 2, tooth count 68, 8mm thick"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=68, thickness=8, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه ۴۹، مدول ۱.۲۵ میلیمتر، ضخامت ۳۵ میلیمتر، با زاویه ۳۰ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=49, thickness=35, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with tooth count 32, mod 1.5, 16mm thickness, 20° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=32, thickness=16, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب تعداد دندانه 28، ماژول 0.5، ضخامت 8، با زاویه 20 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=28, thickness=8, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, with 49 teeth, mod 1, 22mm thick, 15 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=49, thickness=22, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال با ۴۴ دندانه، ماژول ۳، ضخامت ۱۸، زاویه هلیکس ۱۰ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=44, thickness=18, helical=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with tooth count 30, module 1, thickness of 40mm, 25 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=30, thickness=40, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال ۶۴ دندانه، ماژول ۳، ضخامت ۱۵ میلی‌متر، با زاویه ۳۳ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=64, thickness=15, helical=33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with tooth count 29, 18mm thick, helical angle of 30°, mod 1.5"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=29, thickness=18, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه ۴۶، ماژول ۲، به ضخامت ۵، زاویه هلیکس ۳۰ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=46, thickness=5, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, with 26 teeth, module of 8, thickness of 28mm, helical angle of 33°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=8, teeth=26, thickness=28, helical=33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال با ۵۲ دندانه، مدول ۱.۵ میلیمتر، ضخامت ۱۰ میلیمتر، زاویه مارپیچ ۲۲° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=52, thickness=10, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with 46 teeth, mod 1, thickness of 4mm, helical angle of 38°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=46, thickness=4, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ 34 دندانه، ماژول 2.5، ضخامت 6 میلیمتر، زاویه دنده 40 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=34, thickness=6, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with 25° helix angle, 16mm thickness, 38 teeth, mod 2"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=38, thickness=16, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ به ضخامت ۱۶، مدول ۱.۵ میلیمتر، تعداد دندانه ۳۲، زاویه مارپیچ ۲۵° طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=32, thickness=16, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 63 teeth, mod 0.8, 5mm thickness, 38 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=63, thickness=5, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۳۰ دندانه، مدول ۲.۵ میلیمتر، ضخامت ۵ میلی‌متر، با زاویه ۱۵ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=30, thickness=5, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 66 teeth, module 6, thickness of 12mm, helix angle 30 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=66, thickness=12, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه 63، ماژول 1.25، ضخامت 35 میلی‌متر، زاویه دنده 38 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=63, thickness=35, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with 40mm thickness, helix angle 25 degrees, module of 5, tooth count 42"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=42, thickness=40, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 44، مدول 2.5 میلیمتر، ضخامت 10، با زاویه 22 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=44, thickness=10, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical gear with 70 teeth, module of 0.5, thickness of 20mm, helix angle 25 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=70, thickness=20, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۵۰ دندانه، مدول ۰.۸، ضخامت ۳۰ میلیمتر، زاویه هلیکس ۳۸ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=50, thickness=30, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 58 teeth, module of 2.5, 40mm thick, 45° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=58, thickness=40, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب تعداد دندانه 50، مدول 2 میلیمتر، ضخامت 18، زاویه هلیکس 35 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=50, thickness=18, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with 22 teeth, module of 5, thickness 10mm, helical angle of 30°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=22, thickness=10, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 69، مدول 1.5 میلیمتر، ضخامت 8 میلی‌متر، زاویه مارپیچ 18° ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=69, thickness=8, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with tooth count 66, module 3, 16mm thick, helical angle of 15°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=66, thickness=16, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب 66 دندانه، ماژول 6، ضخامت 28، زاویه مارپیچ 30 درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=66, thickness=28, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with module 1.25, 18mm thickness, 45 deg helical angle, with 22 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=22, thickness=18, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب با 36 دندانه، ماژول 8، ضخامت 40، با زاویه 40 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=8, teeth=36, thickness=40, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 69 teeth, module of 5, 14mm thick, 10 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=69, thickness=14, helical=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه 62، مدول 2 میلیمتر، به ضخامت 40، زاویه مارپیچ 35 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=62, thickness=40, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with 31 teeth, module of 2.5, 25mm thickness, helical angle of 28°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=31, thickness=25, helical=28);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه ۲۳، مدول ۳، به ضخامت ۱۶، با زاویه ۱۵ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=23, thickness=16, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, with 20 teeth, mod 2.5, thickness of 18mm, 20 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=20, thickness=18, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۳۰ دندانه، مدول ۶ میلیمتر، به ضخامت ۲۸، زاویه هلیکس ۲۵ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=30, thickness=28, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, tooth count 34, mod 2, 40mm thickness, 25 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=34, thickness=40, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ با 62 دندانه، مدول 1، ضخامت 20، زاویه مارپیچ 35° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=62, thickness=20, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, with 22 teeth, module of 3, 12mm thickness, 20 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=22, thickness=12, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ تعداد دندانه ۶۸، ضخامت ۲۲، مدول ۲.۵، با زاویه ۱۵ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=68, thickness=22, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with 44 teeth, module 1, 28 degree helix angle, 30mm thick"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=44, thickness=30, helical=28);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب با 27 دندانه، مدول 1.5 میلیمتر، به ضخامت 28، زاویه دنده 28 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=27, thickness=28, helical=28);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, 28 teeth, module 1.25, thickness 10mm, helical angle of 22°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=28, thickness=10, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ با ۳۵ دندانه، ماژول ۱.۵، به ضخامت ۴، زاویه مارپیچ ۲۰ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=35, thickness=4, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, with 30 teeth, module 6, 12mm thickness, 40 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=30, thickness=12, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال با ۶۳ دندانه، مدول ۱.۵ میلیمتر، ضخامت ۱۰ میلی‌متر، با زاویه ۴۵ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=63, thickness=10, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, module of 2, 42 teeth, thickness of 6mm, 40 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=42, thickness=6, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال ضخامت ۱۶ میلی‌متر، تعداد دندانه ۲۰، زاویه هلیکس ۳۰ درجه، مدول ۲ بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=20, thickness=16, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 40 teeth, module of 0.8, thickness 22mm, helix angle 18 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=40, thickness=22, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال ماژول ۲، ضخامت ۵، زاویه هلیکس ۳۵ درجه، ۶۲ دندانه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=62, thickness=5, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 50 teeth, mod 0.8, thickness 10mm, 45° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=50, thickness=10, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ 65 دندانه، ماژول 2، ضخامت 35، زاویه دنده 15 درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=65, thickness=35, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 44 teeth, module 4, 15mm thick, helical angle of 30°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=44, thickness=15, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ تعداد دندانه 62، مدول 2.5 میلیمتر، ضخامت 10 میلیمتر، با زاویه 20 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=62, thickness=10, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 19 teeth, module 1.25, 22mm thick, 20 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=19, thickness=22, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 27، مدول 1.25، ضخامت 35 میلیمتر، زاویه هلیکس 30 درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=27, thickness=35, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with tooth count 56, module 4, thickness 16mm, helical angle of 40°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=56, thickness=16, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی با ۲۲ دندانه، مدول ۳، ضخامت ۳۵ میلیمتر، زاویه مارپیچ ۳۰°، با ۸ لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=22, thickness=35, helical=30, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate double helical gear with 26 teeth, mod 2.5, 25mm thickness, 35 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=26, thickness=25, helical=35, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی کیفیت مارپیچ 8 لایه، با 64 دندانه، زاویه مارپیچ 18°، ضخامت 15، مدول 1.5 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=64, thickness=15, helical=18, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a herringbone gear with 60 teeth, mod 2, thickness 30mm, 35 deg helical angle, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=60, thickness=30, helical=35, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هرینگ‌بون 53 دندانه، مدول 2 میلیمتر، ضخامت 15، زاویه هلیکس 20 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=53, thickness=15, helical=20, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a herringbone gear with tooth count 58, mod 5, thickness of 25mm, 33 degree helix angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=58, thickness=25, helical=33, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی مدول 2 میلیمتر، زاویه مارپیچ 25 درجه، 20 دندانه، به ضخامت 35 بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=20, thickness=35, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "double helical gear, 58 teeth, mod 2, 10mm thick, 35 degree helix angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=58, thickness=10, helical=35, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی با 66 دندانه، ماژول 1.5، ضخامت 14 میلیمتر، زاویه مارپیچ 10°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=66, thickness=14, helical=10, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, 56 teeth, module of 2, thickness 10mm, 45° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=56, thickness=10, helical=45, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی ۳۲ دندانه، ماژول ۱.۲۵، ضخامت ۲۸ میلیمتر، با زاویه ۲۰ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=32, thickness=28, helical=20, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, tooth count 18, module of 1.5, 30mm thick, 20° helix angle, 9 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=18, thickness=30, helical=20, herringbone=true, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هرینگ‌بون با ۴۷ دندانه، ماژول ۲، ضخامت ۱۲ میلی‌متر، زاویه هلیکس ۱۵ درجه، ۸ لایه عمودی ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=47, thickness=12, helical=15, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "double helical gear, with 33 teeth, module 2, with 8 slices, thickness of 30mm, 22 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=33, thickness=30, helical=22, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هرینگ‌بون ۶۴ دندانه، ماژول ۱.۲۵، ضخامت ۱۲، با زاویه ۲۸ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=64, thickness=12, helical=28, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, tooth count 26, module 3, thickness of 30mm, helical angle of 40°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=26, thickness=30, helical=40, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی ماژول ۲، با ۳۴ دندانه، ضخامت ۴۰ میلیمتر، ۸ لایه عمودی، زاویه هلیکس ۲۲ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=34, thickness=40, helical=22, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with tooth count 55, module of 2.5, thickness 22mm, 18° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=55, thickness=22, helical=18, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ با 44 دندانه، ماژول 2.5، ضخامت 30 میلی‌متر، زاویه هلیکس 33 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=44, thickness=30, helical=33, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, tooth count 66, mod 6, 22mm thickness, 38 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=66, thickness=22, helical=38, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هرینگ‌بون با 45 دندانه، مدول 2، ضخامت 15 میلیمتر، زاویه دنده 25 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=45, thickness=15, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a herringbone gear with 38 teeth, mod 2.5, thickness of 28mm, helix angle 35 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=38, thickness=28, helical=35, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی 30 دندانه، مدول 1 میلیمتر، به ضخامت 28، زاویه هلیکس 30 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=30, thickness=28, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with 21 teeth, module of 0.8, thickness 20mm, 33 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=21, thickness=20, helical=33, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ با ۳۷ دندانه، مدول ۲، ضخامت ۱۴، زاویه هلیکس ۴۵ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=37, thickness=14, helical=45, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, 54 teeth, module of 3, 22mm thick, helical angle of 20°, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=54, thickness=22, helical=20, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی با 56 دندانه، مدول 1.25 میلیمتر، ضخامت 30 میلی‌متر، زاویه مارپیچ 20 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=56, thickness=30, helical=20, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with tooth count 43, mod 6, 40mm thickness, helix angle 25 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=43, thickness=40, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی ۴۴ دندانه، مدول ۱ میلیمتر، به ضخامت ۱۶، زاویه هلیکس ۳۰ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=44, thickness=16, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate herringbone gear with 40 teeth, module 0.8, 40mm thickness, 33 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=40, thickness=40, helical=33, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ با 60 دندانه، مدول 4 میلیمتر، ضخامت 20 میلی‌متر، زاویه مارپیچ 20° ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=60, thickness=20, helical=20, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with helix angle 33 degrees, 8 vertical slices, 28mm thick, module 6, tooth count 20"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=20, thickness=28, helical=33, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی با 28 دندانه، ماژول 1، به ضخامت 18، زاویه دنده 18 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=28, thickness=18, helical=18, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make double helical gear with 60 teeth, module of 1, 25mm thickness, helical angle of 30°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=60, thickness=25, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی 41 دندانه، ماژول 1.5، به ضخامت 14، زاویه مارپیچ 18°، 8 لایه عمودی ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=41, thickness=14, helical=18, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "double helical gear, with 53 teeth, mod 2, 40mm thickness, 28° helix angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=53, thickness=40, helical=28, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی با ۶۰ دندانه، مدول ۲، ضخامت ۱۴ میلیمتر، زاویه دنده ۳۵ درجه، ۸ لایه عمودی"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=60, thickness=14, helical=35, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a herringbone gear with 8 slices, helical angle of 15°, mod 1.5, with 35 teeth, 22mm thick"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=35, thickness=22, helical=15, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی تعداد دندانه 56، مدول 1.5، ضخامت 40 میلی‌متر، زاویه مارپیچ 30 درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=56, thickness=40, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate double helical gear with tooth count 50, module of 2.5, 14mm thickness, 20 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=50, thickness=14, helical=20, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ با ۲۱ دندانه، مدول ۵ میلیمتر، ضخامت ۱۵ میلیمتر، زاویه دنده ۴۵ درجه، تعداد لایه ۸"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=21, thickness=15, helical=45, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, 47 teeth, module of 2, thickness 20mm, 30 deg helical angle, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=47, thickness=20, helical=30, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ ۴۸ دندانه، مدول ۲.۵ میلیمتر، زاویه دنده ۲۸ درجه، به ضخامت ۴۰ ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=48, thickness=40, helical=28, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a herringbone gear with 26 teeth, module 0.8, thickness of 30mm, 30 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=26, thickness=30, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هرینگ‌بون تعداد دندانه 39، مدول 1، به ضخامت 28، زاویه مارپیچ 30°، تعداد لایه 9 ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=39, thickness=28, helical=30, herringbone=true, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, tooth count 45, module 2, thickness of 25mm, 40° helix angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=45, thickness=25, helical=40, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی با 50 دندانه، به ضخامت 14، مدول 0.8، زاویه مارپیچ 15 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=50, thickness=14, helical=15, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "double helical gear, tooth count 65, mod 1, thickness 12mm, 25 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=65, thickness=12, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی تعداد دندانه 35، مدول 2 میلیمتر، به ضخامت 12، زاویه دنده 20 درجه، 8 لایه عمودی"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=35, thickness=12, helical=20, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate double helical gear with tooth count 42, module 1.25, 30mm thick, helix angle 25 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=42, thickness=30, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده جناغی تعداد دندانه ۴۴، مدول ۰.۸ میلیمتر، به ضخامت ۳۵، زاویه دنده ۱۸ درجه، با ۸ لایه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=44, thickness=35, helical=18, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "double helical gear, tooth count 62, module of 5, 40mm thickness, helical angle of 30°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=62, thickness=40, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ ۳۶ دندانه، ماژول ۵، ضخامت ۱۵، زاویه هلیکس ۲۵ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=36, thickness=15, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "double helical gear, tooth count 38, module of 2, thickness of 16mm, helical angle of 30°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=38, thickness=16, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی با 58 دندانه، مدول 1، ضخامت 28، با زاویه 25 درجه، 8 لایه عمودی ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=58, thickness=28, helical=25, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "herringbone gear, 65 teeth, mod 1, 14mm thickness, 30 deg helical angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=65, thickness=14, helical=30, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هرینگ‌بون با ۲۷ دندانه، مدول ۱ میلیمتر، ضخامت ۱۶ میلی‌متر، زاویه مارپیچ ۱۰° ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=27, thickness=16, helical=10, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "herringbone gear, 10 deg helical angle, thickness of 15mm, module of 0.8, 8 vertical slices, with 32 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=32, thickness=15, helical=10, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده جناغی با ۶۵ دندانه، ماژول ۳، به ضخامت ۱۴، زاویه دنده ۲۰ درجه، با ۸ لایه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=65, thickness=14, helical=20, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make herringbone gear with 45 teeth, mod 4, 18mm thick, helical angle of 45°, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=45, thickness=18, helical=45, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ ضخامت ۲۲ میلیمتر، ماژول ۲.۵، زاویه دنده ۳۵ درجه، تعداد دندانه ۴۸ ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=48, thickness=22, helical=35, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate herringbone gear with tooth count 28, module 2, thickness of 16mm, 25 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=28, thickness=16, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هرینگ‌بون تعداد دندانه ۶۲، ماژول ۳، ضخامت ۲۰ میلی‌متر، زاویه مارپیچ ۲۵° ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=62, thickness=20, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with 48 teeth, module 2.5, 18mm thickness, helix angle 40 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=48, thickness=18, helical=40, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده دوطرفه مارپیچ تعداد دندانه 59، مدول 0.8 میلیمتر، به ضخامت 10، زاویه مارپیچ 45 درجه، 8 لایه عمودی طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=59, thickness=10, helical=45, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با 38 دندانه، ماژول 4، ضخامت 22 میلی‌متر، زاویه هلیکس 15 درجه، 8 لایه عمودی بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=38, thickness=22, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with 55 teeth, module 6, thickness of 25mm, 30 deg helical angle, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=55, thickness=25, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال با 52 دندانه، زاویه مارپیچ 25 درجه، مدول 1.5، کیفیت مارپیچ 8 لایه، ضخامت 30 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=52, thickness=30, helical=25, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 30 teeth, mod 1.25, thickness 30mm, 18 deg helical angle, 7 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=30, thickness=30, helical=18, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب مدول 8، 7 لایه عمودی، ضخامت 25 میلیمتر، زاویه مارپیچ 20°، با 22 دندانه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=8, teeth=22, thickness=25, helical=20, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 51 teeth, module 4, thickness of 14mm, helical angle of 20°, 6 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=51, thickness=14, helical=20, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه 19، مدول 1 میلیمتر، به ضخامت 12، با زاویه 33 درجه، کیفیت مارپیچ 6 لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=19, thickness=12, helical=33, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, tooth count 53, 7 slices, 15mm thick, module of 2, helix angle 18 degrees"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=53, thickness=15, helical=18, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال 36 دندانه، مدول 2 میلیمتر، ضخامت 25، زاویه مارپیچ 18°، با 8 لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=36, thickness=25, helical=18, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, with 24 teeth, module of 1, 28mm thick, helical angle of 45°, with 19 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=24, thickness=28, helical=45, slices=19);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب زاویه دنده ۲۲ درجه، ماژول ۱.۲۵، ضخامت ۱۴، با ۴۸ دندانه، تعداد لایه ۱۲"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=48, thickness=14, helical=22, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, with 32 teeth, module 1.25, thickness 4mm, 33° helix angle, 6 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=32, thickness=4, helical=33, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ زاویه مارپیچ 25°، به ضخامت 22، با 35 دندانه، ماژول 2، با 10 لایه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=35, thickness=22, helical=25, slices=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with tooth count 27, module of 1.5, thickness of 40mm, helix angle 35 degrees, with 13 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=27, thickness=40, helical=35, slices=13);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال تعداد دندانه ۳۸، مدول ۲ میلیمتر، ضخامت ۱۴ میلی‌متر، زاویه مارپیچ ۳۵ درجه، تعداد لایه ۹ طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=38, thickness=14, helical=35, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 42 teeth, module 8, 40mm thickness, helix angle 20 degrees, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=8, teeth=42, thickness=40, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال زاویه دنده ۲۰ درجه، با ۲۶ دندانه، ۱۱ لایه عمودی، مدول ۰.۸، ضخامت ۲۲ طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=26, thickness=22, helical=20, slices=11);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 7 vertical slices, with 28 teeth, 15 degree helix angle, thickness of 18mm, mod 2.5"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=28, thickness=18, helical=15, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ ۴۹ دندانه، مدول ۲ میلیمتر، به ضخامت ۲۲، زاویه دنده ۲۰ درجه، ۸ لایه عمودی"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=49, thickness=22, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with mod 0.8, 20mm thick, helical angle of 20°, 32 teeth, with 10 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=32, thickness=20, helical=20, slices=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب با 22 دندانه، مدول 8 میلیمتر، ضخامت 16 میلی‌متر، زاویه دنده 22 درجه، تعداد لایه 8 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=8, teeth=22, thickness=16, helical=22, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with 58 teeth, mod 1.5, thickness of 40mm, 40 degree helix angle, with 12 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=58, thickness=40, helical=40, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ 22 دندانه، مدول 0.5، به ضخامت 10، با زاویه 30 درجه، با 11 لایه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=22, thickness=10, helical=30, slices=11);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 34 teeth, mod 4, thickness 35mm, 20 degree helix angle, with 9 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=34, thickness=35, helical=20, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با 12 لایه، با 47 دندانه، مدول 2، با زاویه 22 درجه، ضخامت 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=47, thickness=25, helical=22, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, tooth count 21, mod 2, 18mm thick, 40 deg helical angle, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=21, thickness=18, helical=40, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ تعداد دندانه ۱۸، ماژول ۱.۲۵، ضخامت ۵، زاویه دنده ۳۰ درجه، کیفیت مارپیچ ۱۲ لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=18, thickness=5, helical=30, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 20 teeth, mod 2.5, thickness of 12mm, 30 deg helical angle, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=20, thickness=12, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۵۲ دندانه، مدول ۳ میلیمتر، ضخامت ۳۵، زاویه دنده ۳۸ درجه، ۷ لایه عمودی ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=52, thickness=35, helical=38, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 20 teeth, mod 4, 40mm thick, 25° helix angle, 9 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=20, thickness=40, helical=25, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب مدول 2، کیفیت مارپیچ 12 لایه، 46 دندانه، با زاویه 22 درجه، به ضخامت 20"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=46, thickness=20, helical=22, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with tooth count 18, mod 1.5, 30mm thickness, 12 deg helical angle, 7 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=18, thickness=30, helical=12, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ 35 دندانه، مدول 2، ضخامت 18 میلیمتر، زاویه مارپیچ 28 درجه، کیفیت مارپیچ 7 لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=35, thickness=18, helical=28, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with tooth count 60, module 5, 15mm thickness, 15 deg helical angle, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=60, thickness=15, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب ۶۴ دندانه، مدول ۱.۵، ضخامت ۲۵ میلیمتر، با زاویه ۱۵ درجه، کیفیت مارپیچ ۶ لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=64, thickness=25, helical=15, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with tooth count 30, module 1.5, thickness 15mm, helical angle of 15°, 10 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=30, thickness=15, helical=15, slices=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال کیفیت مارپیچ ۶ لایه، ماژول ۲، زاویه مارپیچ ۳۵ درجه، ضخامت ۱۰، ۳۷ دندانه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=37, thickness=10, helical=35, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 50 teeth, mod 2.5, thickness of 16mm, 25° helix angle, with 6 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=50, thickness=16, helical=25, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با 46 دندانه، مدول 3 میلیمتر، ضخامت 35، زاویه مارپیچ 22 درجه، کیفیت مارپیچ 8 لایه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=46, thickness=35, helical=22, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with tooth count 64, module 5, 16mm thick, helical angle of 20°, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=64, thickness=16, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۴۰ دندانه، مدول ۶ میلیمتر، ضخامت ۱۵ میلی‌متر، زاویه مارپیچ ۱۵°، ۸ لایه عمودی ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=40, thickness=15, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 25 teeth, mod 0.8, thickness 18mm, helix angle 40 degrees, 14 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=25, thickness=18, helical=40, slices=14);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال تعداد دندانه 28، مدول 1 میلیمتر، ضخامت 20 میلیمتر، زاویه هلیکس 15 درجه، کیفیت مارپیچ 6 لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=28, thickness=20, helical=15, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 40 teeth, module of 0.5, thickness of 6mm, 35° helix angle, 10 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=40, thickness=6, helical=35, slices=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ ماژول ۱، ضخامت ۲۲ میلی‌متر، با زاویه ۲۸ درجه، تعداد دندانه ۳۰، ۱۲ لایه عمودی ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=30, thickness=22, helical=28, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 21 teeth, mod 1, thickness of 14mm, helix angle 45 degrees, 15 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=21, thickness=14, helical=45, slices=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال زاویه هلیکس 18 درجه، تعداد لایه 9، تعداد دندانه 23، ضخامت 10 میلی‌متر، ماژول 3 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=23, thickness=10, helical=18, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, with 47 teeth, mod 1, 30mm thickness, 22 degree helix angle, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=47, thickness=30, helical=22, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ زاویه دنده 25 درجه، کیفیت مارپیچ 6 لایه، 70 دندانه، ضخامت 5 میلیمتر، ماژول 1.25 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=70, thickness=5, helical=25, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 70 teeth, mod 1, 22mm thick, 35° helix angle, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=70, thickness=22, helical=35, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ 26 دندانه، ماژول 1.5، ضخامت 35 میلیمتر، زاویه دنده 30 درجه، 11 لایه عمودی"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=26, thickness=35, helical=30, slices=11);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with module of 2.5, 6mm thick, 8 vertical slices, tooth count 62, 30° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=62, thickness=6, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه ۶۰، ماژول ۳، ضخامت ۱۰ میلی‌متر، زاویه دنده ۳۵ درجه، تعداد لایه ۹"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=60, thickness=10, helical=35, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with tooth count 62, module of 1.25, 40mm thick, 35 deg helical angle, 7 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=62, thickness=40, helical=35, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال کیفیت مارپیچ ۶ لایه، زاویه مارپیچ ۳۵°، ماژول ۱.۲۵، با ۳۶ دندانه، ضخامت ۸ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=36, thickness=8, helical=35, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, with 54 teeth, mod 1.5, thickness 22mm, 18 degree helix angle, 9 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=54, thickness=22, helical=18, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ضخامت 22، 30 دندانه، مدول 2.5 میلیمتر، تعداد لایه 12، زاویه مارپیچ 20 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=30, thickness=22, helical=20, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with 42 teeth, mod 1.25, 8mm thick, 33 degree helix angle, with 12 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=42, thickness=8, helical=33, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال کیفیت مارپیچ ۷ لایه، با ۶۶ دندانه، مدول ۲.۵، ضخامت ۵ میلیمتر، زاویه دنده ۳۵ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=66, thickness=5, helical=35, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with 29 teeth, mod 3, thickness of 40mm, 20 degree helix angle, 10 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=29, thickness=40, helical=20, slices=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ تعداد دندانه ۶۶، مدول ۳، ضخامت ۱۰ میلی‌متر، زاویه مارپیچ ۲۵ درجه، با ۶ لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=66, thickness=10, helical=25, slices=6);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with tooth count 26, module 3, thickness 35mm, 25 deg helical angle, with 9 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=26, thickness=35, helical=25, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 46، مدول 2.5 میلیمتر، ضخامت 20 میلی‌متر، با زاویه 15 درجه، کیفیت مارپیچ 9 لایه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=46, thickness=20, helical=15, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, tooth count 26, mod 1.5, thickness 28mm, 33° helix angle, 7 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=26, thickness=28, helical=33, slices=7);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 64، ماژول 5، ضخامت 12 میلیمتر، زاویه مارپیچ 15 درجه، کیفیت مارپیچ 12 لایه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=64, thickness=12, helical=15, slices=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ راستگرد ضخامت ۱۵ میلی‌متر، با ۵۴ دندانه، ماژول ۱.۵، زاویه مارپیچ ۴۵ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=54, thickness=15, helical=-45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "right handed helical spur gear, tooth count 30, module of 2.5, helix angle 45 degrees, thickness 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=30, thickness=30, helical=-45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپ گرد 19 دندانه، مدول 2، ضخامت 12 میلی‌متر، زاویه مارپیچ 30 درجه، 8 لایه عمودی ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=19, thickness=12, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate LH a helical gear with thickness 16mm, helix angle 45 degrees, with 62 teeth, module 0.5"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=62, thickness=16, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال راستگرد 20 دندانه، ماژول 2.5، به ضخامت 14، با زاویه 20 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=20, thickness=14, helical=-20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate RH a helical gear with 30 teeth, module of 1.5, thickness 30mm, 35 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=30, thickness=30, helical=-35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال چپ‌گرد با 39 دندانه، مدول 0.5 میلیمتر، ضخامت 6، زاویه هلیکس 20 درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=39, thickness=6, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make left handed helical spur gear with 21 teeth, module of 4, 25mm thickness, 25 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=21, thickness=25, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال راست گرد تعداد دندانه ۳۰، مدول ۱، ضخامت ۸ میلیمتر، زاویه دنده ۳۸ درجه، تعداد لایه ۸ بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=30, thickness=8, helical=-38, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate right-handed helical gear with tooth count 18, module 1.5, 16mm thick, 25 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=18, thickness=16, helical=-25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپگرد 30 دندانه، مدول 2.5، ضخامت 28 میلیمتر، زاویه هلیکس 18 درجه، کیفیت مارپیچ 8 لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=30, thickness=28, helical=18, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create LH helical spur gear with 60 teeth, module of 3, thickness 28mm, 15 deg helical angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=60, thickness=28, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال راستگرد ۶۱ دندانه، ماژول ۱.۵، به ضخامت ۱۰، زاویه دنده ۲۲ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=61, thickness=10, helical=-22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "right-handed a helical gear, 25 teeth, module of 6, 28mm thick, 25 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=25, thickness=28, helical=-25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپگرد 66 دندانه، ماژول 0.8، به ضخامت 18، زاویه مارپیچ 12° ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=66, thickness=18, helical=12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create LH helical gear with 20 teeth, mod 3, thickness 16mm, helical angle of 20°, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=20, thickness=16, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راستگرد تعداد دندانه ۳۵، ماژول ۰.۸، ضخامت ۸ میلیمتر، زاویه مارپیچ ۲۰° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=35, thickness=8, helical=-20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make RH helical spur gear with 26 teeth, module 2.5, 28mm thickness, 30 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=26, thickness=28, helical=-30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال چپگرد مدول 3 میلیمتر، با 56 دندانه، کیفیت مارپیچ 8 لایه، ضخامت 28 میلیمتر، زاویه هلیکس 18 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=56, thickness=28, helical=18, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate left handed helical gear with tooth count 55, module of 2.5, thickness of 15mm, 15 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=55, thickness=15, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست گرد تعداد دندانه 40، ماژول 0.5، ضخامت 6، زاویه هلیکس 22 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=40, thickness=6, helical=-22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "RH helical spur gear, 26 teeth, 12mm thick, helical angle of 15°, module 1.25"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=26, thickness=12, helical=-15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال چپ گرد زاویه مارپیچ ۴۰°، با ۵۰ دندانه، مدول ۲ میلیمتر، ضخامت ۲۸ میلی‌متر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=50, thickness=28, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make LH helical spur gear with 8 vertical slices, 20mm thickness, 45° helix angle, with 66 teeth, module 1"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=66, thickness=20, helical=45, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست گرد تعداد دندانه ۲۴، مدول ۱.۲۵، ضخامت ۵، زاویه مارپیچ ۳۵°، کیفیت مارپیچ ۸ لایه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=24, thickness=5, helical=-35, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make right-handed helical spur gear with 43 teeth, mod 0.8, 18mm thick, 25 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=43, thickness=18, helical=-25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب چپ‌گرد تعداد دندانه 62، ماژول 0.8، ضخامت 6 میلیمتر، با زاویه 30 درجه، کیفیت مارپیچ 8 لایه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=62, thickness=6, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make LH helical spur gear with tooth count 50, mod 5, 30mm thickness, helical angle of 10°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=50, thickness=30, helical=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست گرد با ۲۶ دندانه، ماژول ۰.۸، ضخامت ۴۰ میلیمتر، زاویه مارپیچ ۱۲ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=26, thickness=40, helical=-12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create right-handed helical gear with 20 teeth, module of 4, thickness 30mm, helical angle of 45°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=20, thickness=30, helical=-45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ چپ‌گرد با ۶۸ دندانه، ماژول ۲.۵، به ضخامت ۱۰، زاویه مارپیچ ۲۰ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=68, thickness=10, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate LH helical spur gear with 21 teeth, mod 1, 15mm thickness, 33 degree helix angle, 9 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=21, thickness=15, helical=33, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال راست‌گرد تعداد دندانه 44، ماژول 1.25، به ضخامت 8، زاویه مارپیچ 30 درجه، تعداد لایه 8 بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=44, thickness=8, helical=-30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make RH helical spur gear with tooth count 40, mod 2, 5mm thickness, 35° helix angle, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=40, thickness=5, helical=-35, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال چپ‌گرد زاویه مارپیچ 20 درجه، تعداد لایه 8، ضخامت 20، مدول 1.25، 22 دندانه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=22, thickness=20, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "LH a helical gear, with 60 teeth, module of 2, 12mm thick, 35° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=60, thickness=12, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال راست گرد با 49 دندانه، مدول 0.5، به ضخامت 30، زاویه هلیکس 45 درجه، تعداد لایه 20 ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=49, thickness=30, helical=-45, slices=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create right handed helical gear with 10 degree helix angle, tooth count 32, module of 2, thickness of 4mm, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=32, thickness=4, helical=-10, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ چپ گرد تعداد دندانه 30، مدول 2 میلیمتر، ضخامت 16 میلیمتر، زاویه هلیکس 18 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=30, thickness=16, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create left handed helical gear with 29 teeth, mod 1, 25mm thickness, 20° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=29, thickness=25, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ راستگرد با ۴۰ دندانه، ماژول ۲.۵، ضخامت ۱۴، زاویه مارپیچ ۴۵° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=40, thickness=14, helical=-45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "RH helical gear, 37 teeth, mod 2.5, thickness of 22mm, 20° helix angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=37, thickness=22, helical=-20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ چپگرد تعداد دندانه 38، مدول 1.5 میلیمتر، به ضخامت 16، با زاویه 20 درجه، با 8 لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=38, thickness=16, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make left handed a helical gear with 26 teeth, mod 3, 40mm thickness, 30° helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=26, thickness=40, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ راست گرد ۵۰ دندانه، مدول ۱، ضخامت ۱۲ میلیمتر، زاویه مارپیچ ۱۵ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=50, thickness=12, helical=-15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate right handed helical gear with tooth count 62, mod 2, thickness 35mm, 25° helix angle, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=62, thickness=35, helical=-25, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ چپ گرد 49 دندانه، مدول 2، ضخامت 20، زاویه مارپیچ 25°، با 8 لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=49, thickness=20, helical=25, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create left handed a helical gear with 40 teeth, module of 2, 40mm thick, 30° helix angle, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=40, thickness=40, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ راست‌گرد تعداد دندانه 66، مدول 0.8، ضخامت 35 میلیمتر، زاویه هلیکس 18 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=66, thickness=35, helical=-18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make right-handed a helical gear with tooth count 46, mod 3, thickness of 40mm, 30 degree helix angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=46, thickness=40, helical=-30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال چپ گرد 46 دندانه، ماژول 2، به ضخامت 6، زاویه مارپیچ 45°، تعداد لایه 8 بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=46, thickness=6, helical=45, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make LH a helical gear with 22 teeth, module of 1, 28mm thickness, 35 deg helical angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=22, thickness=28, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ راست گرد 46 دندانه، مدول 4، ضخامت 18، زاویه مارپیچ 10 درجه، 8 لایه عمودی طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=46, thickness=18, helical=-10, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "right-handed a helical gear, with 24 teeth, module of 0.8, thickness of 12mm, helix angle 20 degrees, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=24, thickness=12, helical=-20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپگرد تعداد دندانه ۲۶، مدول ۲، به ضخامت ۱۴، با زاویه ۳۵ درجه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=26, thickness=14, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه ۴۸، مدول ۲ میلیمتر، به ضخامت ۲۲، زاویه هلیکس ۲۰ درجه، زاویه فشار ۱۴.۵ بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=48, thickness=22, helical=20, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 45 teeth, mod 0.8, thickness of 22mm, 30 degree helix angle, 14.5 degree pressure angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=45, thickness=22, helical=30, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 50، ماژول 1، ضخامت 35 میلیمتر، زاویه مارپیچ 45°، زاویه فشار 14.5 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=50, thickness=35, helical=45, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with thickness 22mm, 35 degree helix angle, module 1.5, 14.5 degree pressure angle, with 24 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=24, thickness=22, helical=35, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ با 42 دندانه، مدول 3، به ضخامت 14، زاویه دنده 15 درجه، زاویه فشار 25 درجه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=42, thickness=14, helical=15, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with tooth count 41, thickness 16mm, 25 deg helical angle, module of 1.5, 25 degree pressure angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=41, thickness=16, helical=25, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ زاویه فشار 25 درجه، ضخامت 14 میلیمتر، ماژول 5، 15 دندانه، زاویه مارپیچ 35° ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=15, thickness=14, helical=35, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with 30 teeth, module of 4, thickness of 22mm, helix angle 45 degrees, 25° pressure angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=30, thickness=22, helical=45, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب ۱۸ دندانه، مدول ۱.۲۵، به ضخامت ۴۰، با زاویه ۴۰ درجه، با زاویه فشار ۲۰ درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=18, thickness=40, helical=40, pressure_angle=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, with 44 teeth, module of 6, thickness of 25mm, 30 deg helical angle, 22.5° pressure angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=44, thickness=25, helical=30, pressure_angle=22.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب تعداد دندانه ۳۴، ماژول ۶، به ضخامت ۱۸، با زاویه ۲۰ درجه، با زاویه فشار ۱۴.۵ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=34, thickness=18, helical=20, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 30 degree helix angle, 30mm thickness, module 6, pressure angle 14.5°, 60 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=60, thickness=30, helical=30, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال مدول ۱ میلیمتر، با زاویه ۴۵ درجه، ضخامت ۲۲، با ۳۲ دندانه، زاویه فشار ۱۴.۵"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=32, thickness=22, helical=45, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with tooth count 46, mod 2.5, thickness of 6mm, helix angle 35 degrees, 14.5 degree pressure angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=46, thickness=6, helical=35, pressure_angle=14.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب با ۴۰ دندانه، مدول ۲ میلیمتر، به ضخامت ۴۰، زاویه دنده ۱۵ درجه، با زاویه فشار ۲۵ درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=40, thickness=40, helical=15, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with 34 teeth, module 5, thickness 18mm, 25 degree helix angle, pressure angle 25°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=34, thickness=18, helical=25, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ ۴۰ دندانه، زاویه مارپیچ ۳۵ درجه، مدول ۲.۵، زاویه فشار ۲۵ درجه، ضخامت ۲۸ طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=40, thickness=28, helical=35, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, with 47 teeth, mod 5, 30mm thickness, helix angle 45 degrees, 25° pressure angle"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=47, thickness=30, helical=45, pressure_angle=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ 22 دندانه، مدول 3، ضخامت 12، زاویه مارپیچ 40 درجه، زاویه فشار 20 درجه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=22, thickness=12, helical=40, pressure_angle=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with 16 teeth, module of 1.25, thickness 30mm, 30 deg helical angle, pressure angle 22.5°"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=16, thickness=30, helical=30, pressure_angle=22.5);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب 44 دندانه، مدول 1 میلیمتر، به ضخامت 20، زاویه مارپیچ 20°، سوراخ محور 20، تعداد لایه 8 ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=44, thickness=20, shaft_diam=20, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate double helical gear with tooth count 54, module 1.25, thickness of 14mm, helical angle of 35°, shaft hole of 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=54, thickness=14, shaft_diam=20, helical=35, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال راست‌گرد با ۲۱ دندانه، مدول ۲ میلیمتر، ضخامت ۳۰، زاویه مارپیچ ۲۵°، قطر سوراخ ۱۶ میلیمتر، کیفیت مارپیچ ۸ لایه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=21, thickness=30, shaft_diam=16, helical=-25, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 66 teeth, mod 1.5, 35mm thick, helical angle of 30°, shaft diameter 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=66, thickness=35, shaft_diam=20, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۴۸ دندانه، مدول ۲، به ضخامت ۱۶، زاویه مارپیچ ۲۰°، سوراخ شفت ۸ میلیمتر طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=48, thickness=16, shaft_diam=8, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with tooth count 30, module 1, 20mm thick, 25° helix angle, 15mm axle hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=30, thickness=20, shaft_diam=15, helical=25, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپ گرد 23 دندانه، مدول 1.5 میلیمتر، به ضخامت 15، زاویه دنده 28 درجه، با سوراخ 18 میلیمتری، کیفیت مارپیچ 8 لایه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=23, thickness=15, shaft_diam=18, helical=28, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical gear with 37 teeth, module of 0.5, 10mm thickness, 15 degree helix angle, center hole 5mm, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=37, thickness=10, shaft_diam=5, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه ۶۲، ماژول ۲.۵، ضخامت ۵، زاویه مارپیچ ۲۵ درجه، با سوراخ ۸ میلیمتری، با ۸ لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=62, thickness=5, shaft_diam=8, helical=25, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create herringbone gear with tooth count 40, helix angle 10 degrees, 18mm shaft, 22mm thickness, mod 1"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=40, thickness=22, shaft_diam=18, helical=10, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راستگرد با 27 دندانه، مدول 4 میلیمتر، به ضخامت 10، زاویه هلیکس 25 درجه، سوراخ وسط 30 میلیمتر، تعداد لایه 8 بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=27, thickness=10, shaft_diam=30, helical=-25, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with 64 teeth, mod 6, thickness 14mm, 25 degree helix angle, center hole 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=64, thickness=14, shaft_diam=20, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه ۵۲، ماژول ۲، ضخامت ۱۰، زاویه هلیکس ۱۵ درجه، سوراخ وسط ۲۵ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=52, thickness=10, shaft_diam=25, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, with 42 teeth, module 5, 30mm thickness, 22 degree helix angle, 20mm axle hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=42, thickness=30, shaft_diam=20, helical=22, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپ‌گرد ۶۶ دندانه، مدول ۱.۵ میلیمتر، ضخامت ۵ میلی‌متر، زاویه مارپیچ ۱۵°، قطر شفت ۱۶ طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=66, thickness=5, shaft_diam=16, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 34 teeth, module of 1.25, thickness of 35mm, 20° helix angle, bore of 15mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=34, thickness=35, shaft_diam=15, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۲۶ دندانه، ماژول ۲، ضخامت ۲۸ میلی‌متر، زاویه دنده ۳۳ درجه، قطر سوراخ ۱۴ میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=26, thickness=28, shaft_diam=14, helical=33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a herringbone gear with 54 teeth, module of 2.5, thickness 35mm, 20 degree helix angle, 30mm shaft, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=54, thickness=35, shaft_diam=30, helical=20, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست گرد ۵۰ دندانه، ماژول ۱، ضخامت ۱۴ میلی‌متر، با زاویه ۴۵ درجه، سوراخ شفت ۲۲ میلیمتر طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=50, thickness=14, shaft_diam=22, helical=-45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with tooth count 60, mod 2, thickness 10mm, 30 degree helix angle, shaft diameter 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=60, thickness=10, shaft_diam=30, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ سوراخ شفت 16 میلیمتر، به ضخامت 22، زاویه مارپیچ 45°، با 54 دندانه، ماژول 8 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=8, teeth=54, thickness=22, shaft_diam=16, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make double helical gear with 50 teeth, module 2, 10mm thickness, helix angle 18 degrees, shaft hole of 10mm, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=50, thickness=10, shaft_diam=10, helical=18, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال چپ گرد با ۶۴ دندانه، ماژول ۲.۵، ضخامت ۱۸ میلی‌متر، زاویه مارپیچ ۳۳ درجه، با سوراخ ۲۲ میلیمتری ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=64, thickness=18, shaft_diam=22, helical=33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, shaft hole of 16mm, 38 deg helical angle, module 5, 12mm thickness, 24 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=24, thickness=12, shaft_diam=16, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال با ۶۸ دندانه، مدول ۳، ضخامت ۶ میلیمتر، زاویه هلیکس ۳۵ درجه، سوراخ شفت ۱۴ میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=68, thickness=6, shaft_diam=14, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with 54 teeth, module of 2, 10mm thickness, 33 deg helical angle, bore of 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=54, thickness=10, shaft_diam=12, helical=33, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست گرد با ۲۲ دندانه، مدول ۱.۲۵ میلیمتر، ضخامت ۱۶ میلیمتر، سوراخ محور ۱۲، زاویه مارپیچ ۱۲° بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=22, thickness=16, shaft_diam=12, helical=-12);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical gear with 46 teeth, mod 2, thickness 40mm, 15 deg helical angle, center hole 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=46, thickness=40, shaft_diam=20, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال 66 دندانه، ماژول 1.5، به ضخامت 28، زاویه هلیکس 38 درجه، با سوراخ 6 میلیمتری طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=66, thickness=28, shaft_diam=6, helical=38);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with shaft hole of 15mm, 16mm thick, 45 degree helix angle, 8 slices, with 30 teeth, mod 1.25"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=30, thickness=16, shaft_diam=15, helical=45, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال چپ‌گرد مدول ۳، ضخامت ۲۸، ۴۴ دندانه، زاویه مارپیچ ۳۰ درجه، سوراخ شفت ۲۵ میلیمتر، با ۸ لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=44, thickness=28, shaft_diam=25, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with 36 teeth, mod 1.25, thickness of 18mm, helical angle of 40°, shaft diameter 15mm, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=36, thickness=18, shaft_diam=15, helical=40, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ با 18 دندانه، مدول 3 میلیمتر، ضخامت 25، زاویه دنده 30 درجه، سوراخ محور 15 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=18, thickness=25, shaft_diam=15, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "herringbone gear, 38 teeth, module of 2, thickness of 8mm, helical angle of 40°, 8mm bore"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=38, thickness=8, shaft_diam=8, helical=40, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ راست‌گرد با 63 دندانه، ماژول 1.5، به ضخامت 40، زاویه دنده 20 درجه، قطر سوراخ 22 میلیمتر، با 8 لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=63, thickness=40, shaft_diam=22, helical=-20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical spur gear with 66 teeth, module 3, 20mm thick, helical angle of 33°, shaft diameter 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=66, thickness=20, shaft_diam=10, helical=33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ مدول 5، زاویه دنده 15 درجه، به ضخامت 22، تعداد دندانه 28، سوراخ محور 25"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=28, thickness=22, shaft_diam=25, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create double helical gear with 46 teeth, mod 1.5, 35mm thickness, 33° helix angle, bore of 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=46, thickness=35, shaft_diam=25, helical=33, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال چپگرد تعداد دندانه ۶۴، ماژول ۳، ضخامت ۱۵، زاویه دنده ۳۳ درجه، سوراخ محور ۲۵، کیفیت مارپیچ ۸ لایه ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=64, thickness=15, shaft_diam=25, helical=33, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with 30mm shaft, mod 2.5, helix angle 30 degrees, thickness 5mm, 58 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=58, thickness=5, shaft_diam=30, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال 70 دندانه، مدول 2.5 میلیمتر، به ضخامت 8، زاویه مارپیچ 15 درجه، قطر سوراخ 12 میلیمتر، با 8 لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=70, thickness=8, shaft_diam=12, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate herringbone gear with 36 teeth, mod 1, thickness of 35mm, 12° helix angle, bore of 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=36, thickness=35, shaft_diam=8, helical=12, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست‌گرد با 62 دندانه، مدول 3 میلیمتر، ضخامت 28، زاویه مارپیچ 40 درجه، قطر سوراخ 22 میلیمتر طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=62, thickness=28, shaft_diam=22, helical=-40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make helical gear with 52 teeth, module of 1.25, 4mm thick, helix angle 33 degrees, 25mm shaft hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=52, thickness=4, shaft_diam=25, helical=33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ ۳۲ دندانه، مدول ۲.۵، به ضخامت ۳۰، زاویه مارپیچ ۲۰°، سوراخ محور ۳۰، تعداد لایه ۸"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=32, thickness=30, shaft_diam=30, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a herringbone gear with 62 teeth, module 0.5, 28mm thick, 30 deg helical angle, shaft hole of 6mm, 11 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=62, thickness=28, shaft_diam=6, helical=30, herringbone=true, slices=11);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال چپ گرد تعداد دندانه 53، ماژول 1.5، ضخامت 5 میلی‌متر، زاویه مارپیچ 15°، سوراخ محور 20 بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=53, thickness=5, shaft_diam=20, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, tooth count 46, module 2, thickness of 8mm, helical angle of 35°, 12mm axle hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=46, thickness=8, shaft_diam=12, helical=35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب تعداد دندانه ۲۵، مدول ۱.۵، ضخامت ۲۵، زاویه مارپیچ ۴۵°، قطر شفت ۱۵، با ۱۱ لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=25, thickness=25, shaft_diam=15, helical=45, slices=11);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a herringbone gear with 30 teeth, module 1.5, 14mm thick, 30 deg helical angle, shaft hole of 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=30, thickness=14, shaft_diam=6, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست گرد با ۶۰ دندانه، ماژول ۰.۸، ضخامت ۲۸ میلیمتر، زاویه مارپیچ ۱۸°، سوراخ محور ۱۴، کیفیت مارپیچ ۸ لایه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=60, thickness=28, shaft_diam=14, helical=-18, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate a helical gear with 70 teeth, module 3, 40mm thickness, helical angle of 33°, 12mm bore"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=70, thickness=40, shaft_diam=12, helical=33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال ۲۲ دندانه، ماژول ۳، به ضخامت ۱۸، با زاویه ۳۰ درجه، سوراخ شفت ۱۶ میلیمتر، کیفیت مارپیچ ۸ لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=22, thickness=18, shaft_diam=16, helical=30, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "double helical gear, with 70 teeth, module of 2, thickness 8mm, 20 deg helical angle, bore of 30mm, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=70, thickness=8, shaft_diam=30, helical=20, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب چپ‌گرد با ۱۰ لایه، ضخامت ۴۰ میلی‌متر، ۵۶ دندانه، زاویه مارپیچ ۳۵°، مدول ۱ میلیمتر، سوراخ شفت ۲۵ میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=56, thickness=40, shaft_diam=25, helical=35, slices=10);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 29 teeth, mod 1.25, thickness 5mm, 15 degree helix angle, center hole 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=29, thickness=5, shaft_diam=6, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال ۳۲ دندانه، مدول ۳ میلیمتر، به ضخامت ۱۵، زاویه مارپیچ ۲۵ درجه، سوراخ شفت ۱۰ میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=32, thickness=15, shaft_diam=10, helical=25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make double helical gear with center hole 10mm, module of 2, 5mm thickness, with 34 teeth, 18° helix angle, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=34, thickness=5, shaft_diam=10, helical=18, herringbone=true, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال راست‌گرد 55 دندانه، مدول 4، ضخامت 35 میلیمتر، زاویه مارپیچ 40°، با سوراخ 15 میلیمتری"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=55, thickness=35, shaft_diam=15, helical=-40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create helical spur gear with 26 teeth, module of 2, 30mm thickness, helical angle of 18°, shaft hole of 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=26, thickness=30, shaft_diam=25, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ تعداد دندانه 22، ماژول 1، به ضخامت 12، زاویه مارپیچ 45°، سوراخ وسط 5 میلیمتر طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=22, thickness=12, shaft_diam=5, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, 24 teeth, module of 2, thickness 5mm, helical angle of 18°, shaft hole of 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=24, thickness=5, shaft_diam=12, helical=18, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب چپ‌گرد 56 دندانه، ماژول 1.25، به ضخامت 8، با زاویه 18 درجه، قطر سوراخ 8 میلیمتر، کیفیت مارپیچ 8 لایه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=56, thickness=8, shaft_diam=8, helical=18, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a helical gear with tooth count 59, module 2.5, 12mm thickness, helix angle 30 degrees, shaft diameter 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=59, thickness=12, shaft_diam=16, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال 57 دندانه، ماژول 1.25، ضخامت 6 میلیمتر، زاویه هلیکس 18 درجه، سوراخ مرکزی 12 بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=57, thickness=6, shaft_diam=12, helical=18);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, 43 teeth, mod 0.5, 35mm thick, 22 degree helix angle, 4mm bore"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=43, thickness=35, shaft_diam=4, helical=22, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ راست‌گرد با ۶۲ دندانه، مدول ۲.۵، ضخامت ۱۴، با زاویه ۳۳ درجه، قطر سوراخ ۶ میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=62, thickness=14, shaft_diam=6, helical=-33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical gear with 42 teeth, module 3, 22mm thickness, helical angle of 45°, shaft hole of 20mm, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=42, thickness=22, shaft_diam=20, helical=45, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه 54، مدول 5، ضخامت 30 میلی‌متر، با زاویه 45 درجه، قطر سوراخ 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=54, thickness=30, shaft_diam=10, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, 30 teeth, module 2, thickness 6mm, helical angle of 35°, 12mm shaft"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=30, thickness=6, shaft_diam=12, helical=35, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپ‌گرد ۳۰ دندانه، ماژول ۲، ضخامت ۴۰، با زاویه ۴۰ درجه، با سوراخ ۸ میلیمتری طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=30, thickness=40, shaft_diam=8, helical=40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical gear with thickness of 8mm, 45° helix angle, tooth count 62, mod 1.5, bore of 22mm, with 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=62, thickness=8, shaft_diam=22, helical=45, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال با 56 دندانه، ماژول 5، ضخامت 30، زاویه دنده 15 درجه، سوراخ شفت 30 بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=56, thickness=30, shaft_diam=30, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate herringbone gear with mod 1, thickness 5mm, helix angle 30 degrees, 16mm bore, 32 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=32, thickness=5, shaft_diam=16, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال راست‌گرد ۳۴ دندانه، مدول ۲، ضخامت ۵، با زاویه ۳۳ درجه، سوراخ وسط ۲۵ میلیمتر ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=34, thickness=5, shaft_diam=25, helical=-33);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical gear with 60 teeth, module 0.8, thickness of 28mm, helical angle of 15°, center hole 20mm, 8 slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=60, thickness=28, shaft_diam=20, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال با 56 دندانه، ماژول 1، به ضخامت 6، زاویه دنده 20 درجه، سوراخ محور 15"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=56, thickness=6, shaft_diam=15, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a herringbone gear with tooth count 62, module of 1.5, 4mm thickness, 12 deg helical angle, 10mm shaft hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=62, thickness=4, shaft_diam=10, helical=12, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ چپ‌گرد با 66 دندانه، ماژول 0.5، ضخامت 8 میلیمتر، زاویه مارپیچ 45°، سوراخ محور 14 طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=66, thickness=8, shaft_diam=14, helical=45);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "generate helical spur gear with 8 slices, helical angle of 18°, 23 teeth, module of 2, 30mm thick, bore of 14mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=23, thickness=30, shaft_diam=14, helical=18, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده مارپیچ با 50 دندانه، مدول 2 میلیمتر، به ضخامت 25، زاویه دنده 20 درجه، سوراخ شفت 6 میلیمتر، 8 لایه عمودی طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=50, thickness=25, shaft_diam=6, helical=20, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a herringbone gear with 20 deg helical angle, module of 3, tooth count 52, thickness of 15mm, shaft hole of 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3, teeth=52, thickness=15, shaft_diam=20, helical=20, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ راستگرد با ۶۴ دندانه، مدول ۱.۲۵ میلیمتر، ضخامت ۵، با زاویه ۲۵ درجه، با سوراخ ۲۲ میلیمتری بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=64, thickness=5, shaft_diam=22, helical=-25);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical spur gear, module of 1.25, 22 deg helical angle, 10mm shaft, 6mm thickness, 28 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.25, teeth=28, thickness=6, shaft_diam=10, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب ۲۹ دندانه، مدول ۱ میلیمتر، ضخامت ۲۸ میلی‌متر، زاویه مارپیچ ۲۲°، سوراخ شفت ۱۵ میلیمتر، کیفیت مارپیچ ۹ لایه طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=29, thickness=28, shaft_diam=15, helical=22, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a herringbone gear, with 60 teeth, mod 1.5, thickness of 22mm, 28 deg helical angle, 18mm axle hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1.5, teeth=60, thickness=22, shaft_diam=18, helical=28, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال چپ‌گرد با 64 دندانه، مدول 1 میلیمتر، ضخامت 5، زاویه هلیکس 35 درجه، با سوراخ 22 میلیمتری، تعداد لایه 8 ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=64, thickness=5, shaft_diam=22, helical=35, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, tooth count 44, module of 1, 6mm thick, helix angle 40 degrees, 15mm shaft hole, 8 vertical slices"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=44, thickness=6, shaft_diam=15, helical=40, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده هلیکال 66 دندانه، ماژول 6، به ضخامت 14، زاویه مارپیچ 10 درجه، سوراخ محور 6، با 8 لایه بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=6, teeth=66, thickness=14, shaft_diam=6, helical=10, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make double helical gear with 22mm thick, module 2.5, helical angle of 20°, with 64 teeth, center hole 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=64, thickness=22, shaft_diam=12, helical=20, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده با دنده مورب راست‌گرد ۲۲ دندانه، ماژول ۲.۵، ضخامت ۱۴ میلی‌متر، زاویه مارپیچ ۳۵°، قطر سوراخ ۳۰ میلیمتر طراحی کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=22, thickness=14, shaft_diam=30, helical=-35);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "helical gear, 44 teeth, mod 0.5, thickness of 20mm, 30 degree helix angle, center hole 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.5, teeth=44, thickness=20, shaft_diam=10, helical=30);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ با 43 دندانه، ماژول 5، ضخامت 22 میلی‌متر، با زاویه 15 درجه، قطر سوراخ 20 میلیمتر ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=43, thickness=22, shaft_diam=20, helical=15);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a herringbone gear with helix angle 33 degrees, 9 vertical slices, thickness 22mm, center hole 16mm, tooth count 34, module 1"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=34, thickness=22, shaft_diam=16, helical=33, herringbone=true, slices=9);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال چپ گرد ضخامت ۳۵ میلیمتر، سوراخ مرکزی ۸، تعداد لایه ۸، ۶۸ دندانه، زاویه مارپیچ ۱۵ درجه، ماژول ۲ ایجاد کن"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2, teeth=68, thickness=35, shaft_diam=8, helical=15, slices=8);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make a helical gear with 62 teeth, module 5, thickness 30mm, helical angle of 22°, 20mm shaft hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=5, teeth=62, thickness=30, shaft_diam=20, helical=22);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ دنده هلیکال تعداد دندانه 56، مدول 0.8، به ضخامت 10، زاویه مارپیچ 20°، با سوراخ 16 میلیمتری بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.8, teeth=56, thickness=10, shaft_diam=16, helical=20);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "make double helical gear with 10mm thick, helical angle of 30°, 68 teeth, center hole 18mm, mod 4"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=4, teeth=68, thickness=10, shaft_diam=18, helical=30, herringbone=true);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "چرخ‌دنده مارپیچ راست‌گرد مدول 1 میلیمتر، با سوراخ 15 میلیمتری، 34 دندانه، ضخامت 22، زاویه هلیکس 40 درجه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=1, teeth=34, thickness=22, shaft_diam=15, helical=-40);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "a helical gear, helix angle 35 degrees, 6mm thick, 25mm shaft hole, module 2.5, with 52 teeth"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=52, thickness=6, shaft_diam=25, helical=35);"
+      }
+    ]
+  }
+]

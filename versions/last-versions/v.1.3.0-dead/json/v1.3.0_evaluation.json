@@ -1,0 +1,288 @@
+[
+  {
+    "id": "nut_001",
+    "category": "nut",
+    "description": "مهره شش‌گوش M8 با استاندارد DIN",
+    "prompt": "یک مهره شش‌گوش M8 با ضخامت DIN بساز.",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```",
+        "Here is the code"
+      ],
+      "expected_parameters": {
+        "spec": "\"M8\"",
+        "shape": "\"hex\"",
+        "thickness": "\"DIN\""
+      }
+    }
+  },
+  {
+    "id": "nut_002",
+    "category": "nut",
+    "description": "مهره مربعی M6 با ضخامت معمولی",
+    "prompt": "یک مهره مربعی M6 با ضخامت معمولی بساز.",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M6\"",
+        "shape": "\"square\"",
+        "thickness": "\"normal\""
+      }
+    }
+  },
+  {
+    "id": "nut_003",
+    "category": "nut",
+    "description": "M6 square nut with normal thickness",
+    "prompt": "M6 square nut with normal thickness",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M6\"",
+        "shape": "\"square\"",
+        "thickness": "\"normal\""
+      }
+    }
+  },
+  {
+    "id": "nut_004",
+    "category": "nut",
+    "description": "M8 hex nut",
+    "prompt": "M8 hex nut",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M8\"",
+        "shape": "\"hex\""
+      }
+    }
+  },
+  {
+    "id": "nut_005",
+    "category": "nut",
+    "description": "مهره M4 مربعی",
+    "prompt": "یک مهره M4 مربعی بساز",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M4\"",
+        "shape": "\"square\""
+      }
+    }
+  },
+  {
+    "id": "nut_006",
+    "category": "nut",
+    "description": "M4 square nut",
+    "prompt": "M4 square nut",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M4\"",
+        "shape": "\"square\""
+      }
+    }
+  },
+  {
+    "id": "nut_007",
+    "category": "nut",
+    "description": "M10 hex nut",
+    "prompt": "M10 hex nut",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M10\"",
+        "shape": "\"hex\""
+      }
+    }
+  },
+  {
+    "id": "nut_008",
+    "category": "nut",
+    "description": "مهره M10 شش گوش",
+    "prompt": "مهره M10 شش گوش",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "nut("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M10\"",
+        "shape": "\"hex\""
+      }
+    }
+  },
+  {
+    "id": "screw_001",
+    "category": "screw",
+    "description": "پیچ شش‌گوش M8 با ضخامت دین",
+    "prompt": "پیچ شش‌گوش M8 با ضخامت دین",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "screw("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M8\"",
+        "shape": "\"hex\"",
+        "thickness": "\"DIN\""
+      }
+    }
+  },
+  {
+    "id": "screw_002",
+    "category": "screw",
+    "description": "M8 hex screw with DIN thickness",
+    "prompt": "M8 hex screw with DIN thickness",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "screw("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M8\"",
+        "shape": "\"hex\"",
+        "thickness": "\"DIN\""
+      }
+    }
+  },
+  {
+    "id": "screw_003",
+    "category": "screw",
+    "description": "M3 cheese head screw, phillips, 18mm long",
+    "prompt": "create M3 cheese head screw, phillips, 18mm long",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "screw("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M3\"",
+        "shape": "\"cheese\""
+      }
+    }
+  },
+  {
+    "id": "screw_004",
+    "category": "screw",
+    "description": "پیچ M3 سر استوانه‌ای با جای فیلیپس به طول 18mm",
+    "prompt": "پیچ M3 سر استوانه‌ای با جای فیلیپس به طول 18mm",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "screw("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M3\"",
+        "shape": "\"chhese\""
+      }
+    }
+  },
+  {
+    "id": "screw_005",
+    "category": "screw",
+    "description": "button head screw no drive size M4 length 16mm",
+    "prompt": "button head screw no drive size M4 length 16mm",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "screw("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M4\"",
+        "length": 16
+      }
+    }
+  }, 
+  {
+    "id": "screw_006",
+    "category": "screw",
+    "description": "پیچ button head سایز M4 طول 16mm",
+    "prompt": "پیچ button head سایز M4 طول 16mm",
+    "expected_requirements": {
+      "must_contain": [
+        "include <BOSL2/std.scad>",
+        "include <BOSL2/screws.scad>",
+        "screw("
+      ],
+      "must_not_contain": [
+        "```"
+      ],
+      "expected_parameters": {
+        "spec": "\"M4\"",
+        "length": 16
+      }
+    }
+  }
+]

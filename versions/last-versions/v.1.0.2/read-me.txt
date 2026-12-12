@@ -1,0 +1,18 @@
+this version has no changes but in "modelfile" file.
+first model :
+
+FROM ./gear_model.gguf
+
+
+
+new type :
+
+FROM ./gear_model.gguf
+
+TEMPLATE """<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
+
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"

@@ -1,0 +1,3002 @@
+[
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ pan head سایز M2.5 طول 5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=5,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ pan head سایز M6 طول 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 countersunk screw 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=30,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 با سر گرد و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M8 با طول 60mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=60,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 countersunk screw 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "allen screw M12 length 40mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=40,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ button head سایز M12 طول 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=30,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 button head screw 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=6,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M5 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 با سر تخت و طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M8 length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2 با سر گرد و طول 6 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=6,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M6 سر دکمه به طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M6 length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 pan head screw 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ countersunk سایز M12 طول 50mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=50,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M14 length 70mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M14\",\n    length=70,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 با طول 25 میلیمتر و سر شش‌گوش"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2.5 سر خزینه به طول 6 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=6,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 با سر دکمه‌ای و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=12,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M12 length 35mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=35,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "flat head screw M12 length 35mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=35,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ button head سایز M4 طول 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=12,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 سر گرد به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M10 با سر آلن و طول 35mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=35,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ آلن M16 با طول 60 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=60,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M6 length 40mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=40,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 با سر آلن و طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 countersunk screw 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M2.5 5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=5,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "allen screw M16 length 60mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=60,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ button head سایز M4 طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 socket head cap screw 50mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=50,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 سر خزینه به طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M8 به طول 40 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M10 به طول 50 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=50,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M6 به طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 با سر دکمه‌ای و طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M14 با طول 70mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M14\",\n    length=70,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M3 length 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=6,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ pan head سایز M8 طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 socket head cap screw 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M4 سر دکمه به طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=8,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "allen screw M20 length 80mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M20\",\n    length=80,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "flat head screw M4 length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 button head screw 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=8,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 با سر تخت و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "allen screw M5 length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ pan head سایز M3 طول 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M12 شش‌گوش به طول 50 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=50,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ countersunk سایز M8 طول 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M8 با طول 40mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M6 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=12,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 socket head cap screw 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ آلن M3 با طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M12 length 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=30,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "flat head screw M4 length 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 با طول 30 میلیمتر و سر شش‌گوش"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=30,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ countersunk سایز M16 طول 50mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=50,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M4 20mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M3 length 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 با سر دکمه‌ای و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 با طول 20 میلیمتر و سر شش‌گوش"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 pan head screw 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ countersunk سایز M5 طول 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 pan head screw 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=30,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M8 hex bolt 60mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=60,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M4 به طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2 pan head screw 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=6,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 countersunk screw 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M10 سر دکمه به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M20 hex bolt 100mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M20\",\n    length=100,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر خزینه به طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M6 bolt 30mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 button head screw 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 socket head cap screw 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 با سر دکمه‌ای و طول 6 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=6,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M2 4mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=4,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "allen screw M4 length 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 با سر تخت و طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M8 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "round head screw M5 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 با سر تخت و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2 سر خزینه به طول 5 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=5,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M12 length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M8 با سر تخت و طول 40 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M2 bolt 5mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=5,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M10 با طول 40mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=40,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 countersunk screw 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 سر دکمه به طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=10,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M3 hex bolt 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 pan head screw 5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=5,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 سر دکمه به طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 countersunk screw 40mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=40,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "allen screw M5 length 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ countersunk سایز M10 طول 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=30,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "flat head screw M16 length 50mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=50,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M12 با سر آلن و طول 50mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=50,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M8 به طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ countersunk سایز M4 طول 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M2 6mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=6,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M3 bolt 10mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M3 سر دکمه به طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 با سر گرد و طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M3 به طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ آلن M20 با طول 80 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M20\",\n    length=80,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M3 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M16 hex bolt, 100mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=100,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M8 length 50mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=50,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M10 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=30,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2 با سر دکمه‌ای و طول 4 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=4,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M6 hex bolt 30mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 شش‌گوش به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M6 length 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=12,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M16 با طول 120mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=120,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M12 hex bolt 80mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=80,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M3 length 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M8 با سر گرد و طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 شش‌گوش به طول 40 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=40,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ button head سایز M5 طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M5 length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 سر خزینه به طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 pan head screw 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=8,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M20 با طول 150 میلیمتر و سر شش‌گوش"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M20\",\n    length=150,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M3 length 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "round head screw M5 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=10,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 pan head screw 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 pan head screw 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 با سر گرد و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ countersunk سایز M8 طول 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M4 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=12,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M3 با طول 10mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M3 به طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 pan head screw 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M6 length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M8 سر دکمه به طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M3 سر دکمه به طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M4 hex bolt 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 button head screw 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 hex bolt, 30mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 pan head screw 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 socket head cap screw 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M8 سر گرد به طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ pan head سایز M5 طول 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=10,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M8 شش‌گوش به طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M6 50mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=50,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M12 length 60mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=60,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M3 سر گرد به طول 6 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=6,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M10 با طول 50 میلیمتر و سر شش‌گوش"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=50,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M6 سر دکمه به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2.5 با سر گرد و طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=8,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 countersunk screw 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M2 سر گرد به طول 4 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=4,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M5 به طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ button head سایز M10 طول 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=30,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 countersunk screw 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M6 bolt 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M16 با طول 100mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=100,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M12 با سر دکمه‌ای و طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M16 با طول 80mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=80,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "flat head screw M5 length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 countersunk screw 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=6,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 pan head screw 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=8,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M5 به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M6 با طول 30mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 hex bolt, 50mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=50,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M8 با سر دکمه‌ای و طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M4 length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2.5 با سر دکمه‌ای و طول 5 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=5,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M10 hex bolt 40mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=40,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 با سر تخت و طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M4 با طول 16mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 hex bolt, 20mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 با سر گرد و طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ آلن M8 با طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M12 به طول 40 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=40,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "flat head screw M8 length 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 button head screw 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M10 سر گرد به طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=30,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M16 hex bolt, 80mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=80,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M3 bolt 12mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M12 با سر گرد و طول 35 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=35,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "round head screw M6 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "round head screw M5 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 button head screw 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=10,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M6 به طول 50 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=50,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M3 20mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ pan head سایز M6 طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M3 length 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M4 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M10 با طول 60 میلیمتر و سر شش‌گوش"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=60,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2.5 با سر آلن و طول 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=8,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M2 length 4mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=4,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M8 bolt 40mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M10 سر گرد به طول 40 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=40,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 pan head screw 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 با سر تخت و طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M12 شش‌گوش به طول 60 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=60,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 سر خزینه به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M8 length 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 hex bolt, 40mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 با سر تخت و طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 socket head cap screw 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=8,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M8 length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M4 bolt 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M12 سر خزینه به طول 35 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=35,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 socket head cap screw 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M8 با طول 50mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=50,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "pan head screw M10 length 40mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=40,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M16 length 120mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M16\",\n    length=120,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M10 سر خزینه به طول 40 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=40,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M10 35mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=35,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 button head screw 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 socket head cap screw 40mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 با سر آلن و طول 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر خزینه به طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 socket head cap screw 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 با سر گرد و طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "button cap screw M6 length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M6 به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create a M10 hex bolt 60mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=60,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M5 length 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=30,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2 با سر آلن و طول 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=6,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "allen screw M8 length 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M4 به طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M12 bolt 50mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=50,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ button head سایز M8 طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ pan head سایز M3 طول 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M6 سر گرد به طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=12,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M8 سر خزینه به طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "hex head screw M5 length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M8 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ socket head M5 به طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 شش‌گوش به طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 hex bolt, 50mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=50,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M20 hex bolt, 150mm length"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M20\",\n    length=150,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 countersunk screw 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 با سر گرد و طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=8,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "low profile button head M10 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "socket cap screw M6 25mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ آلن M4 با طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ شش‌گوش M20 با طول 100mm بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M20\",\n    length=100,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "countersunk M5 bolt 20mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"flat\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M10 سر دکمه به طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M10\",\n    length=25,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M12 شش‌گوش به طول 80 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=80,\n    head=\"hex\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 socket head cap screw 50mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M12\",\n    length=50,\n    head=\"socket\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 با سر دکمه‌ای و طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"button\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 با سر گرد و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"pan\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 button head screw 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"button\"\n);"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2522 @@
+[
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M3 نازک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 square shaped nut with thick thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"thick\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M5 با ضخامت کمتر از استاندارد، بدون رزوه (سوراخ ساده)"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square nut with DIN thickness, plain hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۸ باریک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 square shaped nut with thick thickness, coarse threaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۲ زیراندازه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with DIN thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M5 باریک، سوراخ ساده"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"thin\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square nut with thick thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"thick\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M2 زیراندازه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square shaped nut with DIN standard thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M8 باریک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square shaped nut with thick profile, no thread"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M8 زیراندازه، با رزوه ظریف"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square shaped nut with DIN thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M5 نازک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square shaped nut with thick profile, fine threaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M4 آندرسایز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square shaped nut with DIN standard thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M3 با ضخامت کم"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square nut with thick profile, fine thread"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M5 آندرسایز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 square shaped nut with DIN thickness, coarse threaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۵ با ضخامت نازک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square shaped nut with thick thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"thick\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۸ با ضخامت کمتر از استاندارد، رزوه ی درشت"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 square shaped nut with DIN thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۳ باریک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 square shaped nut with thick profile, fine threaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۳ زیراندازه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square shaped nut with DIN standard thickness, coarse thread"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۴ نازک، رزوه درشت"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thin\",\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square shaped nut with thick thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thick\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M6 با ضخامت کمتر از استاندارد"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square shaped nut with DIN standard thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۲.۵ با ضخامت کم، با رزوه ظریف"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"thin\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square shaped nut with thick profile, unthreaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۴ آندرسایز، با رزوه ظریف"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square shaped nut with DIN standard thickness, unthreaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۶ با ضخامت نازک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square nut with thick profile"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"thick\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۱۲ با ضخامت کمتر از استاندارد، با رزوه درشت"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 square shaped nut with DIN thickness, plain hole"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M4 با ضخامت کم"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square shaped nut with thick profile"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"thick\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M10 آندرسایز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2 square shaped nut with DIN standard thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M5 با ضخامت کم"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square nut with thick profile, fine threaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۸ زیراندازه"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square nut with DIN thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۳ با ضخامت نازک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square shaped nut with thick thickness, no thread"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M3 آندرسایز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"undersized\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square shaped nut with DIN thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M4 باریک"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thin\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with thick thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thick\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M8 با ضخامت کمتر از استاندارد، با رزوه ظریف"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 square nut with DIN standard thickness"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"din\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M6 با ضخامت بالا، با تلرانس 6H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"thick\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2 square shaped nut with coarse thread, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"square\",\n    thread=\"coarse\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۵ با رزوه درشت، با تلرانس ۷G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thread=\"coarse\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 square nut with DIN thickness, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=\"din\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M2.5 سوراخ ساده، با تلرانس 7H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thread=\"none\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square nut with 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌گوش M۶ با ضخامت DIN، با تلرانس ۶H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 square nut with thin thickness, 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=\"thin\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M3 با تلرانس 7H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 hexagonal nut with 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M3 رزوه ی ریز، با تلرانس 6G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thread=\"fine\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with normal thickness, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"normal\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M۸ با تلرانس ۶H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with coarse thread, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thread=\"coarse\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M5 با رزوه درشت، با تلرانس 6H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square nut with undersized thickness, 7H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M2 با تلرانس 7H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"square\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square nut with DIN thickness, 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"din\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M2 رزوه ی درشت، با تلرانس 7H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    thread=\"coarse\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 six sided nut with thin thickness, 7H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M5 آندرسایز، با تلرانس 6H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square nut with coarse threaded, 7H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thread=\"coarse\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۲.۵ ضخامت عادی، با تلرانس ۷H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"normal\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 six sided nut with no thread, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"hex\",\n    thread=\"none\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M۴ با ضخامت معمولی، با تلرانس ۷H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 six sided nut with 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M5 با تلرانس 6H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 square shaped nut with thin thickness, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"thin\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M۲ رزوه ی درشت، با تلرانس ۶H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 hexagonal nut with DIN standard thickness, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"din\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۸ با رزوه درشت، با تلرانس ۶H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2 six sided nut with coarse thread, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌گوش M۵ رزوه ی درشت، با تلرانس ۷G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thread=\"coarse\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 square nut with thin thickness, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"thin\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M۲ با ضخامت استاندارد DIN، با تلرانس ۶G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    thickness=\"din\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 hex nut with 7H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۳ نازک، با تلرانس ۷H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square shaped nut with thin profile, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M8 با ضخامت نازک، با تلرانس 7G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 six sided nut with 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M12 باریک، با تلرانس 7H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with 7H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M3 با ضخامت استاندارد DIN، با تلرانس 7G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"din\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square shaped nut with fine thread, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thread=\"fine\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۸ با ضخامت استاندارد DIN، با تلرانس ۶G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"din\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 hexagonal nut with plain hole, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thread=\"none\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۲.۵ بدون رزوه، با تلرانس ۶G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thread=\"none\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 hexagonal nut with normal thickness, 7H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۶ طبق استاندارد DIN، با تلرانس ۷H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"din\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 hex nut with plain hole, 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"hex\",\n    thread=\"none\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۶ با عرض ۱۲ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    nutwidth=12\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2 hexagonal nut with 4mm across flats"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    nutwidth=4\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M5 ضخامت عادی، عرض آچارخور 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"normal\",\n    nutwidth=8\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 hexagonal nut with nut width 5.5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    nutwidth=5.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌گوش M۱۲ با ضخامت نازک، عرض آچارخور ۱۹ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    nutwidth=19\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 square nut with undersized thickness, 19mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    nutwidth=19\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M6 با ضخامت استاندارد DIN، پهنای 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    nutwidth=10\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 hex nut with 10mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=10\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۶ پهنای ۱۱ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    nutwidth=11\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square shaped nut with undersized thickness, 5.5mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    nutwidth=5.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M2.5 عرض آچارخور 6 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    nutwidth=6\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square shaped nut with nut width 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    nutwidth=10\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M10 عرض آچارخور 20.4 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    nutwidth=20.4\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 hexagonal nut with standard thickness, 17mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=17\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M5 پهنای 9.6 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=9.6\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square shaped nut with nut width 7mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    nutwidth=7\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M2 با عرض 4 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    nutwidth=4\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 hex nut with 12mm across flats"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=12\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M6 پهنای 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    nutwidth=10\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 hexagonal nut with DIN thickness, 14mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=\"din\",\n    nutwidth=14\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M2 کلفت، با عرض 5 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    thickness=\"thick\",\n    nutwidth=5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 hex nut with undersized thickness, nut width 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    nutwidth=8\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M4 عرض آچارخور 7 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    nutwidth=7\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 six sided nut with normal thickness, 9mm across flats"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=9\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M۵ با عرض ۸ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=8\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square shaped nut with 6.6mm across flats"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    nutwidth=6.6\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۳ با ضخامت DIN، پهنای ۶.۵ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"din\",\n    nutwidth=6.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with thin thickness, nut width 5.5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\",\n    nutwidth=5.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M10 با عرض 17 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    nutwidth=17\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square shaped nut with standard thickness, nut width 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"normal\",\n    nutwidth=8\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M10 با ضخامت کمتر از استاندارد، عرض آچارخور 18 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    nutwidth=18\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 square shaped nut with undersized thickness, 7mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    nutwidth=7\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M6 با ضخامت معمولی، با عرض 11 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=11\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 hexagonal nut with 8mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=8\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M۵ زیراندازه، پهنای ۹.۶ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    nutwidth=9.6\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 square nut with thick thickness, nut width 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"thick\",\n    nutwidth=6\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M۲.۵ پهنای ۷ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    nutwidth=7\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square shaped nut with 12mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    nutwidth=12\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M2.5 با عرض 7 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    nutwidth=7\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 hex nut with thin profile, nut width 9mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    nutwidth=9\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M8 آندرسایز، با رزوه درشت، با تلرانس 7H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    thread=\"coarse\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square nut with normal thickness, coarse threaded, 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M۳ باریک، بدون رزوه، با تلرانس ۷H، با عرض ۶.۵ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"none\",\n    tolerance=\"7H\",\n    nutwidth=6.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 hexagonal nut with standard thickness, plain hole, 6G tolerance, 7.5mm across flats"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"none\",\n    tolerance=\"6G\",\n    nutwidth=7.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۴ با ضخامت استاندارد، با رزوه درشت، با تلرانس ۷H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 hex nut with normal thickness, coarse threaded, 6H tolerance, nut width 18mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"6H\",\n    nutwidth=18\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M10 باریک، با رزوه درشت، با تلرانس 6G، با عرض 17 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"thin\",\n    thread=\"coarse\",\n    tolerance=\"6G\",\n    nutwidth=17\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 six sided nut with thin thickness, coarse threaded, 6H tolerance, 5mm across flats"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"coarse\",\n    tolerance=\"6H\",\n    nutwidth=5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌گوش M3 با ضخامت استاندارد، رزوه ی درشت، با تلرانس 6G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2 hex nut with undersized thickness, coarse threaded, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M6 کلفت، رزوه درشت، با تلرانس 7H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"thick\",\n    thread=\"coarse\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with normal thickness, coarse thread, 6H tolerance, nut width 6.5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"6H\",\n    nutwidth=6.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M6 زیراندازه، رزوه ی درشت، با تلرانس 7G، عرض آچارخور 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"coarse\",\n    tolerance=\"7G\",\n    nutwidth=12\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 hex nut with standard thickness, coarse thread, 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M۳ ضخامت عادی، رزوه درشت، با تلرانس ۶H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M10 square shaped nut with DIN thickness, unthreaded, 7H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"none\",\n    tolerance=\"7H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M۶ ضخامت عادی، بدون رزوه، با تلرانس ۷G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"normal\",\n    thread=\"none\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 square shaped nut with thin thickness, fine threaded, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"thin\",\n    thread=\"fine\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M8 با ضخامت کمتر از استاندارد، بدون رزوه (سوراخ ساده)، با تلرانس 6H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    thread=\"none\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square shaped nut with thin thickness, coarse threaded, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"thin\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۲.۵ آندرسایز، رزوه ی ریز، با تلرانس ۶H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"fine\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square nut with thin thickness, coarse threaded, 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"thin\",\n    thread=\"coarse\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M۱۰ ضخامت عادی، رزوه ی ریز، با تلرانس ۶G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"fine\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with normal thickness, plain hole, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"normal\",\n    thread=\"none\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۱۰ با ضخامت کمتر از استاندارد، رزوه ی ریز، با تلرانس ۷G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"square\",\n    thickness=\"undersized\",\n    thread=\"fine\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square shaped nut with thick profile, unthreaded, 7G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"none\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M10 زیراندازه، رزوه ریز، با تلرانس 7G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    thread=\"fine\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 hexagonal nut with normal thickness, no thread, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"none\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M5 با ضخامت DIN، با رزوه ظریف، با تلرانس 7G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"fine\",\n    tolerance=\"7G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 hex nut with DIN thickness, fine threaded, 6H tolerance, nut width 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    thread=\"fine\",\n    tolerance=\"6H\",\n    nutwidth=12\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره چهارگوش M8 با ضخامت استاندارد DIN، رزوه ی درشت، با تلرانس 6G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"coarse\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2.5 square shaped nut with DIN thickness, plain hole, 6H tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"none\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M2.5 کلفت، رزوه ی ریز، با تلرانس 6G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    thickness=\"thick\",\n    thread=\"fine\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 six sided nut with normal thickness, fine threaded, 6G tolerance, 9mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"fine\",\n    tolerance=\"6G\",\n    nutwidth=9\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M۶ با ضخامت استاندارد DIN، با رزوه درشت، با تلرانس ۶G، عرض آچارخور ۱۱ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    thread=\"coarse\",\n    tolerance=\"6G\",\n    nutwidth=11\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square shaped nut with DIN standard thickness, coarse thread, 7G tolerance, 6.5mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=\"din\",\n    thread=\"coarse\",\n    tolerance=\"7G\",\n    nutwidth=6.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M6 ضخامت عادی، سوراخ ساده، با تلرانس 6G"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=\"normal\",\n    thread=\"none\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 hexagonal nut with thick thickness, fine thread, 6G tolerance"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"thick\",\n    thread=\"fine\",\n    tolerance=\"6G\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۴ با ضخامت بالا، رزوه درشت، با تلرانس ۶H"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"square\",\n    thickness=\"thick\",\n    thread=\"coarse\",\n    tolerance=\"6H\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 hexagonal nut with thin thickness, fine thread, 7H tolerance, 13mm width"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"fine\",\n    tolerance=\"7H\",\n    nutwidth=13\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش‌ضلعی M12 با ضخامت 6 میلیمتر، رزوه ریز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"hex\",\n    thickness=6,\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square shaped nut with a thickness of 6mm, unthreaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=6,\n    thread=\"none\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۶ با ضخامت ۸ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=8\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 six sided nut with a thickness of 5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M6 با ضخامت 2 میلیمتر، با رزوه درشت"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=2,\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 six sided nut with a thickness of 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=10\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M۱۲ با ضخامت ۲.۵ میلیمتر، با رزوه ظریف"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=2.5,\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square nut with a thickness of 5mm, fine thread"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=5,\n    thread=\"fine\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M2 با ضخامت 3 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2\",\n    shape=\"square\",\n    thickness=3\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 square shaped nut with a thickness of 4mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=4\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۱۲ با ضخامت ۶ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=6\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 square nut with a thickness of 2mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"square\",\n    thickness=2\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربعی M6 با ضخامت 5 میلیمتر، رزوه درشت"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"square\",\n    thickness=5,\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 hex nut with a thickness of 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thickness=6\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش ضلعی M8 با ضخامت 3 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=3\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 square nut with a thickness of 5mm, coarse threaded"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"square\",\n    thickness=5,\n    thread=\"coarse\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره شش گوش M۳ با ضخامت ۱۰ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=10\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M12 square nut with a thickness of 2mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=2\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "مهره مربع شکل M۱۲ با ضخامت ۲.۵ میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"square\",\n    thickness=2.5\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 square nut with a thickness of 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"square\",\n    thickness=10\n);"
+      }
+    ]
+  }
+]

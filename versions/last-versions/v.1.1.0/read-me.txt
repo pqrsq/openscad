@@ -1,0 +1,33 @@
+changes :
+
+1.changing format of dataset from "instruction/output" into :
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "چرخ دنده با 20 دندانه..."
+    },
+    {
+      "role": "assistant",
+      "content": "include ..."
+    }
+  ]
+}
+
+
+2. increase number of data in pulley and gears(any type of gears. somethings like that we don't have them in our dataset).
+
+3. delete all bearings codes temporarily.
+
+4. add screw codes -> pan head, button head, hex head, socket, cheese head and flat head / countersunk.
+
+5. add two types of nuts (hex , square) in sizes.
+
+6. ***important* : *remove every extra fine nuts -> maybe add them in another versions***
+
+7.remove extra files like cube or sphere or rotating and else.
+
+8.try every code by validator.py and remove bad items.
+
+9. add 149 primitive shapes.
+

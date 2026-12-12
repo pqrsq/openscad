@@ -1,0 +1,380 @@
+[
+    {
+        "id": "nut_001",
+        "overall": "FAIL",
+        "text_validation": {
+            "passed": false,
+            "must_contain": {
+                "passed": 2,
+                "total": 3,
+                "status": false
+            },
+            "must_not_contain": {
+                "passed": 2,
+                "total": 2,
+                "status": true
+            },
+            "parameters": {
+                "passed": 1,
+                "total": 3,
+                "status": false
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nscrew(\r\n    spec=\"M8\",\r\n    length=40,\r\n    head=\"hex\"\r\n);"
+    },
+    {
+        "id": "nut_002",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nnut(\r\n    spec=\"M6\",\r\n    shape=\"square\",\r\n    thickness=\"normal\"\r\n);"
+    },
+    {
+        "id": "nut_003",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nnut(\r\n    spec=\"M6\",\r\n    shape=\"square\",\r\n    thickness=\"normal\"\r\n);"
+    },
+    {
+        "id": "nut_004",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 2,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nnut(\r\n    spec=\"M8\",\r\n    shape=\"hex\"\r\n);"
+    },
+    {
+        "id": "nut_005",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 2,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nnut(\r\n    spec=\"M4\",\r\n    shape=\"square\"\r\n);"
+    },
+    {
+        "id": "nut_006",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 2,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nnut(\r\n    spec=\"M4\",\r\n    shape=\"square\"\r\n);"
+    },
+    {
+        "id": "nut_007",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 2,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nnut(\r\n    spec=\"M10\",\r\n    shape=\"hex\"\r\n);"
+    },
+    {
+        "id": "nut_008",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 2,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nnut(\r\n    spec=\"M10\",\r\n    shape=\"hex\"\r\n);"
+    },
+    {
+        "id": "screw_001",
+        "overall": "FAIL",
+        "text_validation": {
+            "passed": false,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 1,
+                "total": 3,
+                "status": false
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nscrew(\r\n    spec=\"M8\",\r\n    length=40,\r\n    head=\"hex\"\r\n);"
+    },
+    {
+        "id": "screw_002",
+        "overall": "FAIL",
+        "text_validation": {
+            "passed": false,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 1,
+                "total": 3,
+                "status": false
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nscrew(\r\n    spec=\"M8\",\r\n    length=40,\r\n    head=\"hex\"\r\n);"
+    },
+    {
+        "id": "screw_003",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 1,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nscrew(\r\n    spec=\"M3\",\r\n    length=18,\r\n    head=\"cheese\",\r\n    drive=\"phillips\"\r\n);"
+    },
+    {
+        "id": "screw_004",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 1,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nscrew(\r\n    spec=\"M3\",\r\n    length=18,\r\n    head=\"cheese\",\r\n    drive=\"phillips\"\r\n);"
+    },
+    {
+        "id": "screw_005",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 0,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 0,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nscrew(\r\n    spec=\"M4\",\r\n    length=16,\r\n    head=\"button\"\r\n);"
+    },
+    {
+        "id": "screw_006",
+        "overall": "PASS",
+        "text_validation": {
+            "passed": true,
+            "must_contain": {
+                "passed": 3,
+                "total": 3,
+                "status": true
+            },
+            "must_not_contain": {
+                "passed": 1,
+                "total": 1,
+                "status": true
+            },
+            "parameters": {
+                "passed": 2,
+                "total": 2,
+                "status": true
+            }
+        },
+        "compilation": {
+            "passed": true,
+            "error": null
+        },
+        "raw_response": "include <BOSL2/std.scad>\r\ninclude <BOSL2/screws.scad>\r\n\r\nscrew(\r\n    spec=\"M4\",\r\n    length=16,\r\n    head=\"button\"\r\n);"
+    }
+]

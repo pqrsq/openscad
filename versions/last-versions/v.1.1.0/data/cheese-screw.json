@@ -1,0 +1,1778 @@
+[
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M8 with phillips drive, length 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M5 cheese head screw, torx, 25mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M3 با درایو تورکس و طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M2.5 with slotted drive, length 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=6,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M3 با درایو تورکس و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=torx و طول 12 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 cheese head screw slot drive 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M6 با درایو فیلیپس و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M3 with torx drive, length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M4 با head=cheese و drive=torx و طول 25 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M2.5 with slotted drive, length 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=10,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M4 with torx drive, length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 cheese head screw slot drive 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 cheese head screw torx drive 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2.5 سر استوانه‌ای با جای فیلیپس به طول 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=8,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M8 با درایو فیلیپس و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M8 با درایو تورکس و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M6 با درایو شیاری و طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 cheese head screw slot drive 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M4 with slotted drive, length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M6 with slotted drive, length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 سر استوانه‌ای با جای شیاری به طول 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M8 با head=cheese و drive=torx و طول 30 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 سر استوانه‌ای با جای تورکس به طول 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=torx و طول 30 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=30,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M4 cheese head screw, phillips, 12mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=12,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 cheese head screw slot drive 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر استوانه‌ای با جای شیاری به طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 cheese head screw phillips drive 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M5 با درایو شیاری و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M6 with slotted drive, length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M3 cheese head screw, slot, 10mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 سر استوانه‌ای با جای فیلیپس به طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر استوانه‌ای با جای شیاری به طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M3 با درایو شیاری و طول 8 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 cheese head screw slot drive 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 cheese head screw phillips drive 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=10,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M2 سر استوانه‌ای با جای شیاری به طول 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=8,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M8 with torx drive, length 40mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=torx و طول 25 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 cheese head screw phillips drive 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=8,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M8 با درایو شیاری و طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M2.5 cheese head screw, torx, 6mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=6,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M3 با head=cheese و drive=phillips و طول 6 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=6,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M5 with torx drive, length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر استوانه‌ای با جای فیلیپس به طول 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M6 with torx drive, length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M3 with torx drive, length 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M4 cheese head screw, slot, 20mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M3 with phillips drive, length 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 سر استوانه‌ای با جای فیلیپس به طول 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=8,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 cheese head screw phillips drive 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=6,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M4 with torx drive, length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M8 سر استوانه‌ای با جای شیاری به طول 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=phillips و طول 16 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 سر استوانه‌ای با جای فیلیپس به طول 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M3 with phillips drive, length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 سر استوانه‌ای با جای تورکس به طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 سر استوانه‌ای با جای تورکس به طول 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M3 با درایو تورکس و طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M8 با درایو شیاری و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M2.5 با درایو تورکس و طول 6 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=6,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M8 با درایو فیلیپس و طول 30 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M4 با درایو فیلیپس و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=12,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M5 with slotted drive, length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M8 با درایو تورکس و طول 40 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=40,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M4 with slotted drive, length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 سر استوانه‌ای با جای فیلیپس به طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 سر استوانه‌ای با جای تورکس به طول 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 cheese head screw slot drive 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M8 cheese head screw, torx, 30mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=30,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M2.5 with phillips drive, length 5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=5,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 cheese head screw torx drive 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M8 with torx drive, length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M3 cheese head screw, torx, 8mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M2 cheese head screw slot drive 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=8,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=phillips و طول 20 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M3 with slotted drive, length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M5 cheese head screw, phillips, 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M2 با درایو فیلیپس و طول 4 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=4,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M5 cheese head screw, phillips, 20mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M8 با head=cheese و drive=torx و طول 25 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=slot و طول 12 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=12,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M3 cheese head screw, slot, 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M4 با head=cheese و drive=slot و طول 16 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر استوانه‌ای با جای فیلیپس به طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 cheese head screw phillips drive 8mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 cheese head screw phillips drive 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M6 with slotted drive, length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 cheese head screw torx drive 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M4 cheese head screw phillips drive 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M2.5 cheese head screw, phillips, 8mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=8,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M6 با درایو شیاری و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر استوانه‌ای با جای فیلیپس به طول 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M2 cheese head screw, slot, 5mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=5,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M5 cheese head screw torx drive 30mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=30,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M2 با head=cheese و drive=phillips و طول 6 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=6,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M6 با head=cheese و drive=torx و طول 35 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=35,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M3 با درایو فیلیپس و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M4 با head=cheese و drive=torx و طول 10 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M2 with phillips drive, length 4mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=4,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M4 cheese head screw, phillips, 20mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M8 cheese head screw, slot, 25mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M4 با درایو شیاری و طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M5 with torx drive, length 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M2.5 با درایو شیاری و طول 10 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=10,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M2 با درایو شیاری و طول 5 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=5,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M6 cheese head screw, torx, 20mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 سر استوانه‌ای با جای شیاری به طول 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M4 با درایو فیلیپس و طول 25 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M6 cheese head screw, torx, 35mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=35,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M2 with phillips drive, length 6mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=6,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M5 سر استوانه‌ای با جای شیاری به طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M6 با درایو شیاری و طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر استوانه‌ای با جای شیاری به طول 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M6 با درایو تورکس و طول 16 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M6 سر استوانه‌ای با جای فیلیپس به طول 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M6 cheese head screw, phillips, 25mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=torx و طول 20 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=torx و طول 16 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M4 با درایو شیاری و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 cheese head screw phillips drive 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M4 with torx drive, length 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M4 cheese head screw, slot, 10mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M3 سر استوانه‌ای با جای تورکس به طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=16,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M4 with torx drive, length 10mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=10,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M6 با درایو فیلیپس و طول 12 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=12,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=phillips و طول 10 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=10,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M6 cheese head screw, phillips, 12mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=12,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M2 با head=cheese و drive=torx و طول 5 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=5,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M3 cheese head screw, slot, 8mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=8,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M5 with phillips drive, length 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M5 cheese head screw, slot, 16mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=16,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ M4 سر استوانه‌ای با جای فیلیپس به طول 16mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M4\",\n    length=16,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M6 با head=cheese و drive=phillips و طول 30 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M2.5 با head=cheese و drive=phillips و طول 5 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=5,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M3 با head=cheese و drive=slot و طول 12 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "cheese head M2 with torx drive, length 5mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2\",\n    length=5,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M8 cheese head screw phillips drive 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M5 با head=cheese و drive=slot و طول 25 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M5\",\n    length=25,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 cheese head screw torx drive 25mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=25,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M3 cheese head screw, phillips, 10mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=10,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "پیچ cheese head M6 با درایو تورکس و طول 20 میلیمتر"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M6 cheese head screw phillips drive 20mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=20,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "M3 cheese head screw torx drive 12mm"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M3\",\n    length=12,\n    head=\"cheese\",\n    drive=\"torx\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M2.5 با head=cheese و drive=slot و طول 6 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M2.5\",\n    length=6,\n    head=\"cheese\",\n    drive=\"slot\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "create M6 cheese head screw, phillips, 30mm long"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M6\",\n    length=30,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  },
+  {
+    "messages": [
+      {
+        "role": "user",
+        "content": "یک پیچ M8 با head=cheese و drive=phillips و طول 25 میلیمتر بساز"
+      },
+      {
+        "role": "assistant",
+        "content": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nscrew(\n    spec=\"M8\",\n    length=25,\n    head=\"cheese\",\n    drive=\"phillips\"\n);"
+      }
+    ]
+  }
+]
