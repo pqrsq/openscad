@@ -1,0 +1,6 @@
+# Pinned third-party toolchain lives here at build time; it is not repository content.
+# Only the pins themselves are tracked (they are what makes the audit reproducible).
+*
+!.gitignore
+!PIN.json
+!requirements.txt

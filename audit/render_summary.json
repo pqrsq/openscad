@@ -1,0 +1,21 @@
+{
+  "unique_codes": 2581,
+  "compiled_rows": 2581,
+  "status": {
+    "COMPILE_ERROR": 168,
+    "COMPILED": 2295,
+    "TOOLING_CRASH": 118
+  },
+  "error_classes": {
+    "INCLUDES_MISSING": 160,
+    "NONE": 2273,
+    "WASM_CRASH": 118,
+    "WARNINGS_ONLY": 22,
+    "GEOMETRY_ERROR": 8
+  },
+  "geometry_verdicts": {
+    "VALID": 2217,
+    "NOT_WATERTIGHT": 78
+  },
+  "records_covered": 4110
+}

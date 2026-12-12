@@ -1,0 +1,46 @@
+{
+  "pinned_at": "2026-12-12",
+  "purpose": "Every external API/jsonschema check in this audit is made against these exact versions. audit/workspace itself is deliberately NOT tracked by git (cloned/installed artefacts); this file is.",
+  "bosl2": {
+    "repo": "https://github.com/BelfrySCAD/BOSL2",
+    "commit": "8158a70535ac09fd6d84235a168610f941e10217",
+    "commit_date": "2026-12-04 08:11:48 -0500",
+    "version_in_source": "BOSL_VERSION = [2,0,791]  (version.scad:19)",
+    "clone_path": "audit/workspace/BOSL2",
+    "license": "BSD-2-Clause (see BOSL2/LICENSE)",
+    "how_to_recreate": "git clone https://github.com/BelfrySCAD/BOSL2.git audit/workspace/BOSL2 && git -C audit/workspace/BOSL2 checkout 8158a70535ac09fd6d84235a168610f941e10217"
+  },
+  "openscad": {
+    "expected_native_binary": "OpenSCAD 2021.01 or newer CLI (openscad -o out.stl model.scad)",
+    "used_in_this_environment": "OpenSCAD 2025.01.19 compiled to WebAssembly",
+    "distribution": "npm package openscad-wasm-prebuilt@1.2.0 (GPL-2.0), file dist/openscad.js",
+    "version_probe": "node -e 'import(...).then(async m=>{const i=await m.createOpenSCAD({});i.getInstance().callMain([\"--version\"])})' -> 'OpenSCAD version 2025.01.19'",
+    "why_not_native": [
+      "apt: no openscad package in the image's sources, and /var/lib/apt/lists is not writable as the sandbox user",
+      "GitHub release assets (release-assets.githubusercontent.com, objects.githubusercontent.com) are not reachable from this sandbox",
+      "pypi.org carries no OpenSCAD binary package"
+    ],
+    "wasm_source": "https://registry.npmjs.org/openscad-wasm-prebuilt/-/openscad-wasm-prebuilt-1.2.0.tgz",
+    "env_override": "OSCAD_WASM_DIR (default /tmp/oscadwb/package)"
+  },
+  "node": {
+    "version": "v22.22.3",
+    "used_for": "audit/scripts/oscad_render.mjs"
+  },
+  "python": {
+    "version": "3.11.2 (system) inside audit/workspace/.venv",
+    "requirements": "audit/workspace/requirements.txt (pip freeze)",
+    "key_versions": {
+      "trimesh": "4.5.3",
+      "numpy": "2.1.3",
+      "manifold3d": "3.5.5",
+      "networkx": "3.4.2",
+      "openscad_evaluator": "1.8.1"
+    },
+    "note": "openscad_evaluator/manifold3d are used only as a CROSS-CHECK; the compile verdicts come from the OpenSCAD WASM build."
+  },
+  "reproducibility_limits": [
+    "The native OpenSCAD CLI could not be installed here; on a machine with it, set OSCAD_CLI and render.py's node path can be swapped 1:1 (same CLI arguments).",
+    "The wasm build reports 'Could not initialize localization (application path is /)' on every run -- cosmetic, does not affect geometry."
+  ]
+}

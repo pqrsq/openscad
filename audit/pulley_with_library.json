@@ -1,0 +1,2849 @@
+{
+  "command": "python audit/scripts/pulley_diagnostic.py",
+  "library": {
+    "file": "audit/workspace/pulley/pulley-generator.scad (gitignored, not vendored)",
+    "origin": "https://github.com/IanSC/openscad.pulley-generator (fork of rbuckland/openscad.parametric-pulley)",
+    "original": "droftarts, Jan 2012, Thingiverse thing:16627",
+    "license_on_github": "none declared (both forks); upstream Thingiverse licence unverified",
+    "signature_match": "module pulley3DP(model, teethCount, beltWidth, shaftDiameter, toothWidthTweak, toothDepthTweak)",
+    "fetched_at": "2026-12-12",
+    "bytes": 27125
+  },
+  "unique_pulley_codes": 160,
+  "records_represented": 313,
+  "tested": 160,
+  "compiled": 160,
+  "compile_rate_pct": 100.0,
+  "geometry_valid": 19,
+  "geometry_valid_rate_pct": 11.88,
+  "error_classes": {
+    "NONE": 160
+  },
+  "results": [
+    {
+      "uid": "b6f7dfd5be828c18",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 913,
+      "stl_bytes": 225684,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 41\nGeometry cache size in bytes: 297904\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.524\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2252\n   Facets:       4512",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 4511.0999,
+      "bbox_extents": [
+        20.4267,
+        20.4267,
+        21.0
+      ],
+      "n_bodies": 115
+    },
+    {
+      "uid": "7082ac8f3e150eeb",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 813,
+      "stl_bytes": 226284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 39\nGeometry cache size in bytes: 308256\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.426\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     2262\n   Facets:       4524",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 27363.9355,
+      "bbox_extents": [
+        43.3721,
+        43.3721,
+        37.0
+      ],
+      "n_bodies": 34
+    },
+    {
+      "uid": "1e93c3d0d3102149",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2256,
+      "stl_bytes": 544884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 103\nGeometry cache size in bytes: 768752\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.839\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     5444\n   Facets:      10896",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 31151.2138,
+      "bbox_extents": [
+        55.2365,
+        55.2365,
+        22.0
+      ],
+      "n_bodies": 161
+    },
+    {
+      "uid": "d66a5b8abf8db252",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1173,
+      "stl_bytes": 328684,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 429024\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.778\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     3284\n   Facets:       6572",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 169969.3963,
+      "bbox_extents": [
+        94.1951,
+        94.1951,
+        36.0
+      ],
+      "n_bodies": 205
+    },
+    {
+      "uid": "ff1c16aa4414a2d3",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1045,
+      "stl_bytes": 295784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 63\nGeometry cache size in bytes: 402224\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.679\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2953\n   Facets:       5914",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 18827.2193,
+      "bbox_extents": [
+        29.3642,
+        29.3642,
+        42.0
+      ],
+      "n_bodies": 281
+    },
+    {
+      "uid": "43b733651e69e348",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 696,
+      "stl_bytes": 144584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 35\nGeometry cache size in bytes: 207008\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.291\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1441\n   Facets:       2890",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6305.319,
+      "bbox_extents": [
+        21.9556,
+        21.9556,
+        27.0
+      ],
+      "n_bodies": 25
+    },
+    {
+      "uid": "d5d9e858e094868e",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 808,
+      "stl_bytes": 196584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 46\nGeometry cache size in bytes: 267704\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.400\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1961\n   Facets:       3930",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3476.8889,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        32.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "9070361c7ccd34da",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 925,
+      "stl_bytes": 216184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 43\nGeometry cache size in bytes: 299280\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.516\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2157\n   Facets:       4322",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 41425.5008,
+      "bbox_extents": [
+        65.802,
+        65.802,
+        22.0
+      ],
+      "n_bodies": 141
+    },
+    {
+      "uid": "15d131818a3509c0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 960,
+      "stl_bytes": 414884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 50\nGeometry cache size in bytes: 304856\nCGAL Polyhedrons in cache: 15\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.596\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      4\n   Vertices:     4142\n   Facets:       8296",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6439.0474,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        34.0
+      ],
+      "n_bodies": 49
+    },
+    {
+      "uid": "c8f657d40c14bd2b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2202,
+      "stl_bytes": 603784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 83\nGeometry cache size in bytes: 777936\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.841\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     6033\n   Facets:      12074",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 802841.8265,
+      "bbox_extents": [
+        193.1259,
+        193.1259,
+        37.0
+      ],
+      "n_bodies": 121
+    },
+    {
+      "uid": "0578f1d985797185",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 830,
+      "stl_bytes": 181684,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 39\nGeometry cache size in bytes: 247920\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.420\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1812\n   Facets:       3632",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 7921.1862,
+      "bbox_extents": [
+        28.6156,
+        28.6156,
+        22.0
+      ],
+      "n_bodies": 113
+    },
+    {
+      "uid": "b83c4e50bf09d375",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1387,
+      "stl_bytes": 398984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 71\nGeometry cache size in bytes: 522688\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.019\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3985\n   Facets:       7978",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 18504.7459,
+      "bbox_extents": [
+        49.0746,
+        49.0746,
+        18.0
+      ],
+      "n_bodies": 325
+    },
+    {
+      "uid": "e5120876b5481af3",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 846,
+      "stl_bytes": 247784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 322240\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.482\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2473\n   Facets:       4954",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 9399.5011,
+      "bbox_extents": [
+        34.688,
+        34.688,
+        18.0
+      ],
+      "n_bodies": 117
+    },
+    {
+      "uid": "f50c3346a25bdca3",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1883,
+      "stl_bytes": 560284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 71\nGeometry cache size in bytes: 697088\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.518\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     5600\n   Facets:      11204",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 99180.9793,
+      "bbox_extents": [
+        79.2514,
+        79.2514,
+        32.0
+      ],
+      "n_bodies": 337
+    },
+    {
+      "uid": "4408f89e3c4bcb19",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 538,
+      "stl_bytes": 105484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 147808\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.178\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1056\n   Facets:       2108",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 649.0933,
+      "bbox_extents": [
+        10.4433,
+        10.4433,
+        10.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "9d2cff3a1740432f",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 961,
+      "stl_bytes": 298584,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 47\nGeometry cache size in bytes: 384352\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.584\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2981\n   Facets:       5970",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6490.2283,
+      "bbox_extents": [
+        26.1563,
+        26.1563,
+        24.0
+      ],
+      "n_bodies": 157
+    },
+    {
+      "uid": "d409e9af89fd85c0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2794,
+      "stl_bytes": 656484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 103\nGeometry cache size in bytes: 847168\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.344\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     6560\n   Facets:      13128",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 107943.5436,
+      "bbox_extents": [
+        79.6324,
+        79.6324,
+        32.0
+      ],
+      "n_bodies": 513
+    },
+    {
+      "uid": "d9a3126e7c973ba4",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1212,
+      "stl_bytes": 315384,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 59\nGeometry cache size in bytes: 433936\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.779\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3149\n   Facets:       6306",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 49014.6476,
+      "bbox_extents": [
+        60.4626,
+        60.4626,
+        28.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "40a6d3cbc6baebfa",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1833,
+      "stl_bytes": 557884,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 71\nGeometry cache size in bytes: 689024\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.468\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     5574\n   Facets:      11156",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 144184.9896,
+      "bbox_extents": [
+        79.2514,
+        79.2514,
+        42.0
+      ],
+      "n_bodies": 337
+    },
+    {
+      "uid": "e6e2943850b40663",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2261,
+      "stl_bytes": 558984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 103\nGeometry cache size in bytes: 780672\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.886\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     5585\n   Facets:      11178",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 49650.6664,
+      "bbox_extents": [
+        54.4216,
+        54.4216,
+        32.0
+      ],
+      "n_bodies": 161
+    },
+    {
+      "uid": "34eec0c3d0e3aa58",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1553,
+      "stl_bytes": 462984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 63\nGeometry cache size in bytes: 591136\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.180\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4625\n   Facets:       9258",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 58121.9008,
+      "bbox_extents": [
+        66.519,
+        66.519,
+        27.0
+      ],
+      "n_bodies": 81
+    },
+    {
+      "uid": "12a037d96cca7cc2",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1144,
+      "stl_bytes": 324184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 63\nGeometry cache size in bytes: 451648\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.776\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3237\n   Facets:       6482",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 17905.5983,
+      "bbox_extents": [
+        41.4352,
+        41.4352,
+        24.0
+      ],
+      "n_bodies": 81
+    },
+    {
+      "uid": "92ef4d6131be82ff",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1685,
+      "stl_bytes": 495784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 83\nGeometry cache size in bytes: 644704\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.316\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4953\n   Facets:       9914",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 60980.8663,
+      "bbox_extents": [
+        60.5338,
+        60.5338,
+        32.0
+      ],
+      "n_bodies": 421
+    },
+    {
+      "uid": "30780f6235f6c0fb",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2820,
+      "stl_bytes": 796084,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 981120\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.441\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     7960\n   Facets:      15920",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 240801.1963,
+      "bbox_extents": [
+        155.4171,
+        155.4171,
+        22.0
+      ],
+      "n_bodies": 121
+    },
+    {
+      "uid": "0aed2eb9fcb4514a",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 851,
+      "stl_bytes": 206984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 47\nGeometry cache size in bytes: 281344\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.462\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2065\n   Facets:       4138",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 14177.1253,
+      "bbox_extents": [
+        26.1563,
+        26.1563,
+        42.0
+      ],
+      "n_bodies": 145
+    },
+    {
+      "uid": "47f67053f5b796dd",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2278,
+      "stl_bytes": 628884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 83\nGeometry cache size in bytes: 780624\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.926\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     6284\n   Facets:      12576",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 114015.8693,
+      "bbox_extents": [
+        98.6681,
+        98.6681,
+        24.0
+      ],
+      "n_bodies": 421
+    },
+    {
+      "uid": "52d98ba1fc4104d0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 998,
+      "stl_bytes": 268084,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 364528\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.617\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     2680\n   Facets:       5360",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 7680.5825,
+      "bbox_extents": [
+        31.8859,
+        31.8859,
+        37.0
+      ],
+      "n_bodies": 205
+    },
+    {
+      "uid": "8cf81db31c82450f",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 961,
+      "stl_bytes": 253684,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 47\nGeometry cache size in bytes: 361392\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.575\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     2536\n   Facets:       5072",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 130514.9495,
+      "bbox_extents": [
+        78.5344,
+        78.5344,
+        42.0
+      ],
+      "n_bodies": 49
+    },
+    {
+      "uid": "981d632fb622f2be",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 904,
+      "stl_bytes": 271784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 357696\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.517\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2713\n   Facets:       5434",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 50284.2381,
+      "bbox_extents": [
+        53.558,
+        53.558,
+        37.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "8d9a97a464835885",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 689,
+      "stl_bytes": 133484,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 39\nGeometry cache size in bytes: 194672\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.301\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     1334\n   Facets:       2668",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 12206.2329,
+      "bbox_extents": [
+        29.3642,
+        29.3642,
+        37.0
+      ],
+      "n_bodies": 114
+    },
+    {
+      "uid": "af6455029438d839",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 907,
+      "stl_bytes": 242484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 318752\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.517\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2420\n   Facets:       4848",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 8814.4953,
+      "bbox_extents": [
+        34.688,
+        34.688,
+        18.0
+      ],
+      "n_bodies": 141
+    },
+    {
+      "uid": "0e3bf4009a5260f7",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 773,
+      "stl_bytes": 201184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 39\nGeometry cache size in bytes: 275648\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.416\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     2009\n   Facets:       4022",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6646.2319,
+      "bbox_extents": [
+        28.3218,
+        28.3218,
+        32.0
+      ],
+      "n_bodies": 113
+    },
+    {
+      "uid": "bfbd86a5bd5db9df",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 835,
+      "stl_bytes": 196584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 46\nGeometry cache size in bytes: 267704\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.375\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1961\n   Facets:       3930",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2986.1495,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        22.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "518f0067c701b389",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 591,
+      "stl_bytes": 105684,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 30\nGeometry cache size in bytes: 154080\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.190\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1058\n   Facets:       2112",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 1524.2472,
+      "bbox_extents": [
+        14.6889,
+        14.6889,
+        10.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "edcfbe17a0e4e78e",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1409,
+      "stl_bytes": 403784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 522080\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.022\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4033\n   Facets:       8074",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 40603.5494,
+      "bbox_extents": [
+        60.1528,
+        60.1528,
+        24.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "8b36d6812c9596a7",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1248,
+      "stl_bytes": 372984,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 59\nGeometry cache size in bytes: 493968\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.880\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3725\n   Facets:       7458",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 157279.1701,
+      "bbox_extents": [
+        116.7316,
+        116.7316,
+        24.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "eb6a93637a2999bb",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 816,
+      "stl_bytes": 202484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 39\nGeometry cache size in bytes: 270880\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.435\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2020\n   Facets:       4048",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6392.5085,
+      "bbox_extents": [
+        28.3218,
+        28.3218,
+        18.0
+      ],
+      "n_bodies": 89
+    },
+    {
+      "uid": "178f37e540625059",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 653,
+      "stl_bytes": 96084,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 35\nGeometry cache size in bytes: 150224\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.246\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:      956\n   Facets:       1920",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6778.5591,
+      "bbox_extents": [
+        22.8962,
+        22.8962,
+        27.0
+      ],
+      "n_bodies": 25
+    },
+    {
+      "uid": "6c0a910013282d1b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1475,
+      "stl_bytes": 434084,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 539776\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.056\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4336\n   Facets:       8680",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 30080.6747,
+      "bbox_extents": [
+        37.6155,
+        37.6155,
+        42.0
+      ],
+      "n_bodies": 253
+    },
+    {
+      "uid": "5878f6819bc161d1",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1285,
+      "stl_bytes": 333684,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 71\nGeometry cache size in bytes: 477680\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.900\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3332\n   Facets:       6672",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 89833.0248,
+      "bbox_extents": [
+        81.1087,
+        81.1087,
+        27.0
+      ],
+      "n_bodies": 97
+    },
+    {
+      "uid": "dbf6da5eebf24388",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 764,
+      "stl_bytes": 156484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 51\nGeometry cache size in bytes: 246672\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.353\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1560\n   Facets:       3128",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 5994.642,
+      "bbox_extents": [
+        25.756,
+        25.756,
+        18.0
+      ],
+      "n_bodies": 57
+    },
+    {
+      "uid": "dcb648a66a895863",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 943,
+      "stl_bytes": 242084,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 47\nGeometry cache size in bytes: 341232\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.521\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2416\n   Facets:       4840",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 102154.3163,
+      "bbox_extents": [
+        78.5344,
+        78.5344,
+        32.0
+      ],
+      "n_bodies": 49
+    },
+    {
+      "uid": "731993f9ca95f9f9",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1051,
+      "stl_bytes": 338284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 47\nGeometry cache size in bytes: 428640\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.627\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     3382\n   Facets:       6764",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 40832.7753,
+      "bbox_extents": [
+        63.7439,
+        63.7439,
+        24.0
+      ],
+      "n_bodies": 170
+    },
+    {
+      "uid": "c835ef9653ffc2b9",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1171,
+      "stl_bytes": 368184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 465424\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.799\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3677\n   Facets:       7362",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 30870.8932,
+      "bbox_extents": [
+        50.6035,
+        50.6035,
+        27.0
+      ],
+      "n_bodies": 199
+    },
+    {
+      "uid": "b3ecdb4a4b8bcad0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2562,
+      "stl_bytes": 724084,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 884224\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.183\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     7240\n   Facets:      14480",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 186601.5447,
+      "bbox_extents": [
+        98.35,
+        98.35,
+        37.0
+      ],
+      "n_bodies": 421
+    },
+    {
+      "uid": "8a30f3239ad0b3e2",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 990,
+      "stl_bytes": 254484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 368528\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.619\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2540\n   Facets:       5088",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 11284.0211,
+      "bbox_extents": [
+        26.777,
+        26.777,
+        32.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "815192a0549541e9",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 932,
+      "stl_bytes": 219884,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 326048\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.550\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     2196\n   Facets:       4396",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2354.0998,
+      "bbox_extents": [
+        22.8962,
+        22.8962,
+        18.0
+      ],
+      "n_bodies": 61
+    },
+    {
+      "uid": "f19d7f53c1f1809b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1067,
+      "stl_bytes": 285284,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 47\nGeometry cache size in bytes: 377632\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.677\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2848\n   Facets:       5704",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 18122.9484,
+      "bbox_extents": [
+        41.0542,
+        41.0542,
+        24.0
+      ],
+      "n_bodies": 49
+    },
+    {
+      "uid": "bfc8ac3e23eb7d2b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 754,
+      "stl_bytes": 64384,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 38\nGeometry cache size in bytes: 266520\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.364\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:      641\n   Facets:       1286",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 1025.464,
+      "bbox_extents": [
+        19.9353,
+        20.0,
+        8.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "d7991ccbecd4d5d3",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 782,
+      "stl_bytes": 151784,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 37\nGeometry cache size in bytes: 226272\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.358\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1513\n   Facets:       3034",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 26358.8949,
+      "bbox_extents": [
+        45.6846,
+        45.6846,
+        28.0
+      ],
+      "n_bodies": 29
+    },
+    {
+      "uid": "0032107a3bfecefe",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1406,
+      "stl_bytes": 404084,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 536400\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.949\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     4040\n   Facets:       8080",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 120065.0219,
+      "bbox_extents": [
+        79.0228,
+        79.0228,
+        34.0
+      ],
+      "n_bodies": 61
+    },
+    {
+      "uid": "96bb74d76eb19d2f",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 757,
+      "stl_bytes": 178584,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 35\nGeometry cache size in bytes: 245376\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.353\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1781\n   Facets:       3570",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 10346.6618,
+      "bbox_extents": [
+        33.1861,
+        33.1861,
+        27.0
+      ],
+      "n_bodies": 85
+    },
+    {
+      "uid": "99f9a1ec2edfe3b6",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 577,
+      "stl_bytes": 138984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 34\nGeometry cache size in bytes: 188168\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.217\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1385\n   Facets:       2778",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2856.5541,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        24.0
+      ],
+      "n_bodies": 57
+    },
+    {
+      "uid": "caee0f3f8055526b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1385,
+      "stl_bytes": 428184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 63\nGeometry cache size in bytes: 542640\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.016\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4277\n   Facets:       8562",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 230541.5155,
+      "bbox_extents": [
+        129.464,
+        129.464,
+        27.0
+      ],
+      "n_bodies": 281
+    },
+    {
+      "uid": "278e3b39809482d0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 826,
+      "stl_bytes": 247884,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 42\nGeometry cache size in bytes: 313848\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.444\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2474\n   Facets:       4956",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2707.7455,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        18.0
+      ],
+      "n_bodies": 113
+    },
+    {
+      "uid": "f845ff8dd92472cc",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 5041,
+      "stl_bytes": 1028084,
+      "stderr_tail": "zation (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 113\nGeometry cache size in bytes: 1296304\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:04.534\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:    10280\n   Facets:      20560",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 173078.6784,
+      "bbox_extents": [
+        89.1817,
+        89.1817,
+        34.0
+      ],
+      "n_bodies": 181
+    },
+    {
+      "uid": "27da2197d3fe2431",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 623,
+      "stl_bytes": 131884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 36\nGeometry cache size in bytes: 189072\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.239\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1320\n   Facets:       2636",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 4960.3016,
+      "bbox_extents": [
+        18.5906,
+        18.5252,
+        20.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "1611b3b9374b7b7d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 820,
+      "stl_bytes": 198584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 46\nGeometry cache size in bytes: 259240\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.382\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1981\n   Facets:       3970",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 5116.6022,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        37.0
+      ],
+      "n_bodies": 141
+    },
+    {
+      "uid": "2e6556c715a494f8",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 810,
+      "stl_bytes": 182484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 261136\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.391\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1820\n   Facets:       3648",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 12819.4641,
+      "bbox_extents": [
+        34.9857,
+        34.9857,
+        24.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "46f6cf4bc234519b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 695,
+      "stl_bytes": 221884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 36\nGeometry cache size in bytes: 284352\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.257\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     2220\n   Facets:       4436",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 19724.2224,
+      "bbox_extents": [
+        46.9095,
+        46.7888,
+        12.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "d26a447d33000a28",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1252,
+      "stl_bytes": 369284,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 487248\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.852\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3688\n   Facets:       7384",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 37006.823,
+      "bbox_extents": [
+        60.4626,
+        60.4626,
+        22.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "bf6aa5927f2e26b5",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 549,
+      "stl_bytes": 141084,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 22\nGeometry cache size in bytes: 188032\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.189\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1412\n   Facets:       2820",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 2660.5687,
+      "bbox_extents": [
+        14.329,
+        14.329,
+        20.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "da2f1d4c434c01a8",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2545,
+      "stl_bytes": 692284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 846560\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.161\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     6918\n   Facets:      13844",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 70810.4126,
+      "bbox_extents": [
+        98.35,
+        98.35,
+        18.0
+      ],
+      "n_bodies": 421
+    },
+    {
+      "uid": "42cc4358ef3b58f7",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1532,
+      "stl_bytes": 463784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 63\nGeometry cache size in bytes: 592480\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.164\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4633\n   Facets:       9274",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 22395.865,
+      "bbox_extents": [
+        41.4352,
+        41.4352,
+        27.0
+      ],
+      "n_bodies": 81
+    },
+    {
+      "uid": "5aed12f75e851bb3",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1774,
+      "stl_bytes": 533584,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 63\nGeometry cache size in bytes: 669408\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.354\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     5335\n   Facets:      10670",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 177849.5376,
+      "bbox_extents": [
+        104.4876,
+        104.4876,
+        32.0
+      ],
+      "n_bodies": 82
+    },
+    {
+      "uid": "9b94afb9e4ab42f9",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 630,
+      "stl_bytes": 211084,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 30\nGeometry cache size in bytes: 268480\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.234\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     2112\n   Facets:       4220",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 5069.5611,
+      "bbox_extents": [
+        22.0322,
+        22.0322,
+        15.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "f213a766c656a4d9",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 843,
+      "stl_bytes": 212884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 293904\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.414\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2124\n   Facets:       4256",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 13627.2529,
+      "bbox_extents": [
+        34.9857,
+        34.9857,
+        24.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "9d894bb464c44774",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1609,
+      "stl_bytes": 441984,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 598928\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.227\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     4417\n   Facets:       8838",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 136066.5227,
+      "bbox_extents": [
+        100.5129,
+        100.5129,
+        27.0
+      ],
+      "n_bodies": 409
+    },
+    {
+      "uid": "66bcbc91c739489e",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1052,
+      "stl_bytes": 280684,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 47\nGeometry cache size in bytes: 376640\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.635\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     2806\n   Facets:       5612",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 18605.6144,
+      "bbox_extents": [
+        41.0542,
+        41.0542,
+        27.0
+      ],
+      "n_bodies": 50
+    },
+    {
+      "uid": "5ebfe4d988a59166",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 867,
+      "stl_bytes": 368084,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 46\nGeometry cache size in bytes: 267704\nCGAL Polyhedrons in cache: 15\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.500\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      4\n   Vertices:     3674\n   Facets:       7360",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 5379.0421,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        34.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "fd809b21101da8dd",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 440,
+      "stl_bytes": 52684,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 84096\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.095\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      528\n   Facets:       1052",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 299.7559,
+      "bbox_extents": [
+        6.9635,
+        6.9635,
+        10.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "3bc8aff7745597d0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 3914,
+      "stl_bytes": 924084,
+      "stderr_tail": "zation (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 103\nGeometry cache size in bytes: 1154464\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:03.448\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     9240\n   Facets:      18480",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 121496.8527,
+      "bbox_extents": [
+        130.181,
+        130.181,
+        18.0
+      ],
+      "n_bodies": 161
+    },
+    {
+      "uid": "1c1eae49c35458be",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1414,
+      "stl_bytes": 447784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 63\nGeometry cache size in bytes: 575936\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.049\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4473\n   Facets:       8954",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 86843.4868,
+      "bbox_extents": [
+        66.519,
+        66.519,
+        37.0
+      ],
+      "n_bodies": 81
+    },
+    {
+      "uid": "fcdfa94f93f2fb57",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 604,
+      "stl_bytes": 137384,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 34\nGeometry cache size in bytes: 185480\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.209\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1369\n   Facets:       2746",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3266.6439,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        22.0
+      ],
+      "n_bodies": 57
+    },
+    {
+      "uid": "8ad89779a9333450",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 684,
+      "stl_bytes": 174184,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 42\nGeometry cache size in bytes: 227864\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.305\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1737\n   Facets:       3482",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3294.6597,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        37.0
+      ],
+      "n_bodies": 101
+    },
+    {
+      "uid": "28ca1a2ad0c37270",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1052,
+      "stl_bytes": 253184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 43\nGeometry cache size in bytes: 335680\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.600\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     2529\n   Facets:       5062",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 13410.1514,
+      "bbox_extents": [
+        34.688,
+        34.688,
+        32.0
+      ],
+      "n_bodies": 117
+    },
+    {
+      "uid": "63e2231e614e84ab",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 666,
+      "stl_bytes": 128984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 36\nGeometry cache size in bytes: 169624\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.275\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1285\n   Facets:       2578",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 4331.731,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        21.0
+      ],
+      "n_bodies": 71
+    },
+    {
+      "uid": "f88d4b6e73601c0e",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1067,
+      "stl_bytes": 253384,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 365840\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.719\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2529\n   Facets:       5066",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 7289.9941,
+      "bbox_extents": [
+        26.777,
+        26.777,
+        20.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "d71438df867debe5",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2071,
+      "stl_bytes": 542184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 68\nGeometry cache size in bytes: 668104\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.608\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     5417\n   Facets:      10842",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 26247.6167,
+      "bbox_extents": [
+        46.2098,
+        46.2098,
+        27.0
+      ],
+      "n_bodies": 302
+    },
+    {
+      "uid": "df0f3495dbefd202",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 625,
+      "stl_bytes": 115584,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 33\nGeometry cache size in bytes: 180288\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.241\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     1155\n   Facets:       2310",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 13723.7798,
+      "bbox_extents": [
+        33.971,
+        33.971,
+        32.0
+      ],
+      "n_bodies": 22
+    },
+    {
+      "uid": "f6ab23ab74cf2b84",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1027,
+      "stl_bytes": 268484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 367184\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.613\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2680\n   Facets:       5368",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 38661.4791,
+      "bbox_extents": [
+        61.7045,
+        61.7045,
+        22.0
+      ],
+      "n_bodies": 253
+    },
+    {
+      "uid": "f1a2f1e638fa92fc",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1040,
+      "stl_bytes": 261684,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 376032\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.646\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2612\n   Facets:       5232",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 7068.7553,
+      "bbox_extents": [
+        26.4103,
+        26.4103,
+        21.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "afbb2c2a7f4766da",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 864,
+      "stl_bytes": 364284,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 46\nGeometry cache size in bytes: 265016\nCGAL Polyhedrons in cache: 15\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.529\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      4\n   Vertices:     3636\n   Facets:       7284",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6148.5243,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        34.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "5f55ab9bfdf9357d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1365,
+      "stl_bytes": 398984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 53\nGeometry cache size in bytes: 506832\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.954\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3985\n   Facets:       7978",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 60528.1647,
+      "bbox_extents": [
+        79.0228,
+        79.0228,
+        22.0
+      ],
+      "n_bodies": 61
+    },
+    {
+      "uid": "7c68a606f3a4fe86",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1140,
+      "stl_bytes": 303784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 403360\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.724\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3033\n   Facets:       6074",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 18487.7479,
+      "bbox_extents": [
+        37.6155,
+        37.6155,
+        27.0
+      ],
+      "n_bodies": 241
+    },
+    {
+      "uid": "71585f3fe7576380",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1305,
+      "stl_bytes": 360584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 71\nGeometry cache size in bytes: 483456\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.905\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3601\n   Facets:       7210",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 12306.4327,
+      "bbox_extents": [
+        34.0497,
+        34.0497,
+        22.0
+      ],
+      "n_bodies": 337
+    },
+    {
+      "uid": "38eb523ce6002fd5",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 533,
+      "stl_bytes": 70484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 22\nGeometry cache size in bytes: 107424\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.153\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      706\n   Facets:       1408",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 909.1978,
+      "bbox_extents": [
+        9.5536,
+        9.5536,
+        15.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "351f7798d2a0132f",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 633,
+      "stl_bytes": 151784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 38\nGeometry cache size in bytes: 204984\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.251\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1513\n   Facets:       3034",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2526.7713,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        24.0
+      ],
+      "n_bodies": 25
+    },
+    {
+      "uid": "c111d88a3db44fdd",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 593,
+      "stl_bytes": 150784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 41\nGeometry cache size in bytes: 198528\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.244\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1503\n   Facets:       3014",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3007.4397,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        18.0
+      ],
+      "n_bodies": 100
+    },
+    {
+      "uid": "3bfda4521881b27f",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 3935,
+      "stl_bytes": 828084,
+      "stderr_tail": "zation (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 123\nGeometry cache size in bytes: 1068448\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:03.406\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     8280\n   Facets:      16560",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 192322.6536,
+      "bbox_extents": [
+        98.731,
+        98.731,
+        37.0
+      ],
+      "n_bodies": 701
+    },
+    {
+      "uid": "4f2cb0a11ca0386e",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 576,
+      "stl_bytes": 118284,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 22\nGeometry cache size in bytes: 162384\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.189\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1184\n   Facets:       2364",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 6432.7706,
+      "bbox_extents": [
+        24.3888,
+        24.3888,
+        15.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "77c0b6dfa042878d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1218,
+      "stl_bytes": 352884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 53\nGeometry cache size in bytes: 447344\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.825\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3524\n   Facets:       7056",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 18859.3342,
+      "bbox_extents": [
+        50.6035,
+        50.6035,
+        18.0
+      ],
+      "n_bodies": 211
+    },
+    {
+      "uid": "b81945891a5a6a22",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 664,
+      "stl_bytes": 164584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 42\nGeometry cache size in bytes: 224200\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.294\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1641\n   Facets:       3290",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3495.459,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        37.0
+      ],
+      "n_bodies": 33
+    },
+    {
+      "uid": "288cc4b620789811",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 558,
+      "stl_bytes": 83884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 127536\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.132\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      840\n   Facets:       1676",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 3601.993,
+      "bbox_extents": [
+        17.9406,
+        17.9406,
+        16.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "dd08da7a881d013e",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 588,
+      "stl_bytes": 144184,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 38\nGeometry cache size in bytes: 188024\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.227\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1437\n   Facets:       2882",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2623.3165,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        18.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "a977c1445ff439f1",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1607,
+      "stl_bytes": 490684,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 71\nGeometry cache size in bytes: 639984\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.235\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4902\n   Facets:       9812",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 127458.7515,
+      "bbox_extents": [
+        79.5664,
+        79.5664,
+        37.0
+      ],
+      "n_bodies": 97
+    },
+    {
+      "uid": "6b7b836fb849baba",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 3784,
+      "stl_bytes": 892084,
+      "stderr_tail": "zation (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 103\nGeometry cache size in bytes: 1122560\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:03.406\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     8920\n   Facets:      17840",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 345564.0333,
+      "bbox_extents": [
+        130.181,
+        130.181,
+        37.0
+      ],
+      "n_bodies": 161
+    },
+    {
+      "uid": "21e944bcdb693552",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 715,
+      "stl_bytes": 166184,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 39\nGeometry cache size in bytes: 242544\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.348\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1657\n   Facets:       3322",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 20811.9125,
+      "bbox_extents": [
+        53.0696,
+        53.0696,
+        18.0
+      ],
+      "n_bodies": 33
+    },
+    {
+      "uid": "cf85777ac47de64b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 588,
+      "stl_bytes": 87884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 26\nGeometry cache size in bytes: 130752\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.160\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      880\n   Facets:       1756",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 2028.558,
+      "bbox_extents": [
+        12.1256,
+        12.1256,
+        20.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "eeddddfabbdbc97d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2569,
+      "stl_bytes": 724084,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 884224\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.160\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     7240\n   Facets:      14480",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 51285.871,
+      "bbox_extents": [
+        60.5338,
+        60.5338,
+        32.0
+      ],
+      "n_bodies": 409
+    },
+    {
+      "uid": "70a651e02c823ad8",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 3689,
+      "stl_bytes": 945684,
+      "stderr_tail": "ization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 95\nGeometry cache size in bytes: 1175136\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:03.266\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     9456\n   Facets:      18912",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 1069953.4757,
+      "bbox_extents": [
+        185.9749,
+        185.9749,
+        44.0
+      ],
+      "n_bodies": 145
+    },
+    {
+      "uid": "28a4be55084b9e3b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2149,
+      "stl_bytes": 661684,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 71\nGeometry cache size in bytes: 800544\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.761\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     6616\n   Facets:      13232",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 254370.9686,
+      "bbox_extents": [
+        124.8594,
+        124.8594,
+        32.0
+      ],
+      "n_bodies": 325
+    },
+    {
+      "uid": "073d1447d5d3f2f9",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 3310,
+      "stl_bytes": 834484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 103\nGeometry cache size in bytes: 1026672\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.921\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     8340\n   Facets:      16688",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 238741.0908,
+      "bbox_extents": [
+        130.5008,
+        130.5008,
+        27.0
+      ],
+      "n_bodies": 549
+    },
+    {
+      "uid": "76b40ca8d049f3f5",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1656,
+      "stl_bytes": 453484,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 607008\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.258\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     4534\n   Facets:       9068",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 17644.3691,
+      "bbox_extents": [
+        41.6892,
+        41.6892,
+        24.0
+      ],
+      "n_bodies": 398
+    },
+    {
+      "uid": "1a65a068faa5a276",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 4352,
+      "stl_bytes": 1077884,
+      "stderr_tail": "zation (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 103\nGeometry cache size in bytes: 1275360\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:03.922\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:    10776\n   Facets:      21556",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 501002.4516,
+      "bbox_extents": [
+        206.3467,
+        206.3467,
+        24.0
+      ],
+      "n_bodies": 549
+    },
+    {
+      "uid": "c68b36ac0af7d05b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 3207,
+      "stl_bytes": 800884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 103\nGeometry cache size in bytes: 1023984\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.818\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     8004\n   Facets:      16016",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 503009.7485,
+      "bbox_extents": [
+        256.7879,
+        256.7879,
+        18.0
+      ],
+      "n_bodies": 161
+    },
+    {
+      "uid": "e229afc2f2546c51",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1062,
+      "stl_bytes": 264984,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 59\nGeometry cache size in bytes: 381408\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.634\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2645\n   Facets:       5298",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 6880.9218,
+      "bbox_extents": [
+        26.4103,
+        26.4103,
+        24.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "48990861e60240d0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 716,
+      "stl_bytes": 175784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 44\nGeometry cache size in bytes: 238360\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.316\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1753\n   Facets:       3514",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3370.963,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        18.0
+      ],
+      "n_bodies": 37
+    },
+    {
+      "uid": "03d9490b89d04e5a",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 577,
+      "stl_bytes": 87884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 26\nGeometry cache size in bytes: 130752\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.170\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      880\n   Facets:       1756",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 1014.279,
+      "bbox_extents": [
+        12.1256,
+        12.1256,
+        10.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "3305b3bcd67054aa",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1135,
+      "stl_bytes": 396984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 292560\nCGAL Polyhedrons in cache: 15\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.690\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3965\n   Facets:       7938",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 21096.9421,
+      "bbox_extents": [
+        34.9857,
+        34.9857,
+        34.0
+      ],
+      "n_bodies": 61
+    },
+    {
+      "uid": "21ac6d09bf8cf4a2",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 823,
+      "stl_bytes": 263984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 36\nGeometry cache size in bytes: 328816\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.382\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     2641\n   Facets:       5278",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 11036.4606,
+      "bbox_extents": [
+        27.8859,
+        27.7868,
+        20.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "23129a9789ac5554",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1775,
+      "stl_bytes": 453484,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 607008\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.390\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     4534\n   Facets:       9068",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 20495.9804,
+      "bbox_extents": [
+        41.6892,
+        41.6892,
+        27.0
+      ],
+      "n_bodies": 398
+    },
+    {
+      "uid": "0f7942aae646ba98",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 865,
+      "stl_bytes": 216484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 53\nGeometry cache size in bytes: 316640\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.503\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2160\n   Facets:       4328",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 30050.8393,
+      "bbox_extents": [
+        52.0024,
+        52.0024,
+        24.0
+      ],
+      "n_bodies": 61
+    },
+    {
+      "uid": "47ac3b34e151693b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 725,
+      "stl_bytes": 136984,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 38\nGeometry cache size in bytes: 185128\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.299\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1365\n   Facets:       2738",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3174.9453,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        42.0
+      ],
+      "n_bodies": 25
+    },
+    {
+      "uid": "05efdf713ed7f330",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 934,
+      "stl_bytes": 222184,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 50\nGeometry cache size in bytes: 302168\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.509\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2217\n   Facets:       4442",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 4840.8019,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        27.0
+      ],
+      "n_bodies": 49
+    },
+    {
+      "uid": "495533b2c6c7911b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 773,
+      "stl_bytes": 110684,
+      "stderr_tail": "ization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 35\nGeometry cache size in bytes: 228928\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.396\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      14\n   Vertices:     1080\n   Facets:       2212",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2026.3491,
+      "bbox_extents": [
+        21.9556,
+        21.9556,
+        27.0
+      ],
+      "n_bodies": 25
+    },
+    {
+      "uid": "b58d8eb413c00b09",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 808,
+      "stl_bytes": 184484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 47\nGeometry cache size in bytes: 258032\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.426\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1840\n   Facets:       3688",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 13873.2087,
+      "bbox_extents": [
+        42.3003,
+        42.3003,
+        18.0
+      ],
+      "n_bodies": 169
+    },
+    {
+      "uid": "03b64b106d153a05",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1265,
+      "stl_bytes": 363784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 53\nGeometry cache size in bytes: 457360\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.828\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3633\n   Facets:       7274",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 8410.1039,
+      "bbox_extents": [
+        31.8859,
+        31.8859,
+        18.0
+      ],
+      "n_bodies": 193
+    },
+    {
+      "uid": "248e1db315f6b97f",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2016,
+      "stl_bytes": 571784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 71\nGeometry cache size in bytes: 699232\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.622\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     5713\n   Facets:      11434",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 31843.179,
+      "bbox_extents": [
+        49.0746,
+        49.0746,
+        27.0
+      ],
+      "n_bodies": 325
+    },
+    {
+      "uid": "131cf60a03ba4b60",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 738,
+      "stl_bytes": 168884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 245152\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.329\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1684\n   Facets:       3376",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 5413.1264,
+      "bbox_extents": [
+        22.3366,
+        22.3366,
+        22.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "32655997c162a487",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1427,
+      "stl_bytes": 421684,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 543808\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.989\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4212\n   Facets:       8432",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 34873.3482,
+      "bbox_extents": [
+        60.1528,
+        60.1528,
+        22.0
+      ],
+      "n_bodies": 73
+    },
+    {
+      "uid": "b5c8610aab403e3e",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 876,
+      "stl_bytes": 214884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 53\nGeometry cache size in bytes: 313952\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.462\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2144\n   Facets:       4296",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 52641.869,
+      "bbox_extents": [
+        52.0024,
+        52.0024,
+        37.0
+      ],
+      "n_bodies": 61
+    },
+    {
+      "uid": "e74b4779998cd8c0",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 700,
+      "stl_bytes": 134084,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 35\nGeometry cache size in bytes: 195216\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.299\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1336\n   Facets:       2680",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 9637.4377,
+      "bbox_extents": [
+        22.246,
+        22.246,
+        42.0
+      ],
+      "n_bodies": 85
+    },
+    {
+      "uid": "5177934087367e46",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2537,
+      "stl_bytes": 716284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 83\nGeometry cache size in bytes: 870784\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.134\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     7158\n   Facets:      14324",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 70564.4457,
+      "bbox_extents": [
+        98.35,
+        98.35,
+        18.0
+      ],
+      "n_bodies": 421
+    },
+    {
+      "uid": "18cfee3d10074b05",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2184,
+      "stl_bytes": 548284,
+      "stderr_tail": "ization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 103\nGeometry cache size in bytes: 774128\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.807\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     5478\n   Facets:      10964",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 438384.2173,
+      "bbox_extents": [
+        132.8531,
+        132.8531,
+        42.0
+      ],
+      "n_bodies": 161
+    },
+    {
+      "uid": "4176e188d4e3a3c4",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 545,
+      "stl_bytes": 87884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 26\nGeometry cache size in bytes: 130752\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.155\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      880\n   Facets:       1756",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 1217.1348,
+      "bbox_extents": [
+        12.1256,
+        12.1256,
+        12.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "bc315e9dae9190d5",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1364,
+      "stl_bytes": 487184,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 47\nGeometry cache size in bytes: 345264\nCGAL Polyhedrons in cache: 15\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.912\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4867\n   Facets:       9742",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 28928.9035,
+      "bbox_extents": [
+        41.3556,
+        41.3556,
+        34.0
+      ],
+      "n_bodies": 194
+    },
+    {
+      "uid": "6b18ad659bef4d41",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1231,
+      "stl_bytes": 356284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 71\nGeometry cache size in bytes: 483056\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.850\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3558\n   Facets:       7124",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 23766.5432,
+      "bbox_extents": [
+        34.5387,
+        34.5387,
+        42.0
+      ],
+      "n_bodies": 289
+    },
+    {
+      "uid": "ac72a472699ed9e4",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 529,
+      "stl_bytes": 83884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 18\nGeometry cache size in bytes: 127536\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.146\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:      840\n   Facets:       1676",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 4502.4912,
+      "bbox_extents": [
+        17.9406,
+        17.9406,
+        20.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "de9bc3ccd9c83c8d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 748,
+      "stl_bytes": 183384,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 39\nGeometry cache size in bytes: 250608\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.357\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1829\n   Facets:       3666",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 9390.3357,
+      "bbox_extents": [
+        28.6156,
+        28.6156,
+        28.0
+      ],
+      "n_bodies": 113
+    },
+    {
+      "uid": "7cf3b78afd835912",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 784,
+      "stl_bytes": 153584,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 43\nGeometry cache size in bytes: 231056\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.387\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     1535\n   Facets:       3070",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 23616.377,
+      "bbox_extents": [
+        35.8323,
+        35.8323,
+        42.0
+      ],
+      "n_bodies": 42
+    },
+    {
+      "uid": "4ce266282c1944bf",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1473,
+      "stl_bytes": 490184,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 59\nGeometry cache size in bytes: 597120\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.091\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4897\n   Facets:       9802",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 87634.33,
+      "bbox_extents": [
+        94.3017,
+        94.3017,
+        22.0
+      ],
+      "n_bodies": 253
+    },
+    {
+      "uid": "9a19be7194cd00c9",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1092,
+      "stl_bytes": 314284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 420960\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.714\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3138\n   Facets:       6284",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 224367.0273,
+      "bbox_extents": [
+        97.633,
+        97.633,
+        42.0
+      ],
+      "n_bodies": 61
+    },
+    {
+      "uid": "c3cbfe82386d596c",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 3958,
+      "stl_bytes": 944484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 103\nGeometry cache size in bytes: 1134304\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:03.556\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     9440\n   Facets:      18888",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 86142.7512,
+      "bbox_extents": [
+        79.6324,
+        79.6324,
+        27.0
+      ],
+      "n_bodies": 549
+    },
+    {
+      "uid": "9ecdab0d390cf0ad",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 818,
+      "stl_bytes": 172184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 43\nGeometry cache size in bytes: 250528\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.432\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1717\n   Facets:       3442",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 5048.0759,
+      "bbox_extents": [
+        22.3366,
+        22.3366,
+        27.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "bf155feeb8a6d3f6",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2710,
+      "stl_bytes": 714484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 83\nGeometry cache size in bytes: 868096\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:02.244\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     7140\n   Facets:      14288",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 36247.012,
+      "bbox_extents": [
+        60.5338,
+        60.5338,
+        22.0
+      ],
+      "n_bodies": 409
+    },
+    {
+      "uid": "0685506bee55326d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2210,
+      "stl_bytes": 566684,
+      "stderr_tail": "ization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 103\nGeometry cache size in bytes: 798144\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.848\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     5664\n   Facets:      11332",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 43556.6041,
+      "bbox_extents": [
+        54.4216,
+        54.4216,
+        32.0
+      ],
+      "n_bodies": 161
+    },
+    {
+      "uid": "60e2c4760267ff84",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 587,
+      "stl_bytes": 147884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 26\nGeometry cache size in bytes: 197232\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.215\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1480\n   Facets:       2956",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 13926.2123,
+      "bbox_extents": [
+        30.8047,
+        30.8047,
+        20.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "a0b3becf2d03af21",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1159,
+      "stl_bytes": 325984,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 63\nGeometry cache size in bytes: 458368\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.786\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     3257\n   Facets:       6518",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 13925.1541,
+      "bbox_extents": [
+        41.4352,
+        41.4352,
+        22.0
+      ],
+      "n_bodies": 81
+    },
+    {
+      "uid": "15a20e3fb7dcfeaf",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1588,
+      "stl_bytes": 429484,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 63\nGeometry cache size in bytes: 545328\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.105\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     4294\n   Facets:       8588",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 86375.024,
+      "bbox_extents": [
+        66.8308,
+        66.8308,
+        37.0
+      ],
+      "n_bodies": 282
+    },
+    {
+      "uid": "43284ed0005e2e15",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 586,
+      "stl_bytes": 175884,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 26\nGeometry cache size in bytes: 228256\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.214\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1760\n   Facets:       3516",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 2688.5395,
+      "bbox_extents": [
+        18.1872,
+        18.1872,
+        12.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "82e73ce413fc4fe1",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1047,
+      "stl_bytes": 266284,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 47\nGeometry cache size in bytes: 350640\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.641\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     2662\n   Facets:       5324",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 28901.7751,
+      "bbox_extents": [
+        41.3556,
+        41.3556,
+        37.0
+      ],
+      "n_bodies": 170
+    },
+    {
+      "uid": "b7eb43402df01f00",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1146,
+      "stl_bytes": 288484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 63\nGeometry cache size in bytes: 411840\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.751\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2880\n   Facets:       5768",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 8929.8741,
+      "bbox_extents": [
+        28.9568,
+        28.9568,
+        22.0
+      ],
+      "n_bodies": 81
+    },
+    {
+      "uid": "92282b33a23ceaa4",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 758,
+      "stl_bytes": 173784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 42\nGeometry cache size in bytes: 226520\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.395\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1733\n   Facets:       3474",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 2864.1113,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        18.0
+      ],
+      "n_bodies": 101
+    },
+    {
+      "uid": "92d56035d51a7bd6",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1118,
+      "stl_bytes": 322484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 53\nGeometry cache size in bytes: 414240\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.720\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     3220\n   Facets:       6448",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 19664.243,
+      "bbox_extents": [
+        50.9095,
+        50.9095,
+        18.0
+      ],
+      "n_bodies": 211
+    },
+    {
+      "uid": "4ebf736faebe1367",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1035,
+      "stl_bytes": 279784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 63\nGeometry cache size in bytes: 402224\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.649\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2793\n   Facets:       5594",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 109723.6497,
+      "bbox_extents": [
+        68.1726,
+        68.1726,
+        42.0
+      ],
+      "n_bodies": 81
+    },
+    {
+      "uid": "8b67e1ccec5b568a",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 2120,
+      "stl_bytes": 584884,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 71\nGeometry cache size in bytes: 722080\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.700\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     5848\n   Facets:      11696",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 41075.9509,
+      "bbox_extents": [
+        79.2514,
+        79.2514,
+        18.0
+      ],
+      "n_bodies": 337
+    },
+    {
+      "uid": "bef46f8536d89935",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 879,
+      "stl_bytes": 242484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 327616\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.506\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2420\n   Facets:       4848",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 4223.2279,
+      "bbox_extents": [
+        22.3366,
+        22.3366,
+        18.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "fea56b66b32f5037",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 594,
+      "stl_bytes": 177484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 30\nGeometry cache size in bytes: 232080\nCGAL Polyhedrons in cache: 2\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.229\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      0\n   Vertices:     1776\n   Facets:       3548",
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "volume_mm3": 15412.288,
+      "bbox_extents": [
+        37.2048,
+        37.2048,
+        15.0
+      ],
+      "n_bodies": 1
+    },
+    {
+      "uid": "0ea5f0dc99590adb",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 722,
+      "stl_bytes": 145684,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 35\nGeometry cache size in bytes: 215376\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.285\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     1456\n   Facets:       2912",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 20766.1357,
+      "bbox_extents": [
+        40.3372,
+        40.3372,
+        42.0
+      ],
+      "n_bodies": 85
+    },
+    {
+      "uid": "0f7ca0019293d62d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1780,
+      "stl_bytes": 511484,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 71\nGeometry cache size in bytes: 646704\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.393\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     5112\n   Facets:      10228",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 177697.3463,
+      "bbox_extents": [
+        154.9287,
+        154.9287,
+        18.0
+      ],
+      "n_bodies": 337
+    },
+    {
+      "uid": "8830ea0c2523b37b",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 836,
+      "stl_bytes": 212484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 43\nGeometry cache size in bytes: 292560\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.454\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2120\n   Facets:       4248",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 12484.7526,
+      "bbox_extents": [
+        34.9857,
+        34.9857,
+        22.0
+      ],
+      "n_bodies": 41
+    },
+    {
+      "uid": "232ae02d5c938e30",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 599,
+      "stl_bytes": 127784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 40\nGeometry cache size in bytes: 177080\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.252\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1273\n   Facets:       2554",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3274.1987,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "n_bodies": 29
+    },
+    {
+      "uid": "0d2a2abe40be73eb",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 692,
+      "stl_bytes": 173784,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 42\nGeometry cache size in bytes: 226520\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.322\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1733\n   Facets:       3474",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3021.2442,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        22.0
+      ],
+      "n_bodies": 101
+    },
+    {
+      "uid": "549c60462c66d38d",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1309,
+      "stl_bytes": 376084,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 478864\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.946\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      1\n   Vertices:     3760\n   Facets:       7520",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 24645.0545,
+      "bbox_extents": [
+        50.6035,
+        50.6035,
+        27.0
+      ],
+      "n_bodies": 199
+    },
+    {
+      "uid": "8d7bf65df4077674",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 618,
+      "stl_bytes": 128584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 36\nGeometry cache size in bytes: 168280\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.255\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1281\n   Facets:       2570",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 4366.7133,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "n_bodies": 71
+    },
+    {
+      "uid": "d9705d3838022251",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1707,
+      "stl_bytes": 436484,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 83\nGeometry cache size in bytes: 585488\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:01.278\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     4360\n   Facets:       8728",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 18469.9636,
+      "bbox_extents": [
+        42.3003,
+        42.3003,
+        22.0
+      ],
+      "n_bodies": 421
+    },
+    {
+      "uid": "c03f6aa75135efed",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1083,
+      "stl_bytes": 327184,
+      "stderr_tail": "lization (application path is '/').\nECHO: \"*** PROBLEM WITH CAPTIVE NUTS, BASE DIAMETER TOO SMALL FOR NUT DEPTH ***\"\nGeometries in cache: 53\nGeometry cache size in bytes: 426336\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.701\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      2\n   Vertices:     3269\n   Facets:       6542",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 38096.1221,
+      "bbox_extents": [
+        50.9095,
+        50.9095,
+        32.0
+      ],
+      "n_bodies": 211
+    },
+    {
+      "uid": "e1394925658ec358",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 1007,
+      "stl_bytes": 274184,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 47\nGeometry cache size in bytes: 364544\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.591\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     2737\n   Facets:       5482",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 21430.961,
+      "bbox_extents": [
+        41.0542,
+        41.0542,
+        27.0
+      ],
+      "n_bodies": 49
+    },
+    {
+      "uid": "98517ad33082b7fc",
+      "status": "COMPILED",
+      "error_class": "NONE",
+      "wall_ms": 866,
+      "stl_bytes": 194584,
+      "stderr_tail": "Could not initialize localization (application path is '/').\nGeometries in cache: 46\nGeometry cache size in bytes: 263672\nCGAL Polyhedrons in cache: 13\nCGAL cache size in bytes: 0\nTotal rendering time: 0:00:00.410\n   Top level object is a 3D object (manifold):\n   Status:     NoError\n   Genus:      3\n   Vertices:     1941\n   Facets:       3890",
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "volume_mm3": 3329.9168,
+      "bbox_extents": [
+        20.0,
+        20.0,
+        18.0
+      ],
+      "n_bodies": 41
+    }
+  ],
+  "verdict_unchanged": "records keep BLOCKED_EXTERNAL in audit/records/*.jsonl; this file is evidence for decision menu (a)",
+  "cgal_sample": {
+    "population_non_valid_manifold": 141,
+    "sample_size": 12,
+    "seed": 42,
+    "valid_under_cgal": 12,
+    "results": [
+      {
+        "uid": "28ca1a2ad0c37270",
+        "ok": true,
+        "wall_ms": 63878,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 13410.1506
+      },
+      {
+        "uid": "0aed2eb9fcb4514a",
+        "ok": true,
+        "wall_ms": 49548,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 14177.1238
+      },
+      {
+        "uid": "8ad89779a9333450",
+        "ok": true,
+        "wall_ms": 28593,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 3294.6594
+      },
+      {
+        "uid": "76b40ca8d049f3f5",
+        "ok": true,
+        "wall_ms": 115173,
+        "geometry_verdict": "VALID",
+        "n_bodies": 2,
+        "volume_mm3": 17644.3682
+      },
+      {
+        "uid": "6c0a910013282d1b",
+        "ok": true,
+        "wall_ms": 127485,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 30080.6729
+      },
+      {
+        "uid": "3bc8aff7745597d0",
+        "ok": true,
+        "wall_ms": 340847,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 121496.8509
+      },
+      {
+        "uid": "278e3b39809482d0",
+        "ok": true,
+        "wall_ms": 46393,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 2707.7452
+      },
+      {
+        "uid": "fcdfa94f93f2fb57",
+        "ok": true,
+        "wall_ms": 20417,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 3266.6436
+      },
+      {
+        "uid": "21e944bcdb693552",
+        "ok": true,
+        "wall_ms": 39099,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 20811.9115
+      },
+      {
+        "uid": "c8f657d40c14bd2b",
+        "ok": true,
+        "wall_ms": 193924,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 802841.8186
+      },
+      {
+        "uid": "0e3bf4009a5260f7",
+        "ok": true,
+        "wall_ms": 44214,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 6646.232
+      },
+      {
+        "uid": "0d2a2abe40be73eb",
+        "ok": true,
+        "wall_ms": 25876,
+        "geometry_verdict": "VALID",
+        "n_bodies": 1,
+        "volume_mm3": 3021.2439
+      }
+    ]
+  }
+}

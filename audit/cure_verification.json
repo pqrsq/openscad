@@ -1,0 +1,517 @@
+{
+  "generated_at": "2026-12-12T19:30:52+00:00",
+  "command": "python audit/scripts/cure_verification.py",
+  "inputs": {
+    "sick_rows": 3565,
+    "cured0_rows": 3495,
+    "current_rows": 3465
+  },
+  "gear_root_test": {
+    "gears_total": 934,
+    "gears_with_numeric_mod_teeth": 934,
+    "gears_with_shaft": 856,
+    "violations_shaft_ge_root": 0,
+    "violation_rows": [],
+    "claim": "0 broken gears (shaft >= root) after the cure",
+    "status": "CONFIRMED",
+    "thin_rim_sensitivity": {
+      "margin_lt_0.25mod": 0,
+      "margin_lt_0.5mod": 2,
+      "margin_lt_1mod": 8,
+      "margin_lt_1.5mod": 12,
+      "margin_lt_2mod": 28,
+      "margin_lt_3mod": 36,
+      "margin_eq_1.5mod": 14
+    },
+    "claim_thin_rim": "28 thin-rim marginal gears (CURE_REPORT section 2)",
+    "thin_rim_status": "CONFIRMED at a two-module threshold: shaft > root - 2*mod selects exactly 28 rows (margin_lt_2mod).  At one module the count is 8, so the report's wording \"within one module\" is imprecise -- the number is right, the unit word is not.",
+    "marginal_rows_lt_1mod": [
+      "main:0071",
+      "main:0392",
+      "main:0607",
+      "main:1739",
+      "main:1784",
+      "main:1873",
+      "main:2145",
+      "main:3317"
+    ]
+  },
+  "gear_deletions": {
+    "claimed_pairs": 5,
+    "claimed_rows": 10,
+    "verified": true,
+    "rows": [
+      {
+        "mod": 1,
+        "teeth": 12,
+        "shaft": 10,
+        "root_claimed": 9.5,
+        "root_recomputed": 9.5,
+        "root_formula_ok": true,
+        "shaft_ge_root": true,
+        "still_present": 0
+      },
+      {
+        "mod": 1.31,
+        "teeth": 8,
+        "shaft": 15.9,
+        "root_claimed": 7.21,
+        "root_recomputed": 7.205,
+        "root_formula_ok": true,
+        "shaft_ge_root": true,
+        "still_present": 0
+      },
+      {
+        "mod": 1,
+        "teeth": 8,
+        "shaft": 6,
+        "root_claimed": 5.5,
+        "root_recomputed": 5.5,
+        "root_formula_ok": true,
+        "shaft_ge_root": true,
+        "still_present": 0
+      },
+      {
+        "mod": 0.59,
+        "teeth": 14,
+        "shaft": 16.4,
+        "root_claimed": 6.78,
+        "root_recomputed": 6.785,
+        "root_formula_ok": true,
+        "shaft_ge_root": true,
+        "still_present": 0
+      },
+      {
+        "mod": 1,
+        "teeth": 10,
+        "shaft": 10,
+        "root_claimed": 7.5,
+        "root_recomputed": 7.5,
+        "root_formula_ok": true,
+        "shaft_ge_root": true,
+        "still_present": 0
+      }
+    ]
+  },
+  "conflict_groups": {
+    "claimed_groups": 5,
+    "claimed_rows_removed": 7,
+    "groups": [
+      {
+        "kept_index": 333,
+        "dropped_indices": [
+          339,
+          391,
+          409
+        ],
+        "prompt": "مدل یک فلنج پلکانی با قطرهای متفاوت",
+        "n_rows_with_this_prompt_in_input": 4,
+        "n_distinct_codes_in_input": 4,
+        "n_rows_in_current": 1,
+        "current_code_matches_kept": true,
+        "dropped_indices_listed_here_present_in_current": 0
+      },
+      {
+        "kept_index": 379,
+        "dropped_indices": [
+          389
+        ],
+        "prompt": "ساخت صفحه دایره‌ای با سوراخ‌های پراکنده در نقاط مختلف",
+        "n_rows_with_this_prompt_in_input": 2,
+        "n_distinct_codes_in_input": 2,
+        "n_rows_in_current": 1,
+        "current_code_matches_kept": true,
+        "dropped_indices_listed_here_present_in_current": 0
+      },
+      {
+        "kept_index": 430,
+        "dropped_indices": [
+          444
+        ],
+        "prompt": "Flange plate: Ø200 disk, Ø25 center bore, 8 × bolt holes on BCD 150",
+        "n_rows_with_this_prompt_in_input": 2,
+        "n_distinct_codes_in_input": 2,
+        "n_rows_in_current": 1,
+        "current_code_matches_kept": true,
+        "dropped_indices_listed_here_present_in_current": 0
+      },
+      {
+        "kept_index": 555,
+        "dropped_indices": [
+          564
+        ],
+        "prompt": "صفحه 170×90×20 با سوراخ‌های counterbore در گوشه‌ها و سوراخ مرکزی ساده",
+        "n_rows_with_this_prompt_in_input": 2,
+        "n_distinct_codes_in_input": 2,
+        "n_rows_in_current": 1,
+        "current_code_matches_kept": true,
+        "dropped_indices_listed_here_present_in_current": 0
+      },
+      {
+        "kept_index": 561,
+        "dropped_indices": [
+          563
+        ],
+        "prompt": "صفحه 170×90×12 با سوراخ‌های countersink در گوشه‌ها و سوراخ مرکزی ساده",
+        "n_rows_with_this_prompt_in_input": 2,
+        "n_distinct_codes_in_input": 2,
+        "n_rows_in_current": 1,
+        "current_code_matches_kept": true,
+        "dropped_indices_listed_here_present_in_current": 0
+      }
+    ],
+    "verified": true
+  },
+  "duplicate_deletions": {
+    "claimed_rows": 13,
+    "identical_before_cure": 9,
+    "identical_after_AB_normalisation": 13,
+    "verified": true,
+    "note": "the report states 6 pairs were only exposed by normalisation; measured: 4 pairs",
+    "pairs": [
+      {
+        "dropped": 351,
+        "kept": 327,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 418,
+        "kept": 349,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 1518,
+        "kept": 964,
+        "same_prompt": true,
+        "identical_before_cure": false,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 1678,
+        "kept": 1020,
+        "same_prompt": true,
+        "identical_before_cure": false,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 2035,
+        "kept": 1618,
+        "same_prompt": true,
+        "identical_before_cure": false,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3305,
+        "kept": 2071,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3308,
+        "kept": 3307,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3350,
+        "kept": 3330,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3373,
+        "kept": 3292,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3375,
+        "kept": 3295,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3379,
+        "kept": 3270,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3388,
+        "kept": 3295,
+        "same_prompt": true,
+        "identical_before_cure": false,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      },
+      {
+        "dropped": 3406,
+        "kept": 3280,
+        "same_prompt": true,
+        "identical_before_cure": true,
+        "identical_after_AB_normalisation": true,
+        "n_copies_in_current": 1
+      }
+    ]
+  },
+  "include_normalisation": {
+    "claimed_rows_with_semicolon": 39,
+    "semicolon_rows_in_input": 39,
+    "of_the_39_listed_indices_still_semicoloned_in_input": 39,
+    "semicolon_rows_in_current": 0,
+    "blank_line_after_include_in_current": 0,
+    "status": "CONFIRMED"
+  },
+  "nut_thickness_removals": {
+    "claimed_rows": 4,
+    "rows": [
+      {
+        "input_index": 3388,
+        "prompt": "مهره شش‌گوش M5 بدون رزوه (سوراخ ساده)",
+        "had_thickness": true,
+        "prompt_is_plain_hole": true,
+        "rows_in_current": 1,
+        "thickness_in_current": false
+      },
+      {
+        "input_index": 3401,
+        "prompt": "مهره شش‌گوش M6 بدون رزوه (سوراخ ساده)",
+        "had_thickness": true,
+        "prompt_is_plain_hole": true,
+        "rows_in_current": 1,
+        "thickness_in_current": false
+      },
+      {
+        "input_index": 3437,
+        "prompt": "مهره شش‌گوش M4 بدون رزوه (سوراخ ساده)",
+        "had_thickness": true,
+        "prompt_is_plain_hole": true,
+        "rows_in_current": 1,
+        "thickness_in_current": false
+      },
+      {
+        "input_index": 3494,
+        "prompt": "M6 hex nut no thread (plain hole)",
+        "had_thickness": true,
+        "prompt_is_plain_hole": true,
+        "rows_in_current": 1,
+        "thickness_in_current": false
+      }
+    ],
+    "verified": true
+  },
+  "semantic_gaps": {
+    "rows": 9,
+    "by_code": {
+      "NUT_THICKNESS_UNSUPPORTED": 4,
+      "NUT_SHAPE_NOT_STATED": 2,
+      "WASHER_ANSWERED_WITHOUT_BOSL2": 2,
+      "SEMANTIC_GAP_NYLON_LOCK": 1
+    },
+    "examples": [
+      {
+        "record_id": "main:0078",
+        "prompt": "پیچ و مهره مناسب اتصال پروفیل آلومینیومی",
+        "issues": [
+          {
+            "code": "NUT_SHAPE_NOT_STATED",
+            "value": "square"
+          }
+        ]
+      },
+      {
+        "record_id": "main:0101",
+        "prompt": "thick industrial M12 nut",
+        "issues": [
+          {
+            "code": "NUT_THICKNESS_UNSUPPORTED",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "record_id": "main:0653",
+        "prompt": "screw and nut for aluminum profile connection",
+        "issues": [
+          {
+            "code": "NUT_SHAPE_NOT_STATED",
+            "value": "square"
+          }
+        ]
+      },
+      {
+        "record_id": "main:0763",
+        "prompt": "یک واشر بزرگ بساز با قطر بیرونی 80 ضخامت 8 و سوراخ داخلی 5",
+        "issues": [
+          {
+            "code": "WASHER_ANSWERED_WITHOUT_BOSL2",
+            "detail": "no washer module in the pinned BOSL2"
+          }
+        ]
+      },
+      {
+        "record_id": "main:0862",
+        "prompt": "M8 nylon lock nut",
+        "issues": [
+          {
+            "code": "SEMANTIC_GAP_NYLON_LOCK",
+            "detail": "prompt asks for nylon-insert lock nut; nut() has no nylon-insert parameter"
+          }
+        ]
+      },
+      {
+        "record_id": "main:1864",
+        "prompt": "مهره نازک M8",
+        "issues": [
+          {
+            "code": "NUT_THICKNESS_UNSUPPORTED",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "record_id": "main:2722",
+        "prompt": "thin M8 nut",
+        "issues": [
+          {
+            "code": "NUT_THICKNESS_UNSUPPORTED",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "record_id": "main:2796",
+        "prompt": "مهره ضخیم صنعتی M12",
+        "issues": [
+          {
+            "code": "NUT_THICKNESS_UNSUPPORTED",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "record_id": "main:3231",
+        "prompt": "یک واشر ساده با قطر خارجی ۳۰، ضخامت ۱۵ و سوراخ داخلی ۱۰ میلی‌متر بساز.",
+        "issues": [
+          {
+            "code": "WASHER_ANSWERED_WITHOUT_BOSL2",
+            "detail": "no washer module in the pinned BOSL2"
+          }
+        ]
+      }
+    ],
+    "nylon_lock_note": "row 1546 of the 3,495-row input is now main:0862"
+  },
+  "family_balance": {
+    "counts": {
+      "Screw": 1184,
+      "Gear": 934,
+      "Boolean/Hole": 406,
+      "Pulley": 313,
+      "Nut": 259,
+      "Prim-Cylinder": 156,
+      "Prim-Cube": 149,
+      "Extrude": 42,
+      "Prim-Sphere": 20,
+      "Screw+Nut": 2
+    },
+    "screw_plus_gear_share": 0.6113,
+    "tail_families": {
+      "Extrude": 42,
+      "Prim-Sphere": 20,
+      "Screw+Nut": 2
+    }
+  },
+  "prompt_integrity": {
+    "prompt_groups": 3465,
+    "prompt_groups_with_more_than_one_code": 0,
+    "examples": [],
+    "status": "CONFIRMED (cure claim: 0 prompt conflicts)",
+    "twin_groups": 1188,
+    "twin_groups_with_differing_prompt_numbers": 4,
+    "twin_number_drift_examples": [
+      {
+        "fa": "main:0194",
+        "en": "main:0026",
+        "only_in_fa": [
+          120.0
+        ],
+        "only_in_en": [],
+        "en_prompt": "long M16 bolt for steel structure",
+        "fa_prompt": "پیچ hex بدون درایو سایز M16 طول 120mm"
+      },
+      {
+        "fa": "main:2245",
+        "en": "main:0390",
+        "only_in_fa": [
+          25.0
+        ],
+        "only_in_en": [],
+        "en_prompt": "countersunk screw for mechanical part",
+        "fa_prompt": "پیچ flat بدون درایو سایز M6 طول 25mm"
+      },
+      {
+        "fa": "main:0775",
+        "en": "main:0530",
+        "only_in_fa": [
+          30.0
+        ],
+        "only_in_en": [],
+        "en_prompt": "socket screw M6 for robotics",
+        "fa_prompt": "پیچ socket بدون درایو سایز M6 طول 30mm"
+      },
+      {
+        "fa": "main:2749",
+        "en": "main:0569",
+        "only_in_fa": [
+          6.0
+        ],
+        "only_in_en": [],
+        "en_prompt": "tiny screw for electronics",
+        "fa_prompt": "پیچ pan بدون درایو سایز M2 طول 6mm"
+      }
+    ],
+    "twin_drift_note": "same program supervised by two prompts that state different numbers -- the FA side of these 5 pairs teaches a value the EN side does not",
+    "empty_or_letterless_prompts": 0
+  },
+  "unexplained_prompt_loss": {
+    "input_rows": 3495,
+    "current_rows": 3465,
+    "net_removed": 30,
+    "distinct_prompts_lost": 10,
+    "lost_indices": [
+      809,
+      1235,
+      1400,
+      1483,
+      1495,
+      1513,
+      1653,
+      1869,
+      2027,
+      2034
+    ],
+    "note": "prompt-level loss can exceed row-level removal when a prompt appears several times"
+  }
+}

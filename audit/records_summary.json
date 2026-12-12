@@ -1,0 +1,46 @@
+{
+  "stage": "final",
+  "sources": {
+    "main": {
+      "rows": 3465,
+      "verdicts": {
+        "OK": 2688,
+        "BLOCKED_EXTERNAL": 313,
+        "UNTESTABLE_TOOLING": 236,
+        "GEOMETRY_SUSPECT": 180,
+        "OK_WITH_WARNINGS": 44,
+        "BROKEN_COMPILE": 4
+      },
+      "issue_codes": {
+        "CODE_DIM_NOT_IN_PROMPT": 33,
+        "GEAR_THIN_RIM": 8,
+        "NUT_THICKNESS_UNSUPPORTED": 4,
+        "PROMPT_DIM_NOT_IN_CODE": 4,
+        "NUT_SHAPE_NOT_STATED": 2,
+        "SEMANTIC_GAP_NYLON_LOCK": 1
+      },
+      "with_compile_join": 3465
+    },
+    "helical": {
+      "rows": 435,
+      "verdicts": {
+        "OK": 284,
+        "OK_WITH_WARNINGS": 151
+      },
+      "issue_codes": {
+        "PROMPT_DIM_NOT_IN_CODE": 148,
+        "CODE_DIM_NOT_IN_PROMPT": 41
+      },
+      "with_compile_join": 435
+    },
+    "newnut": {
+      "rows": 210,
+      "verdicts": {
+        "OK": 203,
+        "BROKEN_COMPILE": 7
+      },
+      "issue_codes": {},
+      "with_compile_join": 210
+    }
+  }
+}

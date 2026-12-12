@@ -1,0 +1,395 @@
+{
+  "generated_at": "2026-12-12T19:30:54+00:00",
+  "command": "python audit/scripts/report_stats.py",
+  "repo_head": "910ee4d031d07c24e3f7e2bd52a247d555f64900",
+  "inventory": {
+    "files": 1304,
+    "bytes": 71979625,
+    "duplicate_groups": 241,
+    "files_with_a_copy": 1013,
+    "by_extension": {
+      ".html": {
+        "files": 1,
+        "bytes": 106342
+      },
+      ".iml": {
+        "files": 4,
+        "bytes": 1720
+      },
+      ".jpg": {
+        "files": 1,
+        "bytes": 82236
+      },
+      ".json": {
+        "files": 47,
+        "bytes": 18408221
+      },
+      ".jsonl": {
+        "files": 5,
+        "bytes": 7418652
+      },
+      ".md": {
+        "files": 11,
+        "bytes": 130087
+      },
+      ".mjs": {
+        "files": 1,
+        "bytes": 4329
+      },
+      ".png": {
+        "files": 776,
+        "bytes": 4880874
+      },
+      ".py": {
+        "files": 26,
+        "bytes": 162559
+      },
+      ".scad": {
+        "files": 9,
+        "bytes": 949
+      },
+      ".stl": {
+        "files": 396,
+        "bytes": 40638021
+      },
+      ".txt": {
+        "files": 7,
+        "bytes": 137457
+      },
+      ".xml": {
+        "files": 12,
+        "bytes": 2958
+      },
+      "<none>": {
+        "files": 8,
+        "bytes": 5220
+      }
+    }
+  },
+  "fact_check": {
+    "n": 15,
+    "tally": {
+      "CONFIRMED": 15,
+      "CORRECTED": 0,
+      "REFUTED": 0,
+      "UNKNOWN": 0,
+      "DOCUMENTED": 0
+    },
+    "non_confirmed": []
+  },
+  "records": {
+    "total": 4110,
+    "by_source": {
+      "main": 3465,
+      "helical": 435,
+      "newnut": 210
+    },
+    "verdicts": {
+      "OK": 3175,
+      "BLOCKED_EXTERNAL": 313,
+      "UNTESTABLE_TOOLING": 236,
+      "OK_WITH_WARNINGS": 195,
+      "GEOMETRY_SUSPECT": 180,
+      "BROKEN_COMPILE": 11
+    },
+    "verdicts_by_family": {
+      "Boolean/Hole": {
+        "OK": 403,
+        "GEOMETRY_SUSPECT": 3
+      },
+      "Extrude": {
+        "OK": 35,
+        "OK_WITH_WARNINGS": 6,
+        "GEOMETRY_SUSPECT": 1
+      },
+      "Gear": {
+        "OK": 1210,
+        "OK_WITH_WARNINGS": 159
+      },
+      "Nut": {
+        "OK": 457,
+        "BROKEN_COMPILE": 7,
+        "OK_WITH_WARNINGS": 5
+      },
+      "Prim-Cube": {
+        "OK": 147,
+        "OK_WITH_WARNINGS": 2
+      },
+      "Prim-Cylinder": {
+        "OK": 148,
+        "OK_WITH_WARNINGS": 8
+      },
+      "Prim-Sphere": {
+        "OK": 20
+      },
+      "Pulley": {
+        "BLOCKED_EXTERNAL": 313
+      },
+      "Screw": {
+        "OK": 755,
+        "UNTESTABLE_TOOLING": 236,
+        "GEOMETRY_SUSPECT": 176,
+        "OK_WITH_WARNINGS": 13,
+        "BROKEN_COMPILE": 4
+      },
+      "Screw+Nut": {
+        "OK_WITH_WARNINGS": 2
+      }
+    },
+    "verdicts_by_language": {
+      "EN": {
+        "OK": 1619,
+        "BLOCKED_EXTERNAL": 156,
+        "UNTESTABLE_TOOLING": 118,
+        "GEOMETRY_SUSPECT": 91,
+        "OK_WITH_WARNINGS": 90,
+        "BROKEN_COMPILE": 4
+      },
+      "FA": {
+        "OK": 1556,
+        "BLOCKED_EXTERNAL": 157,
+        "UNTESTABLE_TOOLING": 118,
+        "OK_WITH_WARNINGS": 105,
+        "GEOMETRY_SUSPECT": 89,
+        "BROKEN_COMPILE": 7
+      }
+    },
+    "issue_codes": {
+      "PROMPT_DIM_NOT_IN_CODE": 152,
+      "CODE_DIM_NOT_IN_PROMPT": 74,
+      "GEAR_THIN_RIM": 8,
+      "NUT_THICKNESS_UNSUPPORTED": 4,
+      "NUT_SHAPE_NOT_STATED": 2,
+      "SEMANTIC_GAP_NYLON_LOCK": 1
+    },
+    "warning_codes": {
+      "PROMPT_DIM_NOT_IN_CODE": 152,
+      "CODE_DIM_NOT_IN_PROMPT": 74,
+      "GEAR_THIN_RIM": 8,
+      "NUT_THICKNESS_UNSUPPORTED": 4,
+      "NUT_SHAPE_NOT_STATED": 2,
+      "SEMANTIC_GAP_NYLON_LOCK": 1
+    },
+    "families": {
+      "Gear": 1369,
+      "Screw": 1184,
+      "Nut": 469,
+      "Boolean/Hole": 406,
+      "Pulley": 313,
+      "Prim-Cylinder": 156,
+      "Prim-Cube": 149,
+      "Extrude": 42,
+      "Prim-Sphere": 20,
+      "Screw+Nut": 2
+    },
+    "languages": {
+      "EN": 2078,
+      "FA": 2032
+    },
+    "unique_codes": 2581,
+    "records_with_external_deps": 313
+  },
+  "compile": {
+    "unique_codes": 2581,
+    "status": {
+      "COMPILE_ERROR": 168,
+      "COMPILED": 2295,
+      "TOOLING_CRASH": 118
+    },
+    "error_classes": {
+      "NONE": 2273,
+      "INCLUDES_MISSING": 160,
+      "WASM_CRASH": 118,
+      "WARNINGS_ONLY": 22,
+      "GEOMETRY_ERROR": 8
+    },
+    "wall_ms_median": 2564,
+    "wall_ms_p95": 5784,
+    "wall_ms_total_h": 1.81,
+    "openscad": "OpenSCAD 2025.01.19 (WASM, openscad-wasm-prebuilt 1.2.0)",
+    "by_family": {
+      "Boolean/Hole": {
+        "COMPILED": 406
+      },
+      "Extrude": {
+        "COMPILED": 42
+      },
+      "Gear": {
+        "COMPILED": 1369
+      },
+      "Nut": {
+        "COMPILED": 462,
+        "COMPILE_ERROR": 7
+      },
+      "Prim-Cube": {
+        "COMPILED": 149
+      },
+      "Prim-Cylinder": {
+        "COMPILED": 156
+      },
+      "Prim-Sphere": {
+        "COMPILED": 20
+      },
+      "Pulley": {
+        "COMPILE_ERROR": 313
+      },
+      "Screw": {
+        "COMPILED": 944,
+        "TOOLING_CRASH": 236,
+        "COMPILE_ERROR": 4
+      },
+      "Screw+Nut": {
+        "COMPILED": 2
+      }
+    }
+  },
+  "geometry": {
+    "rows": 2295,
+    "verdicts": {
+      "VALID": 2217,
+      "NOT_WATERTIGHT": 78
+    },
+    "watertight_pct": 96.6,
+    "volume_mm3_median": 33619.3204,
+    "zero_volume": 0,
+    "multi_body": 76,
+    "by_family": {
+      "Boolean/Hole": {
+        "VALID": 403,
+        "NOT_WATERTIGHT": 3
+      },
+      "Extrude": {
+        "VALID": 41,
+        "NOT_WATERTIGHT": 1
+      },
+      "Gear": {
+        "VALID": 1369
+      },
+      "Nut": {
+        "VALID": 462,
+        "NONE": 7
+      },
+      "Prim-Cube": {
+        "VALID": 149
+      },
+      "Prim-Cylinder": {
+        "VALID": 156
+      },
+      "Prim-Sphere": {
+        "VALID": 20
+      },
+      "Pulley": {
+        "NONE": 313
+      },
+      "Screw": {
+        "VALID": 768,
+        "NONE": 240,
+        "NOT_WATERTIGHT": 176
+      },
+      "Screw+Nut": {
+        "VALID": 2
+      }
+    }
+  },
+  "cure": {
+    "gear_violations": 0,
+    "thin_rim_sensitivity": {
+      "margin_lt_0.25mod": 0,
+      "margin_lt_0.5mod": 2,
+      "margin_lt_1mod": 8,
+      "margin_lt_1.5mod": 12,
+      "margin_lt_2mod": 28,
+      "margin_lt_3mod": 36,
+      "margin_eq_1.5mod": 14
+    },
+    "conflict_verified": true,
+    "duplicate_verified": true,
+    "duplicates_identical_before_cure": 9,
+    "nut_removals_verified": true,
+    "include_normalisation": "CONFIRMED",
+    "semantic_gap_rows": 9,
+    "semantic_gap_codes": {
+      "NUT_THICKNESS_UNSUPPORTED": 4,
+      "NUT_SHAPE_NOT_STATED": 2,
+      "WASHER_ANSWERED_WITHOUT_BOSL2": 2,
+      "SEMANTIC_GAP_NYLON_LOCK": 1
+    },
+    "screw_plus_gear_share": 0.6113
+  },
+  "leakage": {
+    "naive_80_10_10": {
+      "exact_duplicate_code_in_train": 242,
+      "exact_duplicate_code_in_train_pct": 69.74,
+      "identical_prompt_in_train": 0,
+      "identical_prompt_in_train_pct": 0.0,
+      "same_skeleton_in_train": 284,
+      "same_skeleton_in_train_pct": 81.84,
+      "twin_partner_in_train": 237,
+      "twin_partner_in_train_pct": 68.3
+    },
+    "naive_90_10": {
+      "exact_duplicate_code_in_train": 268,
+      "exact_duplicate_code_in_train_pct": 77.23,
+      "identical_prompt_in_train": 0,
+      "identical_prompt_in_train_pct": 0.0,
+      "same_skeleton_in_train": 285,
+      "same_skeleton_in_train_pct": 82.13,
+      "twin_partner_in_train": 265,
+      "twin_partner_in_train_pct": 76.37
+    },
+    "proposed": {
+      "exact_duplicate_code_in_train": 0,
+      "exact_duplicate_code_in_train_pct": 0.0,
+      "identical_prompt_in_train": 0,
+      "identical_prompt_in_train_pct": 0.0,
+      "same_skeleton_in_train": 0,
+      "same_skeleton_in_train_pct": 0.0,
+      "twin_partner_in_train": 0,
+      "twin_partner_in_train_pct": 0.0
+    },
+    "proposed_ood": {
+      "rows": 118,
+      "rows_with_skeleton_unseen_in_train": 118,
+      "unseen_pct": 100.0,
+      "by_family": {
+        "Boolean/Hole": 61,
+        "Prim-Cube": 23,
+        "Prim-Cylinder": 20,
+        "Extrude": 6,
+        "Prim-Sphere": 3,
+        "Nut": 2,
+        "Screw": 2,
+        "Pulley": 1
+      },
+      "by_language": {
+        "EN": 51,
+        "FA": 67
+      }
+    }
+  },
+  "reconciliation": {
+    "record_rows_match_json_rows": true,
+    "every_record_has_verdict": true,
+    "total_records": 4110,
+    "expected_total": 4110,
+    "unique_codes_expected": 2581,
+    "unique_codes_compiled": 2581,
+    "every_uid_has_row": true,
+    "sources": {
+      "main": {
+        "json_rows": 3465,
+        "record_rows": 3465
+      },
+      "helical": {
+        "json_rows": 435,
+        "record_rows": 435
+      },
+      "newnut": {
+        "json_rows": 210,
+        "record_rows": 210
+      }
+    },
+    "records_covered_by_compile_rows": 4110,
+    "records_without_compile_verdict": []
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-12T19:30:40+00:00",
+  "command": "python audit/scripts/fact_check.py",
+  "repo_head": "910ee4d031d07c24e3f7e2bd52a247d555f64900",
+  "open_scad": "OpenSCAD 2025.01.19 (WASM, openscad-wasm-prebuilt 1.2.0) -- see audit/workspace/PIN.json",
+  "n_checks": 15,
+  "tally": {
+    "CONFIRMED": 15,
+    "CORRECTED": 0,
+    "REFUTED": 0,
+    "UNKNOWN": 0,
+    "DOCUMENTED": 0
+  },
+  "checks": [
+    {
+      "item": "0.1",
+      "claim": "Current dataset has 3,465 rows",
+      "status": "CONFIRMED",
+      "command": "python3 -c \"import json;print(len(json.load(open('versions/Current/V.1.5.0/data/dataset-shuffled.json'))))\"",
+      "output": "3465",
+      "evidence": "direct JSON row count",
+      "note": ""
+    },
+    {
+      "item": "0.2",
+      "claim": "Current = v1.4 shuffled = hospital shuffled, blob ae392c9e3547",
+      "status": "CONFIRMED",
+      "command": "git hash-object versions/Current/V.1.5.0/data/dataset-shuffled.json versions/last-versions/V.1.4.0/data/final-dataset-shuffled.json versions/hospital/sick-version/V.1.2.0/final-dataset-shuffled.json versions/last-versions/V.1.4.0/data/final-dataset-cured.json versions/hospital/sick-version/V.1.2.0/cured-data/final-dataset-cured.json",
+      "output": "ae392c9e3547fb3dc3048c1009af0779a20d9394  versions/Current/V.1.5.0/data/dataset-shuffled.json\nae392c9e3547fb3dc3048c1009af0779a20d9394  versions/last-versions/V.1.4.0/data/final-dataset-shuffled.json\nae392c9e3547fb3dc3048c1009af0779a20d9394  versions/hospital/sick-version/V.1.2.0/final-dataset-shuffled.json\nb584537a482a608907a5d9f72d7b9e95b9b5fb53  versions/last-versions/V.1.4.0/data/final-dataset-cured.json\nb584537a482a608907a5d9f72d7b9e95b9b5fb53  versions/hospital/sick-version/V.1.2.0/cured-data/final-dataset-cured.json",
+      "evidence": "identical git blob SHA-1 => identical bytes",
+      "note": "cured (pre-shuffle) copy is a different blob b584537a: same rows, different order"
+    },
+    {
+      "item": "0.3",
+      "claim": "V1.5.0 carries unmerged helical (435) + new-nut (210) with zero overlap",
+      "status": "CONFIRMED",
+      "command": "python3 audit/scripts/fact_check.py  (counts + normalized-code and prompt overlap vs main)",
+      "output": "{\"helical_rows\": 435, \"nut_rows\": 210, \"helical_code_overlap_with_main\": 0, \"nut_code_overlap_with_main\": 0, \"helical_prompt_overlap_with_main\": 0, \"nut_prompt_overlap_with_main\": 0}",
+      "evidence": "sizes: helical=179694 B, nut=77659 B",
+      "note": ""
+    },
+    {
+      "item": "0.4",
+      "claim": "Records are ChatML {'messages':[user,assistant]}, not instruction/output",
+      "status": "CONFIRMED",
+      "command": "python3 -c \"import json;d=json.load(...);print(set(d[0]),[m['role'] for m in d[0]['messages']])\"",
+      "output": "top-level keys=['messages'] roles=['assistant', 'user'] naive instruction/output parse -> empty=True",
+      "evidence": "0 records carry instruction/output keys",
+      "note": "key-based parsers would read '' for all 3,465 rows"
+    },
+    {
+      "item": "0.5",
+      "claim": "Cure lineage 3,565 -> 3,495 -> 3,465 with include normalisation, 13 dup + 7 conflict + 10 gear removals",
+      "status": "CONFIRMED",
+      "command": "python3 audit/scripts/fact_check.py (row counts + include-style scan)",
+      "output": "{\"sick_rows\": 3565, \"cured0_rows\": 3495, \"current_rows\": 3465, \"semicolon_includes_remaining\": 0, \"blank_line_after_include_remaining\": 0, \"exact_duplicate_rows_remaining\": 0, \"reports\": {\"CURE_REPORT.md\": 10374, \"REPORT-NUT,SCREW.md\": 12729, \"V13_AUDIT.md\": 35277}}",
+      "evidence": "report files present with sizes",
+      "note": ""
+    },
+    {
+      "item": "0.6",
+      "claim": "CURE_REPORT family table (n=3465) reproduces",
+      "status": "CONFIRMED",
+      "command": "python3 audit/scripts/lib_data.py",
+      "output": "{\"Screw\": 1184, \"Gear\": 934, \"Boolean/Hole\": 406, \"Pulley\": 313, \"Nut\": 259, \"Prim-Cylinder\": 156, \"Prim-Cube\": 149, \"Extrude\": 42, \"Prim-Sphere\": 20, \"Screw+Nut\": 2}",
+      "evidence": "classifier precedence documented in audit/METHODS.md; reproduces the table exactly",
+      "note": ""
+    },
+    {
+      "item": "0.7",
+      "claim": "README says Qwen2.5-Coder+LoRA; Modelfile says FROM Qwen2.5-7B-Instruct.Q8_0.gguf",
+      "status": "CONFIRMED",
+      "command": "grep -o 'Qwen2\\.5[-A-Za-z0-9._]*' versions/last-versions/V.1.4.0/README.md ; grep '^FROM' .../Modelfile",
+      "output": "README mentions=['Qwen2.5-Coder']\nModelfile FROM=['Qwen2.5-7B-Instruct.Q8_0.gguf']",
+      "evidence": "no base-model identifier survives anywhere else in the repo",
+      "note": "the runtime artefact is the Instruct GGUF; the README describes a Coder LoRA"
+    },
+    {
+      "item": "0.8",
+      "claim": "Saved Modelfile is the broken runtime (temp 1.5, min_p 0.1, Qwen SYSTEM); Modelfile.chat absent",
+      "status": "CONFIRMED",
+      "command": "grep '^PARAMETER' versions/last-versions/V.1.4.0/last-modelfile/Modelfile ; find . -iname '*modelfile*'",
+      "output": "PARAMETERs={'stop': '\"<|endoftext|>\"', 'temperature': '1.5', 'min_p': '0.1'}\nSYSTEM='You are Qwen, created by Alibaba Cloud. You are a helpful assistant.'\nmodelfile-named files=['versions/last-versions/V.1.4.0/last-modelfile/Modelfile']",
+      "evidence": "single-turn fixed Modelfile.chat referenced by the README does not exist in the repo",
+      "note": ""
+    },
+    {
+      "item": "0.9",
+      "claim": "313 rows include <pulley-generator.scad>; not BOSL2, not vendored",
+      "status": "CONFIRMED",
+      "command": "python3 audit/scripts/fact_check.py (include scan) ; find . -name 'pulley*' ; ls audit/workspace/BOSL2 | grep -i pulley",
+      "output": "{\"rows_with_pulley_include\": 313, \"pulley_named_repo_files\": [\"audit/pulley_with_library.json\", \"audit/workspace/pulley/pulley-generator.scad\"], \"pulley_files_in_pinned_BOSL2\": []}",
+      "evidence": "the library itself is nowhere in the repo; every pulley row is unreproducible as shipped",
+      "note": ""
+    },
+    {
+      "item": "0.10",
+      "claim": "1,963 unique codes; 1,188 FA/EN twin groups; 918 skeletons; top 230x2; FA 1708/EN 1757",
+      "status": "CONFIRMED",
+      "command": "python3 audit/scripts/lib_data.py ; python audit/scripts/leakage_analysis.py",
+      "output": "{\"unique_normalized_codes\": 1963, \"twin_groups\": 1188, \"skeletons\": 918, \"top_skeleton_count\": 230, \"FA_rows\": 1708, \"EN_rows\": 1757}",
+      "evidence": "twin = FA and EN row sharing one normalised code; skeleton = prompt with numeric tokens masked",
+      "note": ""
+    },
+    {
+      "item": "0.11",
+      "claim": "396 STL + 776 PNG repo-wide; processed_dataset 138 STL + 260 PNG; validates 258 STL + 516 PNG",
+      "status": "CONFIRMED",
+      "command": "find . -path ./.git -prune -o -path ./audit -prune -o -name '*.stl' -print | wc -l  (same for png)",
+      "output": "{\"repo_stl\": 396, \"repo_png\": 776, \"processed_stl\": 138, \"processed_png\": 260, \"validates_stl\": 258, \"validates_png\": 516, \"gallery_png\": 130, \"valid_scad\": 0, \"temp_dirs\": 9, \"temp_scad\": 9, \"valid_dirs\": 130}",
+      "evidence": "counting script excludes .git and audit/",
+      "note": ""
+    },
+    {
+      "item": "0.12",
+      "claim": "Eval harness exists at v.1.3.0-dead/V.1.3-python/evaluate.py (+ reports)",
+      "status": "CONFIRMED",
+      "command": "ls -la versions/last-versions/v.1.3.0-dead/V.1.3-python/ versions/last-versions/v.1.3.0-dead/json/",
+      "output": "[{\"path\": \"versions/last-versions/v.1.3.0-dead/V.1.3-python/evaluate.py\", \"bytes\": 7027, \"lines\": 183}, {\"path\": \"versions/last-versions/v.1.3.0-dead/V.1.3-python/evaluation_report.json\", \"bytes\": 10988, \"lines\": 380}, {\"path\": \"versions/last-versions/v.1.3.0-dead/json/v1.3.0_evaluation.json\", \"bytes\": 6848, \"lines\": 288}]",
+      "evidence": "content analysed in audit/eval_gaps.md",
+      "note": ""
+    },
+    {
+      "item": "0.13",
+      "claim": "Reuse candidates exist (validators, analyzer, expand_screws, website)",
+      "status": "CONFIRMED",
+      "command": "ls -la pythons/*.py versions/last-versions/v.1.1.0/python/expand_screws.py versions/last-versions/v.1.2.0/website/",
+      "output": "[{\"path\": \"pythons/validator.py\", \"exists\": true, \"lines\": 67}, {\"path\": \"pythons/validator2.py\", \"exists\": true, \"lines\": 86}, {\"path\": \"pythons/validator-limited.py\", \"exists\": true, \"lines\": 95}, {\"path\": \"pythons/audit.py\", \"exists\": true, \"lines\": 204}, {\"path\": \"pythons/analyzer.py\", \"exists\": true, \"lines\": 37}, {\"path\": \"pythons/finder.py\", \"exists\": true, \"lines\": 32}, {\"path\": \"pythons/counter.py\", \"exists\": true, \"lines\": 6}, {\"path\": \"pythons/technically-counter.py\", \"exists\": true, \"lines\": 50}, {\"path\": \"pythons/ask.py\", \"exists\": true, \"lines\": 24}, {\"path\": \"versions/last-versions/v.1.1.0/python/expand_screws.py\", \"exists\": true, \"lines\": 235}, {\"path\": \"versions/last-versions/v.1.2.0/website/tehran-3d-mechforge.html\", \"exists\": true, \"lines\": 1650}]",
+      "evidence": "all present",
+      "note": ""
+    },
+    {
+      "item": "0.14",
+      "claim": "No root README/LICENSE/.gitignore/requirements.txt; .idea committed in 4 places",
+      "status": "CONFIRMED",
+      "command": "ls -a ; find . -name .idea -type d",
+      "output": "{\"root_files\": [\"Makefile\"], \"root_readme\": false, \"root_license\": false, \"root_gitignore\": false, \"root_requirements\": false, \"idea_dirs\": [\".idea\", \"pythons/.idea\", \"versions/last-versions/v.1.1.0/python/.idea\", \"versions/last-versions/v.1.3.0-dead/V.1.3-python/.idea\"], \"tracked_sizes_bytes\": \"1265\"}",
+      "evidence": ".idea/*.iml committed under version control (4 trees)",
+      "note": ""
+    },
+    {
+      "item": "X.1",
+      "claim": "README asserts the shuffle was reproduced with seed=42 (SHUFFLE_CHECK.md absent)",
+      "status": "CONFIRMED",
+      "command": "python3 -c \"import json,random; c=json.load(open('versions/last-versions/V.1.4.0/data/final-dataset-cured.json')); random.Random(42).shuffle(c); print([json.dumps(r,sort_keys=True) for r in c]==[json.dumps(r,sort_keys=True) for r in json.load(open('versions/Current/V.1.5.0/data/dataset-shuffled.json'))])\"",
+      "output": "{\"same_multiset\": true, \"seed42_shuffle_reproduces_exact_order\": true, \"shuffle_check_md\": [], \"python\": \"random.Random(42).shuffle(list_of_3465_cured_records)\"}",
+      "evidence": "the 3,465-row order IS reproducible from the cured file + seed 42, so the pipeline cure -> shuffle(seed=42) -> Current is verified even though the script is lost",
+      "note": "the script itself is still absent; only the transformation is verified"
+    }
+  ]
+}

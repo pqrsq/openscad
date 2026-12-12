@@ -1,0 +1,263 @@
+{
+  "generated_at": "2026-12-12T19:30:53+00:00",
+  "command": "python audit/scripts/leakage_analysis.py",
+  "seed": 42,
+  "definitions": {
+    "code_hash": "sha256 of comment-stripped, whitespace-collapsed code (lib_data.normalize_code)",
+    "twin": "an FA row and an EN row sharing one normalised code",
+    "skeleton": "prompt with numeric tokens (Latin/Persian/Arabic-Indic, decimals included) masked to '#'",
+    "naive_split": "indices shuffled with random.Random(42), 80/10/10 by index"
+  },
+  "sources": {
+    "main": {
+      "rows": 3465,
+      "unique_normalized_codes": 1963,
+      "duplicate_code_groups": 1194,
+      "rows_in_duplicate_code_groups": 2696,
+      "twin_groups_FA_EN": 1188,
+      "rows_in_twin_groups": 2684,
+      "skeletons": 918,
+      "largest_skeletons": [
+        {
+          "size": 230,
+          "example": "main:0004"
+        },
+        {
+          "size": 230,
+          "example": "main:0023"
+        },
+        {
+          "size": 198,
+          "example": "main:0006"
+        },
+        {
+          "size": 198,
+          "example": "main:0019"
+        },
+        {
+          "size": 39,
+          "example": "main:0011"
+        }
+      ],
+      "language": {
+        "EN": 1757,
+        "FA": 1708
+      },
+      "family": {
+        "Screw": 1184,
+        "Gear": 934,
+        "Boolean/Hole": 406,
+        "Pulley": 313,
+        "Nut": 259,
+        "Prim-Cylinder": 156,
+        "Prim-Cube": 149,
+        "Extrude": 42,
+        "Prim-Sphere": 20,
+        "Screw+Nut": 2
+      }
+    },
+    "helical": {
+      "rows": 435,
+      "unique_normalized_codes": 435,
+      "duplicate_code_groups": 0,
+      "rows_in_duplicate_code_groups": 0,
+      "twin_groups_FA_EN": 0,
+      "rows_in_twin_groups": 0,
+      "skeletons": 432,
+      "largest_skeletons": [
+        {
+          "size": 2,
+          "example": "helical:0011"
+        },
+        {
+          "size": 2,
+          "example": "helical:0038"
+        },
+        {
+          "size": 2,
+          "example": "helical:0152"
+        },
+        {
+          "size": 1,
+          "example": "helical:0000"
+        },
+        {
+          "size": 1,
+          "example": "helical:0001"
+        }
+      ],
+      "language": {
+        "FA": 219,
+        "EN": 216
+      },
+      "family": {
+        "Gear": 435
+      }
+    },
+    "newnut": {
+      "rows": 210,
+      "unique_normalized_codes": 183,
+      "duplicate_code_groups": 22,
+      "rows_in_duplicate_code_groups": 49,
+      "twin_groups_FA_EN": 9,
+      "rows_in_twin_groups": 18,
+      "skeletons": 183,
+      "largest_skeletons": [
+        {
+          "size": 4,
+          "example": "newnut:0011"
+        },
+        {
+          "size": 3,
+          "example": "newnut:0001"
+        },
+        {
+          "size": 3,
+          "example": "newnut:0004"
+        },
+        {
+          "size": 3,
+          "example": "newnut:0015"
+        },
+        {
+          "size": 3,
+          "example": "newnut:0192"
+        }
+      ],
+      "language": {
+        "FA": 105,
+        "EN": 105
+      },
+      "family": {
+        "Nut": 210
+      }
+    }
+  },
+  "naive_seed42_split": {
+    "split": "seed42 random 80/10/10",
+    "sizes": {
+      "train": 2772,
+      "val": 346,
+      "test": 347
+    },
+    "leakage": {
+      "exact_duplicate_code_in_train": 242,
+      "exact_duplicate_code_in_train_pct": 69.74,
+      "identical_prompt_in_train": 0,
+      "identical_prompt_in_train_pct": 0.0,
+      "same_skeleton_in_train": 284,
+      "same_skeleton_in_train_pct": 81.84,
+      "twin_partner_in_train": 237,
+      "twin_partner_in_train_pct": 68.3
+    },
+    "by_family_test": {
+      "Screw": 130,
+      "Gear": 101,
+      "Boolean/Hole": 35,
+      "Pulley": 25,
+      "Nut": 24,
+      "Prim-Cube": 15,
+      "Prim-Cylinder": 13,
+      "Prim-Sphere": 2,
+      "Extrude": 1,
+      "Screw+Nut": 1
+    },
+    "by_language_test": {
+      "EN": 201,
+      "FA": 146
+    }
+  },
+  "naive_seed42_split_90_10": {
+    "split": "seed42 random 90/10",
+    "sizes": {
+      "train": 3118,
+      "val": 0,
+      "test": 347
+    },
+    "leakage": {
+      "exact_duplicate_code_in_train": 268,
+      "exact_duplicate_code_in_train_pct": 77.23,
+      "identical_prompt_in_train": 0,
+      "identical_prompt_in_train_pct": 0.0,
+      "same_skeleton_in_train": 285,
+      "same_skeleton_in_train_pct": 82.13,
+      "twin_partner_in_train": 265,
+      "twin_partner_in_train_pct": 76.37
+    },
+    "by_family_test": {
+      "Screw": 130,
+      "Gear": 101,
+      "Boolean/Hole": 35,
+      "Pulley": 25,
+      "Nut": 24,
+      "Prim-Cube": 15,
+      "Prim-Cylinder": 13,
+      "Prim-Sphere": 2,
+      "Extrude": 1,
+      "Screw+Nut": 1
+    },
+    "by_language_test": {
+      "EN": 201,
+      "FA": 146
+    }
+  },
+  "proposed_group_aware_split": {
+    "split": "group-aware (twins atomic, skeletons held out)",
+    "sizes": {
+      "train": 1681,
+      "val": 856,
+      "test": 810
+    },
+    "leakage": {
+      "exact_duplicate_code_in_train": 0,
+      "exact_duplicate_code_in_train_pct": 0.0,
+      "identical_prompt_in_train": 0,
+      "identical_prompt_in_train_pct": 0.0,
+      "same_skeleton_in_train": 0,
+      "same_skeleton_in_train_pct": 0.0,
+      "twin_partner_in_train": 0,
+      "twin_partner_in_train_pct": 0.0
+    },
+    "by_family_test": {
+      "Gear": 396,
+      "Screw": 196,
+      "Pulley": 88,
+      "Boolean/Hole": 41,
+      "Nut": 34,
+      "Prim-Cylinder": 27,
+      "Prim-Cube": 16,
+      "Extrude": 5,
+      "Prim-Sphere": 5,
+      "Screw+Nut": 2
+    },
+    "by_language_test": {
+      "EN": 412,
+      "FA": 398
+    },
+    "n_groups": 4,
+    "notes": [
+      "groups = union of exact-code clusters and skeleton clusters (transitive)",
+      "OOD test = 15% of skeletons per family, held out whole",
+      "remaining groups assigned to test/val/train per (family, language) stratum"
+    ],
+    "ood_test": {
+      "rows": 118,
+      "rows_with_skeleton_unseen_in_train": 118,
+      "unseen_pct": 100.0,
+      "by_family": {
+        "Boolean/Hole": 61,
+        "Prim-Cube": 23,
+        "Prim-Cylinder": 20,
+        "Extrude": 6,
+        "Prim-Sphere": 3,
+        "Nut": 2,
+        "Screw": 2,
+        "Pulley": 1
+      },
+      "by_language": {
+        "EN": 51,
+        "FA": 67
+      }
+    }
+  }
+}

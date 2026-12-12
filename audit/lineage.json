@@ -1,0 +1,424 @@
+{
+  "command": "python audit/scripts/lineage.py",
+  "note": "single-commit repo; this is the version history reconstructed from file contents",
+  "datasets": [
+    {
+      "path": "versions/Current/V.1.5.0/data/dataset-shuffled.json",
+      "rows": 3465,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "394f0a9e8a1cf8df",
+      "bytes": 1253719,
+      "is_audited_source": true
+    },
+    {
+      "path": "versions/Current/V.1.5.0/data/helical-dataset.json",
+      "rows": 435,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "99b384295624479d",
+      "bytes": 179694,
+      "is_audited_source": true
+    },
+    {
+      "path": "versions/Current/V.1.5.0/data/new-nut-dataset.json",
+      "rows": 210,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "8f601d415fcadbbc",
+      "bytes": 77659,
+      "is_audited_source": true
+    },
+    {
+      "path": "versions/hospital/sick-version/V.1.2.0/cured-data/final-dataset-0.json",
+      "rows": 3495,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "c87136de7c919795",
+      "bytes": 1266607,
+      "is_audited_source": true
+    },
+    {
+      "path": "versions/hospital/sick-version/V.1.2.0/cured-data/final-dataset-cured.json",
+      "rows": 3465,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "76d44fab3ae46de9",
+      "bytes": 1253719,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/hospital/sick-version/V.1.2.0/cured-data/nut_dataset.json",
+      "rows": 249,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "abb6b48ed5c8a8cc",
+      "bytes": 80549,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/hospital/sick-version/V.1.2.0/final-dataset-shuffled.json",
+      "rows": 3465,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "394f0a9e8a1cf8df",
+      "bytes": 1253719,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/hospital/sick-version/V.1.2.0/sick-data/final-dataset.json",
+      "rows": 3565,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "0e932bfc56901a3c",
+      "bytes": 1292549,
+      "is_audited_source": true
+    },
+    {
+      "path": "versions/hospital/sick-version/V.1.2.0/sick-data/nut_dataset.json",
+      "rows": 258,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "563a3545e5a8553e",
+      "bytes": 83603,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/hospital/sick-version/V.1.2.0/sick-data/screw.json",
+      "rows": 1051,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "444ab63292fd7231",
+      "bytes": 415779,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/V.1.4.0/data/final-dataset-cured.json",
+      "rows": 3465,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "76d44fab3ae46de9",
+      "bytes": 1253719,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/V.1.4.0/data/final-dataset-shuffled.json",
+      "rows": 3465,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "394f0a9e8a1cf8df",
+      "bytes": 1253719,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.0.1/dataset/dataset.json",
+      "rows": 1930,
+      "schema": "instruction/output (legacy)",
+      "roles": [],
+      "rows_fingerprint": "959afd1b45959965",
+      "bytes": 428774,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/data/cheese-screw.json",
+      "rows": 148,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "a16f093433bdc185",
+      "bytes": 54197,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/data/dataset.json",
+      "rows": 1776,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "797d1479044cff63",
+      "bytes": 601596,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/data/final-dataset.json",
+      "rows": 2388,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "c1f68cea6379d2b4",
+      "bytes": 956117,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/data/nut_dataset.json",
+      "rows": 258,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "563a3545e5a8553e",
+      "bytes": 83603,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/data/screw.json",
+      "rows": 1051,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "444ab63292fd7231",
+      "bytes": 415779,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/final-dataset.json",
+      "rows": 2612,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "029852ff254fdae6",
+      "bytes": 1009489,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/python/adding.json",
+      "rows": 250,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "b8c3a0bfcc1fb154",
+      "bytes": 80475,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/python/nut_dataset.json",
+      "rows": 269,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "3bb2863c91b31a93",
+      "bytes": 87217,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.1.0/python/screws_expanded.json",
+      "rows": 800,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "8d62c86067d0481b",
+      "bytes": 281105,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.2.0/data/cube-hole.json",
+      "rows": 100,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "a3a7d7018c4da416",
+      "bytes": 43455,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.2.0/data/cylinder-hole.json",
+      "rows": 100,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "374068a8559b99ed",
+      "bytes": 45998,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.2.0/data/disk.json",
+      "rows": 124,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "070448479e64dc6d",
+      "bytes": 80595,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.2.0/data/final/final-dataset.json",
+      "rows": 3565,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "0e932bfc56901a3c",
+      "bytes": 1292549,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.2.0/data/holes.json",
+      "rows": 127,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "1c6afd749a47909c",
+      "bytes": 85137,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.2.0/data/plates.json",
+      "rows": 100,
+      "schema": "ChatML(messages)",
+      "roles": [
+        "assistant",
+        "user"
+      ],
+      "rows_fingerprint": "00b33b26b7dff560",
+      "bytes": 28813,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.3.0-dead/V.1.3-python/evaluation_report.json",
+      "rows": 14,
+      "schema": "other:compilation,id,overall,raw_response,text_validation",
+      "roles": [],
+      "rows_fingerprint": "bd20f6859d33c7aa",
+      "bytes": 10988,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v.1.3.0-dead/json/v1.3.0_evaluation.json",
+      "rows": 14,
+      "schema": "other:category,description,expected_requirements,id,prompt",
+      "roles": [],
+      "rows_fingerprint": "17254760a657abc5",
+      "bytes": 6848,
+      "is_audited_source": false
+    },
+    {
+      "path": "versions/last-versions/v1.0.0/dataset/dataset.json",
+      "rows": 1379,
+      "schema": "instruction/output (legacy)",
+      "roles": [],
+      "rows_fingerprint": "50b10dbd19a2741e",
+      "bytes": 307014,
+      "is_audited_source": false
+    }
+  ],
+  "identical_row_sets": {
+    "394f0a9e8a1cf8df": [
+      "versions/Current/V.1.5.0/data/dataset-shuffled.json",
+      "versions/hospital/sick-version/V.1.2.0/final-dataset-shuffled.json",
+      "versions/last-versions/V.1.4.0/data/final-dataset-shuffled.json"
+    ],
+    "76d44fab3ae46de9": [
+      "versions/hospital/sick-version/V.1.2.0/cured-data/final-dataset-cured.json",
+      "versions/last-versions/V.1.4.0/data/final-dataset-cured.json"
+    ],
+    "0e932bfc56901a3c": [
+      "versions/hospital/sick-version/V.1.2.0/sick-data/final-dataset.json",
+      "versions/last-versions/v.1.2.0/data/final/final-dataset.json"
+    ],
+    "563a3545e5a8553e": [
+      "versions/hospital/sick-version/V.1.2.0/sick-data/nut_dataset.json",
+      "versions/last-versions/v.1.1.0/data/nut_dataset.json"
+    ],
+    "444ab63292fd7231": [
+      "versions/hospital/sick-version/V.1.2.0/sick-data/screw.json",
+      "versions/last-versions/v.1.1.0/data/screw.json"
+    ]
+  },
+  "schema_migration": {
+    "instruction_output_versions": [
+      "versions/last-versions/v.1.0.1/dataset/dataset.json",
+      "versions/last-versions/v1.0.0/dataset/dataset.json"
+    ],
+    "chatml_versions": [
+      "versions/Current/V.1.5.0/data/dataset-shuffled.json",
+      "versions/Current/V.1.5.0/data/helical-dataset.json",
+      "versions/Current/V.1.5.0/data/new-nut-dataset.json",
+      "versions/hospital/sick-version/V.1.2.0/cured-data/final-dataset-0.json",
+      "versions/hospital/sick-version/V.1.2.0/cured-data/final-dataset-cured.json",
+      "versions/hospital/sick-version/V.1.2.0/cured-data/nut_dataset.json",
+      "versions/hospital/sick-version/V.1.2.0/final-dataset-shuffled.json",
+      "versions/hospital/sick-version/V.1.2.0/sick-data/final-dataset.json",
+      "versions/hospital/sick-version/V.1.2.0/sick-data/nut_dataset.json",
+      "versions/hospital/sick-version/V.1.2.0/sick-data/screw.json",
+      "versions/last-versions/V.1.4.0/data/final-dataset-cured.json",
+      "versions/last-versions/V.1.4.0/data/final-dataset-shuffled.json",
+      "versions/last-versions/v.1.1.0/data/cheese-screw.json",
+      "versions/last-versions/v.1.1.0/data/dataset.json",
+      "versions/last-versions/v.1.1.0/data/final-dataset.json",
+      "versions/last-versions/v.1.1.0/data/nut_dataset.json",
+      "versions/last-versions/v.1.1.0/data/screw.json",
+      "versions/last-versions/v.1.1.0/final-dataset.json",
+      "versions/last-versions/v.1.1.0/python/adding.json",
+      "versions/last-versions/v.1.1.0/python/nut_dataset.json",
+      "versions/last-versions/v.1.1.0/python/screws_expanded.json",
+      "versions/last-versions/v.1.2.0/data/cube-hole.json",
+      "versions/last-versions/v.1.2.0/data/cylinder-hole.json",
+      "versions/last-versions/v.1.2.0/data/disk.json",
+      "versions/last-versions/v.1.2.0/data/final/final-dataset.json",
+      "versions/last-versions/v.1.2.0/data/holes.json",
+      "versions/last-versions/v.1.2.0/data/plates.json"
+    ]
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "command": "python audit/scripts/backend_sensitivity.py --sample 25 --seed 42",
+  "question": "of the uids graded NOT_WATERTIGHT under the Manifold backend, how many are watertight under CGAL?",
+  "population_not_watertight": 78,
+  "sample_size": 25,
+  "seed": 42,
+  "converted_to_valid_under_CGAL": 23,
+  "conversion_rate": 0.92,
+  "families_sampled": {
+    "Screw": 23,
+    "Boolean/Hole": 1,
+    "Extrude": 1
+  },
+  "medians": {
+    "cgal_wall_ms": 9139
+  },
+  "results": [
+    {
+      "uid": "275c3d8c0c7b6b94",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 9784,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 1230.6635
+    },
+    {
+      "uid": "13046a1446ad8cfe",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 7792,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 547.7943
+    },
+    {
+      "uid": "66c0f3aa8c5d68b8",
+      "ok": true,
+      "error_class": "WARNINGS_ONLY",
+      "wall_ms": 542,
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "n_bodies": 1,
+      "volume_mm3": 224828.9935
+    },
+    {
+      "uid": "642c5fab0ae77102",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 10348,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 85.6
+    },
+    {
+      "uid": "4bc2cdbb5ef70aa5",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 9937,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 93.8454
+    },
+    {
+      "uid": "333345e14ec1b01d",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 7787,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 144.2402
+    },
+    {
+      "uid": "223f42fb438b54be",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 10873,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 425.5192
+    },
+    {
+      "uid": "f2b32a4f88d6b3d9",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 11393,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 1422.0516
+    },
+    {
+      "uid": "1fde3e954b4eb9a6",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 11540,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 95.9688
+    },
+    {
+      "uid": "b944fdeaaa6defdf",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 8539,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 107.0915
+    },
+    {
+      "uid": "15eba69dfec47fb0",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 8821,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 83.4767
+    },
+    {
+      "uid": "fb10cc1dde17bbc6",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 7553,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 64.8625
+    },
+    {
+      "uid": "f398413d5a5e73dc",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 14007,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 136.2765
+    },
+    {
+      "uid": "4a502fd4bb0637e6",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 13180,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 297.2005
+    },
+    {
+      "uid": "4d0038f4dc32e83a",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 8212,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 84.4328
+    },
+    {
+      "uid": "64ed1691582524bc",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 8043,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 280.2887
+    },
+    {
+      "uid": "70db21d639f4efe6",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 9273,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 94.8015
+    },
+    {
+      "uid": "021313de12eca208",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 12932,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 740.3325
+    },
+    {
+      "uid": "f87c70cffc3cc37a",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 7746,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 155.7542
+    },
+    {
+      "uid": "20d57e39f2f139e4",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 9238,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 77.8618
+    },
+    {
+      "uid": "8cb0a1d8e46268fb",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 10113,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 88.2305
+    },
+    {
+      "uid": "859f5f87a358a12a",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 297,
+      "geometry_verdict": "NOT_WATERTIGHT",
+      "watertight": false,
+      "n_bodies": 3,
+      "volume_mm3": 32400.0006
+    },
+    {
+      "uid": "87cd2036eaa91d1a",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 5059,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 35.3527
+    },
+    {
+      "uid": "65e35194aa476941",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 6449,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 137.4744
+    },
+    {
+      "uid": "428fff249ed8710f",
+      "ok": true,
+      "error_class": "NONE",
+      "wall_ms": 9139,
+      "geometry_verdict": "VALID",
+      "watertight": true,
+      "n_bodies": 1,
+      "volume_mm3": 52.4207
+    }
+  ],
+  "interpretation": "A high conversion rate means the primary NOT_WATERTIGHT verdicts are dominated by a Manifold-backend limitation on BOSL2 thread geometry, not by invalid models.  Any printability claim must therefore name the backend it was measured on."
+}

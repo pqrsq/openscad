@@ -1,0 +1,607 @@
+{
+  "command": "python audit/scripts/torx_probe.py --attempts 3",
+  "torx_programs": 118,
+  "records_represented": 236,
+  "attempts_each": 3,
+  "compiled_at_least_once": 0,
+  "crashed_every_attempt": 118,
+  "first_attempt_outcomes": {
+    "WASM_CRASH": 118
+  },
+  "sequence_patterns": {
+    "['WASM_CRASH', 'WASM_CRASH', 'WASM_CRASH']": 118
+  },
+  "outcomes": {
+    "022bee8b632c73a4": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "035e7447d325efd8": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "0951121c78a32946": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "0ab98a6e6ad5fbc7": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "0c63bb72f94453c0": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "0fb76245a87a6c72": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "10c40be775f51e99": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "117b51f1f28c8c84": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "13880139cdc49458": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "1458a3ff11b93ab7": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "19eb2af305b1608a": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "1c9c4aa95fed4253": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "1d10b5409b229ad1": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "1e61ca33af6a37b2": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "1f62f379ddb4a7eb": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2452533ada54e0ea": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "253be1f08c3d91be": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "26269625e29794a0": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2719932153944c0d": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2a1bc9a1cc80cac8": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2b02d9fdf2fee98f": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2c76d3588ed6a9df": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2d985cc9f055c8eb": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2deff00d78c363b9": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "2efb828997b8b56b": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "3039191f1d84ab7e": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "313f9169e2347114": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "356c548010d3f20b": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "357b42121e59f2b0": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "3848b49c6a0c6cde": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "3afae25b11217342": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "3b56ca946fc298be": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "3b700fe77c6d4d17": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "41335778c8b87d98": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "4333dded640c339d": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "467ca28930a9ba62": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "48d8f4e50f5cd030": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "49cae9f858279cde": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "49cef9b7a5730402": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "501bf829e5d6450c": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "50d5795e845a0920": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "5210dda8c2d380f8": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "54ab4e7f08ef1b41": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "577c2c03e70cdf64": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "5a6d0ebe79c41d8c": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "645be65ee5fdd817": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "6855488b0dddc577": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "69892b29cd35725c": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "6a63f08b4447d5d6": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "6cc5eb33493c2c75": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "70168a856307b240": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "731153a975f3ce00": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "76591dfbfbff0dfc": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "79562e011fa0f5f5": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "7a5ceeb73462e008": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "7ebf0a0fc7b026e0": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "8280407cdf8078ac": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "853a12d83ccb974e": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "8592753831e0b03b": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "8a9308bfc338d01f": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "8ac3163e284a30eb": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "8d7a05b99a41c3c9": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "8de5a81e9f242cbc": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "8ffd1fea71db7c42": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "9077e0b0f481df86": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "9115540523c67056": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "93470378ac17dfad": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "958791b82dac1144": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "97004dbb4f50d9aa": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "975174fc22c08036": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "9785e22bdea89c2a": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "9814d8027331b350": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "986a65673affab82": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "9d1be44c5332548b": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "a1cd46c14de9e1b3": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "a48c2cb139bc7e75": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "a5745f89cc43e323": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "a676725cb4815678": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "a82e1f621e45c5d6": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "a922e71be2d20b8e": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "a97c1028a222aa22": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "abd426a7407f5cf4": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "ad9bd53c5294f03f": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "b488250b1b9e2183": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "b4d442f291550146": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "b8e5561ac172342c": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "bab414a5cd53c651": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "bc3dfd0e073f4f7d": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "bd60c75af33db7fe": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "c147f5f3a197a5f9": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "c1e1bb650b894c50": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "c28053a21b728226": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "c7706b159863a739": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "c9a893fe7c40037f": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d04c30afafd8cdfc": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d20d5b0f3b572a60": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d23b9ae08dd4e441": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d41b686360131b36": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d451a649bbde34c0": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d600c16dc50f7bb3": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d73a2a4354b53054": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "d9a0233648285c6f": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "daaebd8fb0eb177e": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "dbe5a023ddeb6b93": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "df2c5b693390acb9": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "df4cc095ec77891c": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "e456a37a29ec287d": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "e50d30deaad3187e": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "e864ad62f4925a27": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "ea1f951c772952b8": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "f13211699183964c": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "f24aab2167876271": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "f2b2ad6013e3d6a4": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "f3a633061c07a6ca": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "f78ad70771dd513a": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "f8ab7ca350be97b7": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "f8f02c7525768d81": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ],
+    "fc05e4a479d7a540": [
+      "WASM_CRASH",
+      "WASM_CRASH",
+      "WASM_CRASH"
+    ]
+  },
+  "verdict": "the torx path is unstable in this evaluator: a single crash must not be read as 'OpenSCAD rejects this model'"
+}
