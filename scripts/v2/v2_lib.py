@@ -116,31 +116,47 @@ def cache_key(code: str, backend: str, build: str | None = None) -> str:
     return sha256("|".join(parts))[:32]
 
 
-def is_frozen() -> bool:
-    """True when this version's manifest exists and is committed (i.e. the version is published)."""
-    manifest = SELF / "manifest.sha256"
+def manifest_status(manifest: Path) -> str:
+    """'absent' | 'scratch' | 'published'.
+
+    *published* means the manifest is **committed in git** -- that is what freezing is about: the
+    bytes someone can check out.  A manifest that merely exists on disk is a *scratch* build: it was
+    never published, so it may be rebuilt.  The distinction matters because a failed local build
+    writes its manifest before anyone looks at the gates; treating that file as a publication
+    deadlocks the pipeline (verdicts cannot be ingested into it, and nobody dares delete it).
+    """
     if not manifest.exists():
-        return False
+        return "absent"
     try:
-        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(manifest.relative_to(REPO))],
+        rel = manifest.relative_to(REPO)
+    except ValueError:                     # outside this checkout: cannot be published here
+        return "scratch"
+    try:
+        # in the *committed tree*, not the index: a staged-but-uncommitted build is still scratch
+        tracked = subprocess.run(["git", "cat-file", "-e", f"HEAD:{rel.as_posix()}"],
                                  cwd=REPO, capture_output=True, text=True)
-        return tracked.returncode == 0
-    except Exception:  # noqa: BLE001 - git absent: be conservative
-        return True
+        return "published" if tracked.returncode == 0 else "scratch"
+    except Exception:  # noqa: BLE001 - git absent: be conservative, and say which way
+        return "published"
+
+
+def is_frozen() -> bool:
+    """True when this version is published (its manifest is committed in git)."""
+    return manifest_status(SELF / "manifest.sha256") == "published"
 
 
 def guard_frozen() -> None:
     """Refuse to overwrite a published version.  Enforced in code, not in prose."""
     manifest = SELF / "manifest.sha256"
-    if SCRATCH or not manifest.exists():
+    status = manifest_status(manifest)
+    if SCRATCH or status == "absent":
         return
-    try:
-        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(manifest.relative_to(REPO))],
-                                 cwd=REPO, capture_output=True, text=True)
-        committed = tracked.returncode == 0
-    except Exception:  # noqa: BLE001 - git absent: be conservative and treat a manifest as frozen
-        committed = True
-    if committed:
+    if status == "scratch":
+        print(f"WARNING: data/v{VERSION}/manifest.sha256 exists but is NOT committed -- this is an "
+              f"unpublished scratch build, so it will be rebuilt (the manifest is regenerated).\n"
+              f"         Nothing published is touched; a committed manifest still refuses.", file=sys.stderr)
+        return
+    if True:
         sys.exit(
             f"REFUSING TO WRITE: data/v{VERSION}/ is frozen (manifest.sha256 is committed).\n"
             f"\n"

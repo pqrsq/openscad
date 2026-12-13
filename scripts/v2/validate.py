@@ -134,7 +134,28 @@ def param_checks(row: dict) -> list[dict]:
     return checks
 
 
-def native_coverage(data_dir: Path, pending_rows: list[dict], build_summary: dict | None = None) -> dict:
+def native_evidence_on_disk(pending_ids: set[str], root: Path | None = None) -> dict:
+    """Native verdicts that exist in this checkout and cover rows this version still lacks.
+
+    Used only to tell "there is no evidence" apart from "the evidence was not used" -- the second is
+    a failure, not a SKIP.
+    """
+    files, ids = [], set()
+    for path in sorted((root or (V.REPO / "build" / "native")).glob("*.jsonl")):
+        try:
+            rows = V.load_jsonl(path)
+        except Exception:  # noqa: BLE001 - a truncated log is not evidence, and not a crash
+            continue
+        hit = {r.get("id") for r in rows if r.get("id") in pending_ids}
+        if hit:
+            files.append(f"build/native/{path.name}")
+            ids |= hit
+    return {"rows": len(ids), "covered": len(ids & pending_ids), "files": files,
+            "ids": sorted(ids)[:10]}
+
+
+def native_coverage(data_dir: Path, pending_rows: list[dict], build_summary: dict | None = None,
+                    evidence_root: Path | None = None) -> dict:
     """Gate G10: every pending row must have a native verdict, pinned like everything else.
 
     A sweep that covers 235 of 236 rows is not a finished sweep: the uncovered row would fall back
@@ -150,8 +171,30 @@ def native_coverage(data_dir: Path, pending_rows: list[dict], build_summary: dic
     recorded = (build_summary or {}).get("native_coverage") or {}
     pending_ids = set(recorded.get("pending_ids") or []) or {r["id"] for r in pending_rows}
     if not rows:
+        # A green light that ignores evidence available on disk is the failure this project exists to
+        # prevent: if verdicts for these very rows are sitting in build/native/, this build did not
+        # use them.  SKIP is only honest for a *published* version (where their absence is a property
+        # of the artefact) or when no such evidence exists at all.
+        evidence = native_evidence_on_disk(pending_ids, evidence_root)
+        published = V.manifest_status(data_dir / "manifest.sha256") == "published"
+        try:                       # a reproduction target (build/vX-repro) reproduces *published* bytes
+            is_repro = (data_dir.resolve()).is_relative_to((V.REPO / "build").resolve())
+        except (OSError, ValueError):
+            is_repro = False
+        if evidence["rows"] and not published and not is_repro:
+            return {"status": "FAIL", "pending_rows": len(pending_ids), "native_verdicts": 0,
+                    "covered": 0, "missing": sorted(pending_ids)[:10],
+                    "evidence_on_disk": evidence,
+                    "note": (f"BLOCKED: {evidence['rows']} native verdicts covering "
+                             f"{evidence['covered']} of {len(pending_ids)} pending rows are on disk "
+                             f"({', '.join(evidence['files'])}) but none reached {data_dir.name}/ -- "
+                             f"run: python scripts/tasks.py native-ingest --version "
+                             f"{data_dir.name.lstrip('v')}")}
         return {"status": "SKIP", "pending_rows": len(pending_ids), "native_verdicts": 0,
-                "note": "no native verdicts in this version; torx rows stay PENDING_NATIVE"}
+                "evidence_on_disk": evidence,
+                "note": ("published version: native verdicts are not part of it; torx rows stay "
+                         "PENDING_NATIVE" if published or is_repro
+                         else "no native verdicts in this version or on disk; torx rows stay PENDING_NATIVE")}
     got = [r.get("id") for r in rows]
     missing = sorted(pending_ids - set(got))
     dupes = sorted({i for i in got if got.count(i) > 1})

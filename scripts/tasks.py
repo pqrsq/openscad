@@ -63,11 +63,17 @@ def cmd_status(args, dry_run: bool) -> int:
     print(f"repo    : {REPO}")
     print(f"python  : {PY}")
     print(f"branch  : {subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout.strip()}")
+    sys.path.insert(0, str(REPO / "scripts" / "v2"))
+    import v2_lib
+
     for p in sorted((REPO / "data").glob("v*")):
-        frozen = (p / "manifest.sha256").exists()
+        status = v2_lib.manifest_status(p / "manifest.sha256")
+        label = {"published": "PUBLISHED (manifest committed -- frozen)",
+                 "scratch": "SCRATCH (manifest on disk, NOT committed -- rebuildable)",
+                 "absent": "unbuilt (no manifest)"}[status]
         nat = p / "native_results.jsonl"
         count = f"  native_results.jsonl: {len(nat.read_text(encoding='utf-8').strip().splitlines())} rows" if nat.exists() else ""
-        print(f"version : {p.name}  {'FROZEN (manifest committed)' if frozen else 'unfrozen'}{count}")
+        print(f"version : {p.name}  {label}{count}")
     for name in ("native_results.jsonl", "program_results.jsonl"):
         p = REPO / "build" / "native" / name
         n = len(p.read_text(encoding="utf-8").splitlines()) if p.exists() else 0

@@ -20,7 +20,8 @@ class TestTaskRunner(unittest.TestCase):
         p = tasks("status")
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("v2.0.0", p.stdout)
-        self.assertIn("FROZEN", p.stdout)
+        self.assertIn("PUBLISHED", p.stdout)
+        self.assertIn("manifest committed", p.stdout)
 
     def test_v2_dry_run_plans_build_split_gates_with_the_right_env(self):
         p = tasks("--dry-run", "v2", "--version", "2.0.1", "--accept-native")

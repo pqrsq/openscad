@@ -173,6 +173,16 @@ def geometry_warrant(comp: dict, nv_prog: dict | None,
     return "mesh_only", wasm.get("raw_verdict") or "POLYSET_UNVERIFIED", None
 
 
+def emits_warrant(native: dict, native_prog: dict) -> bool:
+    """Are the warrant fields written into the dataset?
+
+    Yes as soon as ANY native evidence exists -- including record-keyed verdicts with no program
+    sweep.  No for a version built without native evidence at all (v2.0.0), so that its
+    reproduction stays byte-identical to the published bytes.
+    """
+    return bool(native or native_prog)
+
+
 def native_index() -> dict[str, dict]:
     """Native-CLI verdicts for the torx rows, if the owner has run native_retest.sh.
 
@@ -432,10 +442,13 @@ def main() -> None:
                         "param_checks": [],           # filled by validate.py (G4)
                         "backend": backend,
                         **({"native": native_block} if bucket == "include_native" else {}),
-                        # only emitted once a program sweep exists, so a v2.0.0 reproduction is
-                        # byte-identical to the published one (and the frozen schema still applies)
+                        # emitted once ANY native evidence exists, so a v2.0.0 reproduction is
+                        # byte-identical to the published one (and the frozen schema still applies).
+                        # Keyed on `native or native_prog`, not on the program sweep: the 236 torx
+                        # verdicts are record-keyed, and gating on the program sweep left every one
+                        # of them labelled mesh_only by G3's fallback despite being kernel_native.
                         **({"geometry_warrant": warrant, "kernel_verdict": kernel_verdict,
-                            "native_kernel": native_kernel} if native_prog else {}),
+                            "native_kernel": native_kernel} if emits_warrant(native, native_prog) else {}),
                     },
                     "groups": {"program_uid": uid, "skeleton_id": L.skeleton_id(rec.prompt),
                                "twin_group": None},   # filled below (needs every row of the program)
@@ -479,6 +492,20 @@ def main() -> None:
         uid_ = row["groups"]["program_uid"]
         if len(langs[uid_]) > 1:
             row["groups"]["twin_group"] = f"tw_{uid_[:12]}"
+
+    # Signing off on native admission while holding no native evidence is the exact silent no-op that
+    # produced a green "v2.0.1" identical to v2.0.0.  Refuse it here, not in prose.
+    if V.ACCEPT_NATIVE and pending_all and not native:
+        raise SystemExit(
+            f"refusing to build with --accept-native: {len(pending_all)} rows need a native verdict and "
+            f"{DATA.name}/native_results.jsonl holds none.\n"
+            f"\n"
+            f"  The native sweeps are on disk but were never ingested (or ingestion failed):\n"
+            f"      python scripts/tasks.py native-ingest --version {V.VERSION}\n"
+            f"      python scripts/tasks.py status          # must show the row count\n"
+            f"\n"
+            f"  A build without them is a legitimate corpus, but it is not a native-admitted one: drop\n"
+            f"  --accept-native if that is what you meant.")
 
     V.write_jsonl(DATA / "dataset.jsonl", included)
     V.write_jsonl(DATA / "quarantine.jsonl", quarantine)

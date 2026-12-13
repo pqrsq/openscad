@@ -70,6 +70,30 @@ Every row is tagged `kernel_probe: "forced_kernel_wrap"` and keeps the original 
 `build_summary.geometry_disputes`); it never upgrades a row's `geometry_warrant` from `mesh_only`,
 because the verdict describes a transformed program. The dataset code is never modified.
 
+## 3c. If a build is left half-done
+
+A failed build leaves `data\v2.0.1\` behind with a manifest in it. That directory is a **draft**: it
+is not in git until you commit it, and until then it can be rebuilt.
+
+```powershell
+git status --short             # data\v2.0.1\ should appear as ?? (untracked)
+git ls-files data/v2.0.1       # must print nothing -- nothing is committed
+python scripts/tasks.py status # v2.0.1  SCRATCH (manifest on disk, NOT committed -- rebuildable)
+```
+
+Ingest and rebuild straight over it. The warning is expected and harmless; the next build regenerates
+the manifest:
+
+```powershell
+python scripts/tasks.py native-ingest --version 2.0.1
+python scripts/tasks.py status                          # 1399 rows
+python scripts/tasks.py v2 --version 2.0.1 --accept-native
+```
+
+If you would rather start clean, `Remove-Item -Recurse -Force data\v2.0.1` is safe **only** while
+`git ls-files data/v2.0.1` prints nothing. Do not bump the number to "get past" a draft: 2.0.2 would
+claim a version that never existed.
+
 ## 4. Check coverage *before* publishing
 
 ```powershell
@@ -120,7 +144,7 @@ What the gates should say, and what to do if they do not:
 | G2 compile | PASS, with `native_admitted` = number of native rows | a native row without a `COMPILED` native verdict is not admissible |
 | G3 geometry | PASS, `warrant` = `{kernel, kernel_native, mesh_only}` | `mesh_only` is not a failure; it is the honest label for programs that stay PolySet |
 | G4 param checks | PASS | **first thing to look at**: the analytic checks disagree with the rendered part. Report the ids; do not paper over them |
-| G10 native coverage | PASS, `covered` = `pending_rows` = 236, `native_verdicts` = 1399 | a partial sweeps must not be published (`--allow-partial` exists for a deliberate exception) |
+| G10 native coverage | PASS, `covered` = `pending_rows` = 236, `native_verdicts` = 1399. **FAIL/BLOCKED** means verdicts exist on disk but were never ingested — run `native-ingest` | a partial sweeps must not be published (`--allow-partial` exists for a deliberate exception) |
 
 ## 7. Prove v2.0.0 is untouched
 

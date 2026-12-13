@@ -113,6 +113,159 @@ class TestIngestPublishesFinishedSweeps(unittest.TestCase):
         self.assertEqual(kinds, {"record", "uid"})
 
 
+class TestFrozenMeansCommitted(unittest.TestCase):
+    """A manifest on disk is a scratch build; only a committed manifest is a publication.
+
+    The owner's v2.0.1 build failed, left data/v2.0.1/manifest.sha256 behind, and the guard then
+    refused every ingest attempt *because* of that file -- a deadlock around an artefact that was
+    never published.
+    """
+
+    def test_published_version_is_the_committed_one(self):
+        self.assertEqual(V.manifest_status(REPO / "data" / "v2.0.0" / "manifest.sha256"), "published")
+
+    def test_missing_manifest_is_absent(self):
+        self.assertEqual(V.manifest_status(REPO / "data" / "v9.9.9" / "manifest.sha256"), "absent")
+
+    def test_manifest_outside_the_repository_is_scratch(self):
+        p = Path(tempfile.mkdtemp()) / "manifest.sha256"
+        p.write_text("x", encoding="utf-8")
+        self.assertEqual(V.manifest_status(p), "scratch")
+
+    def test_uncommitted_manifest_in_a_git_checkout_is_scratch(self):
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "data" / "v2.0.1").mkdir(parents=True)
+        (tmp / "data" / "v2.0.1" / "manifest.sha256").write_text("deadbeef\n", encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=tmp, check=True)
+        old = V.REPO
+        try:
+            V.REPO = tmp
+            self.assertEqual(V.manifest_status(tmp / "data" / "v2.0.1" / "manifest.sha256"), "scratch")
+            subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"],
+                           cwd=tmp, check=True)
+            self.assertEqual(V.manifest_status(tmp / "data" / "v2.0.1" / "manifest.sha256"), "published")
+        finally:
+            V.REPO = old
+
+
+class TestIngestRepairsScratchBuilds(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="scratch-"))
+        self.data_root = self.tmp / "data"
+        (self.data_root / "v2.0.1").mkdir(parents=True)
+        # exactly the state a failed build leaves behind
+        (self.data_root / "v2.0.1" / "manifest.sha256").write_text("0" * 64 + "  dataset.jsonl\n",
+                                                                   encoding="utf-8")
+        self.stub = make_stub(self.tmp)
+        self.pending = self.tmp / "pending.jsonl"
+        self.pending.write_text(
+            "".join(json.dumps({"id": f"main:{i:04d}", "code": "cube(10);"}) + "\n" for i in range(3)),
+            encoding="utf-8")
+        self.out = self.tmp / "native_results.jsonl"
+
+    def run_runner(self, *args: str):
+        env = dict(os.environ, V2_DATA_ROOT=str(self.data_root))
+        return subprocess.run([PY, str(REPO / "scripts" / "native_retest.py"),
+                               "--openscad", str(self.stub), "--pending", str(self.pending),
+                               "--out", str(self.out), *args],
+                              capture_output=True, text=True, timeout=180, env=env)
+
+    def test_ingest_into_an_uncommitted_manifest_warns_but_writes(self):
+        self.assertEqual(self.run_runner("--jobs", "3").returncode, 0)
+        p = self.run_runner("--ingest", "2.0.1")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("uncommitted manifest", p.stderr)
+        self.assertIn("ingested ->", p.stdout)
+        rows = (self.data_root / "v2.0.1" / "native_results.jsonl").read_text(encoding="utf-8")
+        self.assertEqual(len(rows.strip().splitlines()), 3)
+
+    def test_build_then_ingest_then_build_converges(self):
+        """The deadlock regression: ingest must repair, and a rebuild must see the verdicts."""
+        import build
+
+        self.assertEqual(self.run_runner("--jobs", "3").returncode, 0)
+        for round_ in (1, 2):
+            p = self.run_runner("--ingest", "2.0.1")
+            self.assertEqual(p.returncode, 0, f"round {round_}: {p.stdout}{p.stderr}")
+            # a rebuild regenerates the manifest; ingest must still be possible afterwards
+            (self.data_root / "manifest.tmp").write_text("x", encoding="utf-8")
+            old_data, old_pub = V.DATA, V.PUBLISHED
+            try:
+                V.DATA = V.PUBLISHED = self.data_root / "v2.0.1"
+                self.assertEqual(len(build.native_index()), 3, f"round {round_}")
+            finally:
+                V.DATA, V.PUBLISHED = old_data, old_pub
+
+    def test_published_target_still_refuses(self):
+        p = self.run_runner("--jobs", "3")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        published = tempfile.mkdtemp()
+        env = dict(os.environ, V2_DATA_ROOT=str(REPO / "data"))
+        # data/v2.0.0 is committed: writing verdicts into it must fail
+        out = subprocess.run([PY, str(REPO / "scripts" / "native_retest.py"), "--ingest", "2.0.0",
+                              "--out", str(self.out), "--pending", str(self.pending)],
+                             capture_output=True, text=True, timeout=120, env=env)
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("published", out.stderr)
+
+
+class TestG10RefusesToIgnoreEvidence(unittest.TestCase):
+    """A SKIP while verdicts for the same rows sit on disk is the failure mode, not a pass."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="g10-"))
+        self.data = self.tmp / "v2.0.1"
+        self.data.mkdir()
+        (self.data / "case.jsonl").write_text("", encoding="utf-8")
+        self.ids = ["main:0000", "main:0001"]
+        self.summary = {"native_coverage": {"pending_ids": self.ids}}
+        self.evidence_dir = self.tmp / "native"
+        self.evidence_dir.mkdir()
+        self.evidence = self.evidence_dir / "native_results.jsonl"
+
+    def test_skip_when_there_is_no_evidence_anywhere(self):
+        import validate
+
+        g = validate.native_coverage(self.data, [], self.summary, evidence_root=self.evidence_dir)
+        self.assertEqual(g["status"], "SKIP")
+        self.assertFalse(g["evidence_on_disk"]["rows"])
+
+    def test_fails_when_evidence_exists_but_was_not_ingested(self):
+        import validate
+
+        self.evidence.write_text(
+            "".join(json.dumps({"id": i, "verdict": "COMPILED", "geometry_verdict": "VALID"}) + "\n"
+                    for i in self.ids), encoding="utf-8")
+        g = validate.native_coverage(self.data, [], self.summary, evidence_root=self.evidence_dir)
+        self.assertEqual(g["status"], "FAIL")
+        self.assertIn("BLOCKED", g["note"])
+        self.assertIn("native-ingest --version 2.0.1", g["note"])
+        self.assertEqual(g["covered"], 0)
+
+    def test_a_reproduction_target_is_not_blocked_by_local_sweeps(self):
+        """build/vX-repro reproduces *published* bytes; a local sweep must not fail it."""
+        import validate
+
+        self.evidence.write_text(json.dumps({"id": self.ids[0], "verdict": "COMPILED"}) + "\n",
+                                 encoding="utf-8")
+        repro = REPO / "build" / "v2.0.0-repro"
+        repro.mkdir(parents=True, exist_ok=True)
+        g = validate.native_coverage(repro, [], self.summary, evidence_root=self.evidence_dir)
+        self.assertEqual(g["status"], "SKIP")
+        self.assertIn("published version", g["note"])
+
+    def test_published_version_may_skip_because_the_artefact_has_none(self):
+        import validate
+
+        self.evidence.write_text(json.dumps({"id": self.ids[0], "verdict": "COMPILED"}) + "\n",
+                                 encoding="utf-8")
+        published = REPO / "data" / "v2.0.0"
+        g = validate.native_coverage(published, [], self.summary, evidence_root=self.evidence_dir)
+        self.assertEqual(g["status"], "SKIP")
+        self.assertIn("published version", g["note"])
+
+
 class TestWarrantAndForcedProbe(unittest.TestCase):
     """What the PolySet finding means for a row's label, and what a forced-wrap probe may do."""
 
@@ -161,6 +314,14 @@ class TestWarrantAndForcedProbe(unittest.TestCase):
 
         _w, _kv, block = build.geometry_warrant(self.comp(self.POLYSET), self.native("POLYSET_OPEN"))
         self.assertEqual(block["evidence"], "against")
+
+    def test_warrant_is_emitted_for_record_level_evidence_too(self):
+        """Gating on the program sweep left 236 kernel_native rows labelled mesh_only."""
+        import build
+
+        self.assertFalse(build.emits_warrant({}, {}), "v2.0.0 reproduction must stay byte-identical")
+        self.assertTrue(build.emits_warrant({"main:0000": {}}, {}), "record verdicts are evidence")
+        self.assertTrue(build.emits_warrant({}, {"0018f3c18203c3ba": {}}))
 
     def test_forced_probe_never_upgrades_a_warrant(self):
         import build

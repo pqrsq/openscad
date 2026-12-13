@@ -497,6 +497,14 @@ def summarise(results_path: Path, expected: list[dict]) -> dict:
     return report
 
 
+def manifest_status(manifest: Path) -> str:
+    """'absent' | 'scratch' | 'published' -- see v2_lib.manifest_status (single definition)."""
+    sys.path.insert(0, str(REPO / "scripts" / "v2"))
+    import v2_lib
+
+    return v2_lib.manifest_status(manifest)
+
+
 def ingest(out: Path, version: str, expected: list[dict], allow_partial: bool) -> Path:
     """Publish a finished sweep into a new version directory.  The only door into data/.
 
@@ -511,9 +519,16 @@ def ingest(out: Path, version: str, expected: list[dict], allow_partial: bool) -
             "refusing to ingest: the sweep has problems (above).  A partial sweep must not become "
             "a dataset version -- finish the run, or pass --allow-partial if you really mean it.")
     target_dir = DATA_ROOT / f"v{version}"
-    if (target_dir / "manifest.sha256").exists():
-        raise SystemExit(f"data/v{version}/ is frozen (manifest.sha256 exists): bump the version "
-                         f"instead of writing verdicts into it")
+    # Frozen means *committed in git*, not "a manifest exists": a build that failed halfway leaves a
+    # manifest behind, and refusing to write there would deadlock the only path that can repair it.
+    status = manifest_status(target_dir / "manifest.sha256")
+    if status == "published":
+        raise SystemExit(f"data/v{version}/ is published (manifest.sha256 is committed): bump the "
+                         f"version instead of writing verdicts into it")
+    if status == "scratch":
+        print(f"note: data/v{version}/ has an uncommitted manifest from an earlier local build; this "
+              f"is a scratch build and ingest will repair it (the next build regenerates the manifest).",
+              file=sys.stderr)
     target_dir.mkdir(parents=True, exist_ok=True)
     target = target_dir / "native_results.jsonl"
     merged: dict[str, dict] = {}

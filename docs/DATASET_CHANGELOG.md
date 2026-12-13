@@ -1,5 +1,75 @@
 # Dataset changelog
 
+## v2.0.1 blocker round 2 — 2026-12-12. The deadlock, the vacuous green light, and a mislabel.
+
+The owner's second local run got further and then hit a wall of my making. Nothing was committed,
+`data/v2.0.0` is untouched, and **`data/v2.0.1` has never existed in this repository** — see below.
+
+### FIX 1 — "frozen" meant "a manifest file exists", which deadlocked repair
+
+A failed build leaves `data/v2.0.1/manifest.sha256` on disk. `--ingest` refused to write there
+because the manifest existed, so the only path that could repair the version was blocked by the
+artefact of the failed attempt:
+
+```
+data/v2.0.1/ is frozen (manifest.sha256 exists): bump the version instead of writing verdicts into it
+```
+
+Freezing is about **published bytes** — what someone can check out — not about files on disk. There is
+now one predicate, `v2_lib.manifest_status()`:
+
+| status | meaning | ingest | build |
+|---|---|---|---|
+| `absent` | nothing there | writes | writes |
+| `scratch` | manifest on disk, **not in the committed tree** | writes, after a loud warning | rebuilds, after a loud warning |
+| `published` | manifest **committed at HEAD** | refuses — bump the version | refuses |
+
+It is a `git cat-file -e HEAD:<path>` test, not `ls-files`: a staged-but-uncommitted manifest is
+still a scratch build. `python scripts/tasks.py status` now prints `PUBLISHED`, `SCRATCH
+(manifest on disk, NOT committed -- rebuildable)` or `unbuilt` per version, so the state is never
+ambiguous again. Regression tests: scratch→ingest succeeds with a warning; published→ingest still
+refuses; `build → ingest → build` converges over two rounds.
+
+**Why no bump to 2.0.2:** a version number is a claim about published bytes. v2.0.1 was never
+committed (`git ls-files data/` lists only `v2.0.0`), so the local directory is a draft. Discarding it
+and rebuilding the same number is correct; bumping would advertise a version nobody ever had.
+
+### FIX 2 — "ALL GATES: PASS" over a corpus that used no evidence
+
+`validate.py` reported `G10 SKIP` when a version held no native verdicts, and SKIP does not fail the
+run — so a build that had ignored 236 available verdicts printed a green light. G10 now fails in that
+state:
+
+```
+G10_native_coverage  FAIL  pending_rows=236, native_verdicts=0, covered=0,
+  note="BLOCKED: 1 native verdicts covering 1 of 236 pending rows are on disk
+        (build/native/native_results.jsonl) but none reached data/v2.0.1/ --
+        run: python scripts/tasks.py native-ingest --version 2.0.1"
+```
+
+SKIP survives in exactly two honest cases: a **published** version (where the absence is a property
+of the artefact) and a **reproduction target** under `build/`, which reproduces published bytes. Both
+now print `evidence_on_disk` so the decision is visible rather than implied. Defence in depth at the
+build layer: `--accept-native` with pending rows and no native verdicts is a hard error, not a build.
+
+### FIX 3 — warrant gating mislabelled 236 kernel-verified rows
+
+The warrant fields were emitted only once a *program* sweep existed. The 236 torx verdicts are
+record-keyed, so with only those ingested, the build wrote no `geometry_warrant` and G3's fallback
+labelled every one of them `mesh_only` — reporting less evidence than the dataset actually had, which
+is the same class of error as reporting more. Emission is now keyed on *any* native evidence
+(`build.emits_warrant`), and `v2.0.0` (no native evidence at all) still emits none, so its reproduction
+stays byte-identical.
+
+### Verified
+
+Synthetic 2.0.1 in `data/` (ingested stub verdicts, deleted afterwards): `included 3755`,
+`native_coverage {pending_rows 236, covered 236}`, `G1 PASS`, `G2 PASS native_admitted=236`,
+`G3 PASS warrant {kernel 1883, kernel_native 236, mesh_only 1636}`, `G10 PASS`, G4 failing only on the
+stub's fabricated cube. `make v2-reproduce`: `G9(i) PASS (9 files)`, G10 SKIP (published), all gates
+PASS. Tests 18 + 70 OK.
+
+
 ## v2.0.1 blocker round — 2026-12-12. Two bugs fixed, one claim withdrawn. Still no data change.
 
 The owner's local build of v2.0.1 failed, and both failures were mine. Nothing was committed on their

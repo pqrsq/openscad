@@ -42,7 +42,8 @@ class TestNativeCoverage(unittest.TestCase):
             "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
 
     def test_skip_when_no_native_verdicts(self):
-        gate = VAL.native_coverage(self.dir, PENDING)
+        empty = Path(tempfile.mkdtemp(prefix="no-evidence-"))   # nothing swept anywhere
+        gate = VAL.native_coverage(self.dir, PENDING, evidence_root=empty)
         self.assertEqual(gate["status"], "SKIP")
         self.assertEqual(gate["pending_rows"], 2)
         self.assertIn("no native verdicts", gate["note"])
