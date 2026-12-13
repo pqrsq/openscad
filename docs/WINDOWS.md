@@ -38,6 +38,9 @@ Rename-Item "$env:USERPROFILE\Documents\OpenSCAD\libraries\pulley-generator.scad
 
 ```powershell
 $osc = "C:\Program Files\OpenSCAD (Nightly)\openscad.com"
+
+# which binary will be used?  prints path + version + a one-cube self-test
+python scripts/eval/harness.py --renderer --openscad $osc
 python scripts/native_retest.py --jobs 4 --openscad $osc
 # -> build\native\native_results.jsonl   (236 rows, keyed by record id)
 ```
@@ -158,7 +161,7 @@ Rebuilds v2.0.0 into `build\v2.0.0-repro\` and diffs the manifest. Expect
 ## 8. Tests, then commit
 
 ```powershell
-python scripts/tasks.py test
+python scripts/tasks.py test --openscad $osc   # forwards OSCAD_BIN; prints the resolved binary first
 
 # the eval harness needs a renderer: it is the same binary the sweep uses
 python scripts/tasks.py eval --openscad $osc --fixtures

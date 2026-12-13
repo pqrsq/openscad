@@ -183,6 +183,57 @@ class TestNoRendererIsUntestable(unittest.TestCase):
         self.assertNotIn(harness.UNTESTABLE, s["reject_reasons"])
 
 
+class TestResolutionPicksTheNewestWorkingBinary(unittest.TestCase):
+    """An older install must not win by being found first -- that is what happened on Windows.
+
+    `C:\Program Files\OpenSCAD\openscad.exe` (2021.01) sorts before the nightly install, so a
+    first-match resolver silently used a toolchain that cannot run the pinned BOSL2 and reported the
+    failure as a geometry verdict about the model.
+    """
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="resolve-"))
+        stub = REPO / "scripts/v2/tests/stub_openscad.py"
+        self.new = self.make_binary("new", "OpenSCAD version 2026.12.12", renders=True, stub=stub)
+        self.old = self.make_binary("old", "OpenSCAD version 2021.01", renders=False)
+
+    def make_binary(self, name: str, version: str, renders: bool, stub: Path | None = None) -> Path:
+        d = self.tmp / name
+        d.mkdir()
+        body = (f'import sys\nif "--version" in sys.argv:\n    print({version!r})\n    sys.exit(0)\n'
+                + (f'import os\nos.execv(sys.executable, [sys.executable, {str(stub)!r}] + sys.argv[1:])\n'
+                   if renders else "sys.exit(0)   # the GUI binary returns immediately, writing nothing\n"))
+        p = d / "openscad"
+        p.write_bytes(("#!" + sys.executable + "\n" + body).encode())
+        p.chmod(0o755)
+        return p
+
+    def test_the_newer_binary_wins_even_when_the_older_is_found_first(self):
+        path = f"{self.old.parent}{os.pathsep}{self.new.parent}"
+        with mock.patch.dict(os.environ, {"PATH": path}, clear=False):
+            os.environ.pop("OSCAD_BIN", None)
+            status = harness.renderer_status(verbose=False)
+        self.assertEqual(status["kind"], "native")
+        self.assertEqual(Path(status["path"]).parent, self.new.parent,
+                         "the first match must not win: the older install cannot render")
+
+    def test_a_binary_that_cannot_render_is_not_used_for_verdicts(self):
+        status = harness.renderer_status(str(self.old), verbose=False)
+        self.assertFalse(status["self_test"], "a binary writing no STL must fail its self-test")
+        with mock.patch.object(harness, "RENDERER", status):
+            res = harness.evaluate_one("synthetic:cube", "cube([10,20,30]);")
+        self.assertEqual(res["verdict"], "UNTESTABLE")
+        self.assertNotEqual(res["verdict"], "REJECT")
+
+    def test_nothing_usable_says_so(self):
+        with mock.patch.dict(os.environ, {"PATH": f"{self.old.parent}", "OSCAD_WASM_DIR": "/nonexistent"},
+                             clear=False):
+            os.environ.pop("OSCAD_BIN", None)
+            status = harness.renderer_status(verbose=False)
+        self.assertEqual(status["kind"], "none")
+        self.assertIn("self-test", status["detail"])
+
+
 class TestNativeRendererPlumbing(unittest.TestCase):
     """The Windows entry point: OSCAD_BIN / --openscad, resolved like the native sweep."""
 

@@ -26,6 +26,7 @@ Usage:
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
@@ -72,35 +73,125 @@ def _version_of(path: Path) -> str:
         return ""
 
 
-def renderer_status(explicit: str | None = None) -> dict:
-    """{'kind': 'native'|'wasm'|'none', 'path': str|None, 'stub': bool, 'detail': str}
+def _version_tuple(text: str) -> tuple[int, ...]:
+    m = re.search(r"(\d{4})\.(\d{1,2})(?:\.(\d{1,2}))?", text or "")
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)) if m else (0, 0, 0)
 
-    Native wins when available: it is the owner's toolchain, and it is what the native sweep uses.
+
+SELF_TEST_CODE = "cube([10,20,30]);"
+
+
+def _run_cli(binary: Path, code: str, backend: str, workdir: Path, timeout: int = 180) -> dict:
+    """The one CLI contract: `openscad --backend <b> -o <stl> <scad>`."""
+    (workdir / "code").mkdir(parents=True, exist_ok=True)
+    (workdir / "stl").mkdir(parents=True, exist_ok=True)
+    src = workdir / "code" / f"{V.uid_of(code)}.scad"
+    stl = workdir / "stl" / f"{V.uid_of(code)}.stl"
+    src.write_bytes(code.encode("utf-8"))
+    stl.unlink(missing_ok=True)
+    t0 = time.time()
+    try:
+        p = subprocess.run([str(binary), "--backend", backend, "-o", str(stl), str(src)],
+                           capture_output=True, text=True, timeout=timeout)
+        rc, out = p.returncode, (p.stdout or "") + (p.stderr or "")
+    except subprocess.TimeoutExpired:
+        rc, out = -1, "subprocess exceeded the render timeout"
+    facets = 0
+    if stl.exists():
+        try:
+            facets = stl.read_text(encoding="utf-8", errors="replace").count("facet normal")
+        except OSError:
+            facets = 0
+    return {"returncode": rc, "output": out[:2000], "facets": facets, "stl": stl,
+            "wall_ms": int((time.time() - t0) * 1000)}
+
+
+def _probe(binary: Path, workdir: Path) -> dict:
+    """Version + a one-cube self-test.
+
+    A binary that exists but cannot render `cube()` must not be trusted with verdicts: on Windows the
+    GUI `openscad.exe` returns immediately for a console caller and writes no STL, and an older
+    install cannot run the pinned BOSL2.  Both would otherwise surface as EMPTY_OBJECT -- a
+    judgement about the model, awarded by a broken toolchain.
     """
+    version = _version_of(binary)
+    r = _run_cli(binary, SELF_TEST_CODE, "Manifold", workdir / "selftest")
+    ok = r["facets"] > 0
+    return {"path": str(binary), "version": version, "version_tuple": _version_tuple(version),
+            "self_test": ok, "stub": "stub" in version.lower(),
+            "detail": (f"{version or 'unknown version'}, self-test "
+                       f"{'ok (' + str(r['facets']) + ' facets)' if ok else 'FAILED (no geometry: rc=' + str(r['returncode']) + ')'}")}
+
+
+def _candidates() -> list[Path]:
+    out: list[Path] = []
+    # every PATH match, not just the first: `which` stops at the oldest install, which is exactly how
+    # a 2021 toolchain ended up adjudicating a BOSL2 2.0.791 corpus
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        if not d:
+            continue
+        for name in ("openscad", "openscad.exe", "openscad.com"):
+            cand = Path(d) / name
+            if cand.exists():
+                out.append(cand)
+    pats = ([r"C:\Program Files*\OpenSCAD*\openscad.com", r"C:\Program Files*\OpenSCAD*\openscad.exe"]
+            if os.name == "nt" else list(POSIX_CANDIDATES))
+    for pat in pats:
+        out.extend(sorted(Path(p) for p in glob.glob(pat)))
+    for c in (WINDOWS_CANDIDATES if os.name == "nt" else POSIX_CANDIDATES):
+        if c and Path(c).exists():
+            out.append(Path(c))
+    seen, uniq = set(), []
+    for p in out:
+        key = str(p).lower() if os.name == "nt" else str(p)
+        if key not in seen and p.exists():
+            seen.add(key)
+            uniq.append(p)
+    return uniq
+
+
+def renderer_status(explicit: str | None = None, workdir: Path | None = None, verbose: bool = True) -> dict:
+    """{'kind': 'native'|'wasm'|'none', 'path', 'version', 'stub', 'detail', 'rejected'}
+
+    Picks the **newest working** binary: an old install earlier on disk must not win by being found
+    first.  Every choice is logged, because the toolchain is part of the verdict.
+    """
+    work = workdir or (R.WORK / "_renderer_probe")
     cand = explicit or os.environ.get("OSCAD_BIN")
     if cand:
         p = Path(cand).expanduser()
         if not p.exists():
             raise SystemExit(f"--openscad/OSCAD_BIN {p} does not exist")
-        ver = _version_of(p)
-        return {"kind": "native", "path": str(p), "stub": "stub" in ver.lower(),
-                "detail": ver or "native OpenSCAD (no --version output)"}
-    for name in ("openscad", "openscad.exe", "openscad.com"):
-        found = shutil.which(name)
-        if found:
-            ver = _version_of(Path(found))
-            return {"kind": "native", "path": found, "stub": "stub" in ver.lower(), "detail": ver}
-    for c in (WINDOWS_CANDIDATES if os.name == "nt" else POSIX_CANDIDATES):
-        if c and Path(c).exists():
-            ver = _version_of(Path(c))
-            return {"kind": "native", "path": c, "stub": "stub" in ver.lower(), "detail": ver}
+        pr = _probe(p, work)
+        if verbose:
+            print(f"renderer: explicit {pr['path']} -- {pr['detail']}", file=sys.stderr)
+        return {"kind": "native", "path": pr["path"], "version": pr["version"],
+                "stub": pr["stub"], "detail": pr["detail"], "rejected": [],
+                "self_test": pr["self_test"]}
+    probes = [_probe(c, work) for c in _candidates()]
+    usable = [p for p in probes if p["self_test"]]
+    if usable:
+        # newest wins; at equal versions prefer openscad.com (the console wrapper -- .exe is the GUI
+        # binary and on Windows does not block a console caller)
+        best = max(usable, key=lambda p: (p["version_tuple"], p["path"].lower().endswith(".com")))
+        if verbose:
+            print(f"renderer: {best['path']} -- {best['detail']}", file=sys.stderr)
+            for other in probes:
+                if other is not best:
+                    why = "self-test failed" if not other["self_test"] else "older"
+                    print(f"  not used: {other['path']} ({other['version'] or 'unknown'}: {why})", file=sys.stderr)
+        return {"kind": "native", "path": best["path"], "version": best["version"], "stub": best["stub"],
+                "detail": best["detail"], "self_test": True,
+                "rejected": [p for p in probes if p is not best]}
     wasm = Path(os.environ.get("OSCAD_WASM_DIR", "/tmp/oscadwb/package"))
     if shutil.which("node") and wasm.exists():
-        return {"kind": "wasm", "path": str(wasm), "stub": False,
-                "detail": f"node + WASM build at {wasm}"}
-    return {"kind": "none", "path": None, "stub": False,
-            "detail": "no OpenSCAD native binary on PATH and no node/WASM build: pass "
-                      "--openscad <path> or set OSCAD_BIN"}
+        return {"kind": "wasm", "path": str(wasm), "version": "wasm", "stub": False, "self_test": True,
+                "detail": f"node + WASM build at {wasm}", "rejected": probes}
+    detail = "no OpenSCAD found: pass --openscad <path> or set OSCAD_BIN"
+    if probes:
+        detail = ("no *usable* OpenSCAD: " + "; ".join(f"{p['path']} ({p['detail']})" for p in probes))
+    return {"kind": "none", "path": None, "version": None, "stub": False, "self_test": False,
+            "detail": detail, "rejected": probes}
 
 
 RENDERER = renderer_status()
@@ -134,6 +225,10 @@ def run_render(uid: str, code: str, backend: str) -> dict:
     environment problem into a rejection.
     """
     kind = RENDERER["kind"]
+    if kind == "native" and not RENDERER.get("self_test", True):
+        return {"ok": False, "tooling_unavailable": True, "error_class": UNTESTABLE,
+                "stderr": f"resolved binary failed its self-test: {RENDERER['detail']}",
+                "stl": None, "wall_ms": 0, "renderer": "native", "backend_requested": backend}
     if kind == "none":
         return {"ok": False, "tooling_unavailable": True, "error_class": UNTESTABLE,
                 "stderr": RENDERER["detail"], "stl": None, "wall_ms": 0,
@@ -151,31 +246,13 @@ def run_render(uid: str, code: str, backend: str) -> dict:
 
 
 def _render_native(uid: str, code: str, backend: str) -> dict:
-    """The same CLI contract the native sweep uses: `openscad --backend <b> -o <stl> <scad>`."""
-    work = R.WORK
-    (work / "code").mkdir(parents=True, exist_ok=True)
-    (work / "stl").mkdir(parents=True, exist_ok=True)
-    src = work / "code" / f"{uid}.scad"
-    stl = work / "stl" / f"{uid}.stl"
-    src.write_bytes(code.encode("utf-8"))
-    stl.unlink(missing_ok=True)
-    cmd = [str(RENDERER["path"]), "--backend", backend, "-o", str(stl), str(src)]
-    t0 = time.time()
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True,
-                           timeout=int(os.environ.get("RENDER_TIMEOUT", "180")))
-        rc, stderr = p.returncode, (p.stdout or "") + (p.stderr or "")
-    except subprocess.TimeoutExpired:
-        rc, stderr = -1, "subprocess exceeded the render timeout"
-    meta: dict = {"backend_requested": backend, "wall_ms": int((time.time() - t0) * 1000),
+    """Render one program with the resolved binary (see _run_cli for the contract)."""
+    r = _run_cli(Path(RENDERER["path"]), code, backend, R.WORK,
+                 timeout=int(os.environ.get("RENDER_TIMEOUT", "180")))
+    rc, stderr, facets, stl = r["returncode"], r["output"], r["facets"], r["stl"]
+    meta: dict = {"backend_requested": backend, "wall_ms": r["wall_ms"],
                   "stderr": stderr[:2000], "returncode": rc}
     low = stderr.lower()
-    facets = 0
-    if stl.exists():
-        try:
-            facets = stl.read_text(encoding="utf-8", errors="replace").count("facet normal")
-        except OSError:
-            facets = 0
     empty = ("top level object is empty" in low) or facets == 0
     meta["facets"] = facets
     if empty:
@@ -221,7 +298,9 @@ def classify(meta: dict, geo: dict, checks: list[dict]) -> tuple[str, str]:
         # shows up when the missing module is used, and then the object is usually empty too.
         # The *cause* is the missing library, so it is named first -- otherwise every pulley row
         # would be reported as a broken model.
-        if "includes_missing" in err.lower() or "can't open include file" in stderr:
+        if ("includes_missing" in err.lower() or "can't open include file" in stderr
+                or "can't open library" in stderr
+                or ("unknown module" in stderr and not stderr.strip().endswith("no geometry"))):
             return "REJECT", "MISSING_LIBRARY"
         if err in ("WASM_CRASH", "TOOLING_CRASH"):
             return "REJECT", "TOOLCHAIN_CRASH"
@@ -302,8 +381,13 @@ def summarize(results: list[dict], label: str) -> dict:
 
 
 def main() -> None:
-    args = sys.argv[1:]
     global RENDERER
+    args = sys.argv[1:]
+    if "--renderer" in args:
+        if "--openscad" in args:
+            RENDERER = renderer_status(args[args.index("--openscad") + 1])
+        print(json.dumps(RENDERER, indent=2, ensure_ascii=False))
+        sys.exit(0 if RENDERER["kind"] != "none" else 3)
     if "--openscad" in args:
         RENDERER = renderer_status(args[args.index("--openscad") + 1])
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else 0

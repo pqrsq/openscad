@@ -57,6 +57,27 @@ class TestTaskRunner(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("--poly-set-gap", p.stdout)
 
+    def test_test_forwards_the_binary_to_the_test_process(self):
+        """The renderer is resolved *inside* the test subprocess: if OSCAD_BIN is not forwarded, the
+        tests silently adjudicate with whatever binary happens to be on PATH (on the owner's machine
+        that was a 2021 install that cannot run the pinned BOSL2)."""
+        p = tasks("--dry-run", "test", "--openscad", "C:/Program Files/OpenSCAD (Nightly)/openscad.com")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("OSCAD_BIN", p.stdout, "the env dump must show the forwarded binary")
+        self.assertIn("openscad.com", p.stdout)
+        self.assertIn("--renderer", p.stdout, "the resolved toolchain must be printed before the run")
+
+    def test_test_prints_the_resolved_renderer(self):
+        p = tasks("--dry-run", "test")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("--renderer", p.stdout)
+
+    def test_eval_forwards_the_binary_too(self):
+        p = tasks("--dry-run", "eval", "--openscad", "C:/OpenSCAD/openscad.com", "--fixtures")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("--openscad", p.stdout)
+        self.assertIn("OSCAD_BIN", p.stdout)
+
     def test_commit_refuses_without_yes(self):
         p = tasks("commit", "--message", "test")
         # either nothing is staged (clean tree) or it refuses; it must never commit in a test

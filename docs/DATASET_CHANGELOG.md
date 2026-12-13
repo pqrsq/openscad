@@ -1,5 +1,49 @@
 # Dataset changelog
 
+## v2.0.1 blocker round 5 — 2026-12-12. The test runner never received the binary.
+
+`tasks.py eval --openscad "<nightly>" --fixtures` was correct (11/11 REJECT/EMPTY_OBJECT). The same
+command's sibling, `tasks.py test`, resolved a *different* toolchain and four assertions failed —
+including `test_valid_part_passes` rejecting a cube with `checks=[]`, i.e. nothing measured.
+
+Confirmed mechanism, two parts:
+
+1. **Nothing was forwarded.** `test` ran the unittest subprocess with `BOSL2_DIR` and no `OSCAD_BIN`,
+   so the harness resolved on PATH. The eval tests therefore adjudicated with a binary the owner never
+   named.
+2. **Resolution took the first match, not the best one.** `WINDOWS_CANDIDATES` starts with
+   `C:\Program Files\OpenSCAD\openscad.exe` — the 2021.01 install — and that is a *GUI* binary:
+   invoked from a console it returns immediately without writing an STL. BOSL2 2.0.791 cannot run
+   there either. Either way, every render came back with no geometry, which the harness turned into
+   `EMPTY_OBJECT` — a verdict about the model, awarded by the toolchain.
+
+### Fixed
+
+* **`tasks.py test --openscad <path>`** forwards it as `OSCAD_BIN` into both unittest subprocesses,
+  exactly like `eval`. The env dump is printed per command, so the forwarding is visible.
+* **The resolved renderer is printed before the tests run** (`harness.py --renderer` prints the JSON
+  resolution; `test` calls it first). A wrong toolchain is now something you *read*, not something you
+  infer from four odd failures.
+* **Resolution picks the newest working binary, and says what it skipped.** Every PATH directory is
+  scanned (not just `shutil.which`'s first hit), plus `C:\Program Files*\OpenSCAD*\openscad.com|.exe`;
+  each candidate gets a **self-test** (render `cube([10,20,30]);`, require facets > 0). Newest version
+  wins; at equal versions `openscad.com` (the console wrapper) beats `openscad.exe` (the GUI binary).
+  Rejected candidates are listed with the reason.
+* **A binary that cannot render never emits a verdict.** Self-test failure makes the renderer
+  unusable: `evaluate_one` returns `UNTESTABLE / UNTESTABLE_TOOLING`, never `REJECT`. If nothing is
+  usable, `test` prints one line saying the geometry tests will report untestable rather than fail.
+* **Library causes are named even when the old toolchain only produced nothing**: `Can't open
+  library` / `unknown module` now map to `MISSING_LIBRARY`, not `EMPTY_OBJECT`.
+
+### Tests
+
+`TestResolutionPicksTheNewestWorkingBinary` builds the owner's machine in miniature: a fake 2021
+binary that returns without writing an STL (first on PATH) and a fake 2026 binary that renders. It
+asserts the newer one wins, that the non-rendering one is refused for verdicts (UNTESTABLE, never
+REJECT), and that "nothing usable" says so. `test_tasks` asserts the runner forwards `--openscad` as
+`OSCAD_BIN` to the test process and prints the resolution first.
+
+
 ## v2.0.1 blocker round 4 — 2026-12-12. Windows: newline translation, and a draft hijacking the parent.
 
 Two Windows-only failures, and they were two different bugs wearing the same coat.

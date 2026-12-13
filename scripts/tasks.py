@@ -46,7 +46,8 @@ def _env(version: str | None = None, accept_native: bool = False, scratch: bool 
 
 def run(cmd: list[str], env: dict, dry_run: bool, label: str = "") -> int:
     printable = " ".join(str(c) for c in cmd[1:])
-    shown_env = {k: env[k] for k in ("VERSION", "V2_ACCEPT_NATIVE", "V2_SCRATCH", "BOSL2_DIR") if k in env}
+    shown_env = {k: env[k] for k in ("VERSION", "V2_ACCEPT_NATIVE", "V2_SCRATCH", "BOSL2_DIR",
+                                     "OSCAD_BIN") if k in env}
     print(f"$ {' '.join([Path(cmd[0]).name] + [str(c) for c in cmd[1:]])}")
     if shown_env:
         print(f"  env: {json.dumps(shown_env)}")
@@ -168,10 +169,27 @@ def cmd_reproduce(args, dry_run: bool) -> int:
     return rc
 
 
+def _renderer_env(args) -> dict:
+    """OSCAD_BIN is how a test subprocess learns which binary to use -- same as the sweeps."""
+    env = _env()
+    if getattr(args, "openscad", None):
+        env["OSCAD_BIN"] = args.openscad
+    return env
+
+
 def cmd_test(args, dry_run: bool) -> int:
-    rc = run([PY, "-m", "unittest", "discover", "-s", str(REPO / "scripts/eval/tests")], _env(), dry_run)
+    env = _renderer_env(args)
+    probe = [PY, str(SCRIPTS / "eval" / "harness.py"), "--renderer"]
+    if args.openscad:
+        probe += ["--openscad", args.openscad]
+    rc = run(probe, env, dry_run)          # say which toolchain the tests will use, before they run
+    if rc == 3 and not dry_run:
+        print("\nWARNING: no usable OpenSCAD renderer.  Geometry tests will report "
+              "UNTESTABLE_TOOLING (not failures) -- pass --openscad \"<path to openscad.com>\".",
+              file=sys.stderr)
+    rc = run([PY, "-m", "unittest", "discover", "-s", str(REPO / "scripts/eval/tests")], env, dry_run)
     if rc == 0:
-        rc = run([PY, "-m", "unittest", "discover", "-s", str(REPO / "scripts/v2/tests")], _env(), dry_run)
+        rc = run([PY, "-m", "unittest", "discover", "-s", str(REPO / "scripts/v2/tests")], env, dry_run)
     return rc
 
 
@@ -185,7 +203,7 @@ def cmd_eval(args, dry_run: bool) -> int:
         cmd.append("--fixtures")
     if args.gold:
         cmd.append("--gold")
-    return run(cmd, _env(args.version), dry_run)
+    return run(cmd, _renderer_env(args), dry_run)
 
 
 def cmd_commit(args, dry_run: bool) -> int:
@@ -235,6 +253,7 @@ def main() -> None:
     p.add_argument("--version", default="2.0.0")
 
     p = sub.add_parser("test")
+    p.add_argument("--openscad", help="path to openscad.exe/.com; forwarded as OSCAD_BIN to the tests")
     p.set_defaults(func=cmd_test)
 
     p = sub.add_parser("eval")
