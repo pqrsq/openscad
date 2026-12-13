@@ -54,6 +54,22 @@ python scripts/native_retest.py --poly-set-gap --jobs 4 --openscad $osc
 too: `--programs my_list.jsonl` (`{"uid": ...}` or `{"id": ..., "code": ...}` per line) or
 `--from-report reports/watertight_recheck.json`. At ~0.9 s/program on real hardware this is minutes.
 
+## 3b. Optional — a probe that can *disprove* a PolySet row
+
+Sweep B comes back `POLYSET_UNVERIFIED` for every one of the 1,163 (they are direct polyhedra:
+OpenSCAD never runs CGAL/Manifold on them). If you want to know whether any of them is actually a bad
+solid, force the kernel path on a verification copy:
+
+```powershell
+python scripts/native_retest.py --poly-set-gap --force-kernel-wrap --jobs 4 --openscad $osc `
+    --out build\native\program_probe.jsonl
+```
+
+Every row is tagged `kernel_probe: "forced_kernel_wrap"` and keeps the original `program_sha256`.
+`build.py` only ever uses such a verdict as **evidence against** a row (it lands in
+`build_summary.geometry_disputes`); it never upgrades a row's `geometry_warrant` from `mesh_only`,
+because the verdict describes a transformed program. The dataset code is never modified.
+
 ## 4. Check coverage *before* publishing
 
 ```powershell
@@ -77,11 +93,20 @@ Ingests `native_results.jsonl` and `program_results.jsonl` into
 `data\v2.0.1\native_results.jsonl`, merging by id (so torx and the PolySet gap land in one version
 bump). It refuses an incomplete sweep, and refuses a version whose manifest is already committed.
 
+Check it actually landed before building — this is the step that silently did nothing once:
+
+```powershell
+python scripts/tasks.py status
+#  -> data\v2.0.1\native_results.jsonl  1399 rows   (236 torx + 1163 programs)
+```
+
 ## 6. Build v2.0.1 and run the gates
 
 ```powershell
 python scripts/tasks.py v2 --version 2.0.1 --accept-native
 ```
+
+**Do not publish v2.0.1 until G1 passes and `native_coverage.covered == 236`.**
 
 `--accept-native` is the owner sign-off that admits rows the WASM build could not compile: without it
 those rows escalate as `DIVERGENT_BACKEND` and nothing is admitted. The runner runs `build.py`,
@@ -95,7 +120,7 @@ What the gates should say, and what to do if they do not:
 | G2 compile | PASS, with `native_admitted` = number of native rows | a native row without a `COMPILED` native verdict is not admissible |
 | G3 geometry | PASS, `warrant` = `{kernel, kernel_native, mesh_only}` | `mesh_only` is not a failure; it is the honest label for programs that stay PolySet |
 | G4 param checks | PASS | **first thing to look at**: the analytic checks disagree with the rendered part. Report the ids; do not paper over them |
-| G10 native coverage | PASS, `covered` = `pending_rows` | a partial sweeps must not be published (`--allow-partial` exists for a deliberate exception) |
+| G10 native coverage | PASS, `covered` = `pending_rows` = 236, `native_verdicts` = 1399 | a partial sweeps must not be published (`--allow-partial` exists for a deliberate exception) |
 
 ## 7. Prove v2.0.0 is untouched
 

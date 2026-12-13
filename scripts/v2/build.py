@@ -94,6 +94,9 @@ def disposition(rec, verd: dict, source: str, dup_of: str | None) -> tuple[str, 
 
 
 UID_RE = re.compile(r"^[0-9a-f]{16}$")
+# A native verdict that says nothing new about solidity.  Everything else is evidence *against* the
+# row and gets escalated rather than quietly recorded.
+NEUTRAL_NATIVE_GEOMETRY = {"VALID", "POLYSET_UNVERIFIED"}
 
 
 def native_program_index() -> dict[str, dict]:
@@ -152,8 +155,18 @@ def geometry_warrant(comp: dict, nv_prog: dict | None,
             "openscad_build_sha256": nv_prog.get("openscad_build_sha256"),
             "bosl2_commit": nv_prog.get("bosl2_commit"),
             "backend": nv_prog.get("backend"),
-            "agrees_with_mesh_admission": nv_prog.get("geometry_verdict") == "VALID",
+            # POLYSET_UNVERIFIED is *neutral*: the program stayed a PolySet, which is exactly what
+            # the WASM render already said.  Only a negative verdict contradicts the admission.
+            "evidence": ("neutral" if nv_prog.get("geometry_verdict") in NEUTRAL_NATIVE_GEOMETRY
+                         else "against"),
+            "agrees_with_mesh_admission": nv_prog.get("geometry_verdict") in NEUTRAL_NATIVE_GEOMETRY,
         }
+        if nv_prog.get("kernel_probe"):
+            # a forced-wrap probe is a measurement of a *verification copy*: it may disprove a row,
+            # never promote it.  The warrant stays mesh_only and the row records how it was probed.
+            block["kernel_probe"] = nv_prog.get("kernel_probe")
+            block["probe_transform"] = (nv_prog.get("transform") or {}).get("detail")
+            return "mesh_only", nv_prog.get("kernel_verdict") or "POLYSET_UNVERIFIED", block
         if nv_prog.get("geometry_verdict") == "VALID":
             return "kernel_native", nv_prog.get("kernel_verdict") or "KERNEL_OK", block
         return "mesh_only", nv_prog.get("kernel_verdict") or "POLYSET_UNVERIFIED", block
@@ -380,7 +393,7 @@ def main() -> None:
                 nv_prog = native_prog.get(uid)
                 warrant, kernel_verdict, native_kernel = geometry_warrant(comp, nv_prog, native_block)
                 warrants[warrant] += 1
-                if native_kernel is not None and not native_kernel["agrees_with_mesh_admission"]:
+                if native_kernel is not None and native_kernel.get("evidence") == "against":
                     disputes.append({"uid": uid, "id": rec.record_id, **native_kernel})
                 row.update({
                     "params": V.extract_params(rec.code),
@@ -537,6 +550,7 @@ def main() -> None:
         "native_divergent": len(divergent),
         "native_coverage": native_coverage,
         "geometry_warrant": dict(warrants),
+        "forced_kernel_probes": sum(1 for r in native_prog.values() if r.get("kernel_probe")),
         "geometry_disputes": {"n": len(disputes), "examples": disputes[:5],
                               "note": ("native kernel verdicts that contradict the mesh-only "
                                        "admission; the row stays included on the evidence it was "

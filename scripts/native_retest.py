@@ -63,6 +63,9 @@ sys.path.insert(0, str(REPO / "scripts" / "v2"))
 import mesh_verdict as MV  # noqa: E402
 
 SCRATCH = REPO / "build" / "native"
+# Where published versions live.  Overridable so the ingest path can be tested without writing into
+# the real data/ directory; the default is the repository's own data/.
+DATA_ROOT = Path(os.environ.get("V2_DATA_ROOT", str(REPO / "data")))
 DEFAULT_OUT = SCRATCH / "native_results.jsonl"          # torx (pending rows, keyed by record id)
 DEFAULT_PROGRAM_OUT = SCRATCH / "program_results.jsonl"  # any other program sweep (keyed by uid)
 DEFAULT_PENDING = REPO / "data" / "v2.0.0" / "pending_native.jsonl"
@@ -288,19 +291,51 @@ def external_paths(text: str, limit: int = 5) -> list[str]:
 
 
 # ----------------------------------------------------------------------------------- render ---
+KERNEL_PROBE = "forced_kernel_wrap"
+
+
+def wrap_for_kernel(code: str) -> str:
+    """A *verification copy* that forces the geometry kernel to evaluate the model.
+
+    A model whose top-level object is a raw PolySet (BOSL2 VNF output, `polyhedron()`, an
+    `import()`) never reaches CGAL or Manifold, so OpenSCAD prints a vertex/facet census and no
+    topology verdict -- natively as well as under WASM.  `render()` forces evaluation and yields a
+    real kernel verdict.
+
+    This is NOT the dataset's program.  The wrapped source is hashed separately, the row carries
+    `kernel_probe: "forced_kernel_wrap"`, and `build.py` will only ever use such a verdict as
+    evidence *against* a row (a probe that says the solid is invalid or open), never to upgrade its
+    warrant from `mesh_only` to `kernel_native`.  The dataset code stays byte-identical.
+    """
+    return ("/* verification copy -- forces kernel evaluation; NOT the dataset program */\n"
+            "render() {\n" + code + "\n}\n")
+
+
 def safe_name(record_id: str) -> str:
     """Windows-safe file stem: a record id like `main:0009` must not become an NTFS stream."""
     return re.sub(r"[^A-Za-z0-9._-]+", "_", record_id)
 
 
 def run_row(row: dict, openscad: Path, tc: dict, backend: str, timeout: int, keep_stl: bool,
-            isolation: dict) -> dict:
+            isolation: dict, force_kernel: bool = False) -> dict:
     rid = row["id"]
     src = SCRATCH / "src" / f"{safe_name(rid)}.scad"
     stl = SCRATCH / "stl" / f"{safe_name(rid)}.stl"
     src.parent.mkdir(parents=True, exist_ok=True)
     stl.parent.mkdir(parents=True, exist_ok=True)
-    src.write_text(row["code"], encoding="utf-8")
+    code = row["code"]
+    probe = None
+    if force_kernel and not row.get("kernel_probe"):
+        import hashlib
+
+        code = wrap_for_kernel(code)
+        probe = {"kernel_probe": KERNEL_PROBE,
+                 "program_sha256": hashlib.sha256(row["code"].encode("utf-8")).hexdigest(),
+                 "transform": {"op": "render_wrapper",
+                               "detail": "verification copy: original program wrapped in render() to "
+                                         "force kernel evaluation; the dataset program is unchanged"},
+                 "note": "admissible only as evidence against a row, never as an upgrade of its warrant"}
+    src.write_text(code, encoding="utf-8")
     if stl.exists():
         stl.unlink()
 
@@ -348,6 +383,8 @@ def run_row(row: dict, openscad: Path, tc: dict, backend: str, timeout: int, kee
 
     rec = {
         "id": rid,
+        **({"kernel_probe": probe["kernel_probe"], "program_sha256": probe["program_sha256"],
+            "transform": probe["transform"], "probe_note": probe["note"]} if probe else {}),
         "id_kind": row.get("id_kind", "record"),
         "record_ids": row.get("record_ids") or [],
         "verdict": verdict,
@@ -437,6 +474,7 @@ def summarise(results_path: Path, expected: list[dict]) -> dict:
         "geometry": _hist(rows, "geometry_verdict"),
         "mesh": _hist(rows, "mesh_verdict"),
         "welded_seam": sum(1 for r in rows if r.get("mesh_verdict") == "WELDED_SEAM"),
+        "forced_kernel_probes": sum(1 for r in rows if r.get("kernel_probe")),
         "admissible": sum(1 for r in rows if r.get("verdict") == "COMPILED" and _is_pass(r)),
         "wall_ms": {"min": walls[0] if walls else None, "median": walls[len(walls) // 2] if walls else None,
                     "max": walls[-1] if walls else None, "total": sum(walls)},
@@ -472,7 +510,7 @@ def ingest(out: Path, version: str, expected: list[dict], allow_partial: bool) -
         raise SystemExit(
             "refusing to ingest: the sweep has problems (above).  A partial sweep must not become "
             "a dataset version -- finish the run, or pass --allow-partial if you really mean it.")
-    target_dir = REPO / "data" / f"v{version}"
+    target_dir = DATA_ROOT / f"v{version}"
     if (target_dir / "manifest.sha256").exists():
         raise SystemExit(f"data/v{version}/ is frozen (manifest.sha256 exists): bump the version "
                          f"instead of writing verdicts into it")
@@ -483,12 +521,28 @@ def ingest(out: Path, version: str, expected: list[dict], allow_partial: bool) -
         for r in load_jsonl(target):
             merged[r.get("id")] = r
     before = len(merged)
-    for r in load_jsonl(out):
+    incoming = load_jsonl(out)
+    for r in incoming:
         merged[r.get("id")] = r
+    if not merged:
+        raise SystemExit(f"ingest produced no rows: {out} is empty -- nothing was published")
     target.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in merged.values()),
                       encoding="utf-8")
-    print(f"ingested -> {target.relative_to(REPO)}  ({report['rows']} rows this sweep, "
-          f"{before} previously, {len(merged)} total)")
+
+    # read the destination back: a silent no-op here costs a whole version, so verify, don't assume
+    back = load_jsonl(target)
+    if len(back) != len(merged):
+        raise SystemExit(f"ingest verification failed: wrote {len(merged)} rows, read back {len(back)}")
+    kinds = {}
+    for r in back:
+        kinds[r.get("id_kind", "record")] = kinds.get(r.get("id_kind", "record"), 0) + 1
+    try:
+        shown = target.relative_to(REPO)
+    except ValueError:            # tests point DATA_ROOT elsewhere
+        shown = target
+    print(f"ingested -> {shown}  ({len(incoming)} rows this sweep, "
+          f"{before} previously, {len(back)} total; {kinds})")
+
     return target
 
 
@@ -531,6 +585,9 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true", default=True, help="skip ids already in --out")
     ap.add_argument("--fresh", action="store_true", help="ignore existing --out (do not resume)")
     ap.add_argument("--keep-stl", action="store_true")
+    ap.add_argument("--force-kernel-wrap", action="store_true",
+                    help="render a verification copy wrapped in render() so a PolySet model yields a "
+                         "real kernel verdict; tagged, and only ever usable as evidence against a row")
     ap.add_argument("--allow-user-libraries", action="store_true",
                     help="continue even though a user library directory is on the search path")
     ap.add_argument("--summarise", metavar="RESULTS",
@@ -577,6 +634,14 @@ def main() -> None:
                          indent=1))
         sys.exit(0 if not report["problems"] else 1)
 
+    # --ingest on its own is a *publish* step: it must run whether or not anything is left to
+    # render, and it must not need OpenSCAD.  (It used to sit after the `nothing to do` return,
+    # so a finished sweep could never be published -- the results simply never reached data/.)
+    if args.ingest and out.exists() and not args.fresh \
+            and not (args.smoke or args.only or args.limit):
+        ingest(out, args.ingest, expected, args.allow_partial)
+        return
+
     done: set[str] = set()
     if args.resume and not args.fresh and out.exists():
         for row in load_jsonl(out):
@@ -618,7 +683,7 @@ def main() -> None:
     with open(out, mode, encoding="utf-8") as fh:
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
             futs = {ex.submit(run_row, r, openscad, tc, args.backend, args.timeout, args.keep_stl,
-                              isolation): r["id"] for r in todo}
+                              isolation, args.force_kernel_wrap): r["id"] for r in todo}
             for i, fut in enumerate(as_completed(futs), 1):
                 rec = fut.result()
                 results.append(rec)

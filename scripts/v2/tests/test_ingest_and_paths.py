@@ -1,0 +1,220 @@
+"""regressions for the two bugs the owner's Windows run exposed.
+
+BUG 1  `native-ingest` published nothing.  `--ingest` sat behind the resume check, so a *finished*
+       sweep hit `nothing to do ... already have a verdict` and returned before publishing; the
+       version then had zero native verdicts and v2.0.1 was v2.0.0 under a new name.
+
+BUG 2  G1 failed on Windows because provenance carried backslashes:
+       `versions\\Current\\V.1.5.0\\data\\dataset-shuffled.json` fails the schema's
+       `^versions/.*\\.json$`.  Paths are now normalised at write time, which is a no-op on POSIX and
+       therefore cannot change a byte of v2.0.0.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(REPO / "scripts" / "v2"))
+
+import native_retest as N  # noqa: E402
+import v2_lib as V  # noqa: E402
+
+STUB = REPO / "scripts" / "v2" / "tests" / "stub_openscad.py"
+PY = sys.executable
+
+
+def make_stub(tmp: Path) -> Path:
+    p = tmp / "openscad"
+    p.write_text(f'#!/bin/sh\nexec "{PY}" "{STUB}" "$@"\n', encoding="utf-8")
+    p.chmod(0o755)
+    return p
+
+
+class TestIngestPublishesFinishedSweeps(unittest.TestCase):
+    """The exact scenario: sweep finished, every row has a verdict, then ingest."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="ingest-"))
+        self.stub = make_stub(self.tmp)
+        self.data_root = self.tmp / "data"
+        self.data_root.mkdir()
+        self.out = self.tmp / "native_results.jsonl"
+        self.pending = self.tmp / "pending.jsonl"
+        self.pending.write_text(
+            "".join(json.dumps({"id": f"main:{i:04d}", "code": "cube(10);"}) + "\n" for i in range(3)),
+            encoding="utf-8")
+
+    def run_runner(self, *args: str, env_extra=None):
+        env = dict(os.environ, V2_DATA_ROOT=str(self.data_root), **(env_extra or {}))
+        return subprocess.run([PY, str(REPO / "scripts" / "native_retest.py"),
+                               "--openscad", str(self.stub), "--pending", str(self.pending),
+                               "--out", str(self.out), *args],
+                              capture_output=True, text=True, timeout=180, env=env)
+
+    def test_ingest_runs_even_when_every_row_already_has_a_verdict(self):
+        p = self.run_runner("--jobs", "3")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertTrue(self.out.exists())
+        # the state that used to stop the publish: a second run renders nothing
+        quiet = self.run_runner()
+        self.assertIn("nothing to do", quiet.stdout)
+
+        # second invocation: nothing left to render -- and that must NOT stop the publish
+        p2 = self.run_runner("--ingest", "2.0.1")
+        self.assertEqual(p2.returncode, 0, p2.stdout + p2.stderr)
+        self.assertIn("ingested ->", p2.stdout)
+        target = self.data_root / "v2.0.1" / "native_results.jsonl"
+        self.assertTrue(target.exists(), "ingest must create the destination file")
+        self.assertEqual(len(target.read_text(encoding="utf-8").strip().splitlines()), 3)
+
+    def test_published_rows_are_visible_to_build(self):
+        self.run_runner("--jobs", "3")
+        self.assertEqual(self.run_runner("--ingest", "2.0.1").returncode, 0)
+        import build
+
+        old_data, old_pub = V.DATA, V.PUBLISHED
+        try:
+            V.DATA = V.PUBLISHED = self.data_root / "v2.0.1"
+            index = build.native_index()
+            self.assertEqual(len(index), 3, "build.py must see the ingested verdicts")
+            self.assertEqual(set(index), {"main:0000", "main:0001", "main:0002"})
+        finally:
+            V.DATA, V.PUBLISHED = old_data, old_pub
+
+    def test_ingest_merges_sweeps_instead_of_overwriting(self):
+        self.run_runner("--jobs", "3")
+        self.assertEqual(self.run_runner("--ingest", "2.0.1").returncode, 0)
+        # a second, disjoint sweep (programs keyed by uid) must be merged, not replace the first.
+        # Real uids from the corpus, so the code lookup resolves (a made-up uid has no program).
+        progs = self.tmp / "programs.jsonl"
+        progs.write_text("".join(json.dumps({"uid": u}) + "\n" for u in N.polyset_uids()[:2]),
+                         encoding="utf-8")
+        env = dict(os.environ, V2_DATA_ROOT=str(self.data_root))
+        p = subprocess.run([PY, str(REPO / "scripts" / "native_retest.py"), "--openscad", str(self.stub),
+                            "--programs", str(progs), "--out", str(self.tmp / "program_results.jsonl"),
+                            "--jobs", "2"], capture_output=True, text=True, timeout=180, env=env)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        p2 = subprocess.run([PY, str(REPO / "scripts" / "native_retest.py"), "--ingest", "2.0.1",
+                             "--out", str(self.tmp / "program_results.jsonl"),
+                             "--programs", str(progs)],
+                            capture_output=True, text=True, timeout=180, env=env)
+        self.assertEqual(p2.returncode, 0, p2.stdout + p2.stderr)
+        rows = [json.loads(l) for l in (self.data_root / "v2.0.1" / "native_results.jsonl")
+                .read_text(encoding="utf-8").strip().splitlines()]
+        self.assertEqual(len(rows), 5, "3 record rows + 2 program rows, merged by id")
+        kinds = {r.get("id_kind") for r in rows}
+        self.assertEqual(kinds, {"record", "uid"})
+
+
+class TestWarrantAndForcedProbe(unittest.TestCase):
+    """What the PolySet finding means for a row's label, and what a forced-wrap probe may do."""
+
+    def comp(self, tail: str) -> dict:
+        return {"stderr_tail": tail, "status": "COMPILED"}
+
+    MANIFOLD = "Top level object is a 3D object (manifold):\n   Status:     NoError\n"
+    POLYSET = "Top level object is a 3D object (PolySet):\n   Convex:       no\n   Triangles:    4120\n"
+
+    def native(self, geometry: str, **over) -> dict:
+        row = {"id": "0018f3c18203c3ba", "verdict": "COMPILED", "geometry_verdict": geometry,
+               "kernel_verdict": "POLYSET_UNVERIFIED" if geometry == "POLYSET_UNVERIFIED" else "KERNEL_OK",
+               "mesh_verdict": "CLOSED", "open_edges": 0, "nonmanifold_edges": 2,
+               "openscad_version": "OpenSCAD version 2026.12.12", "openscad_build": "native-x",
+               "openscad_build_sha256": "2507d65c", "bosl2_commit": V.BOSL2_COMMIT, "backend": "Manifold"}
+        row.update(over)
+        return row
+
+    def test_wasm_kernel_verdict_is_the_strongest_warrant(self):
+        import build
+
+        warrant, kv, block = build.geometry_warrant(self.comp(self.MANIFOLD), None)
+        self.assertEqual(warrant, "kernel")
+        self.assertIsNone(block)
+
+    def test_native_verdict_upgrades_a_polyset_program(self):
+        import build
+
+        warrant, kv, block = build.geometry_warrant(self.comp(self.POLYSET), self.native("VALID"))
+        self.assertEqual(warrant, "kernel_native")
+        self.assertEqual(block["evidence"], "neutral")
+
+    def test_still_polyset_is_mesh_only_and_not_a_dispute(self):
+        """All 1,163 native re-renders came back POLYSET_UNVERIFIED: that is not evidence against."""
+        import build
+
+        warrant, kv, block = build.geometry_warrant(self.comp(self.POLYSET),
+                                                    self.native("POLYSET_UNVERIFIED"))
+        self.assertEqual(warrant, "mesh_only")
+        self.assertEqual(kv, "POLYSET_UNVERIFIED")
+        self.assertEqual(block["evidence"], "neutral")
+        self.assertTrue(block["agrees_with_mesh_admission"])
+
+    def test_a_negative_verdict_is_a_dispute(self):
+        import build
+
+        _w, _kv, block = build.geometry_warrant(self.comp(self.POLYSET), self.native("POLYSET_OPEN"))
+        self.assertEqual(block["evidence"], "against")
+
+    def test_forced_probe_never_upgrades_a_warrant(self):
+        import build
+
+        probe = self.native("VALID", kernel_probe="forced_kernel_wrap",
+                            transform={"op": "render_wrapper", "detail": "render() wrapper"})
+        warrant, _kv, block = build.geometry_warrant(self.comp(self.POLYSET), probe)
+        self.assertEqual(warrant, "mesh_only", "a probe measures a verification copy, not the program")
+        self.assertEqual(block["kernel_probe"], "forced_kernel_wrap")
+        self.assertIn("render()", block["probe_transform"])
+
+    def test_forced_probe_can_disprove_a_row(self):
+        import build
+
+        probe = self.native("MESH_KERNEL_DISAGREE", kernel_probe="forced_kernel_wrap",
+                            transform={"op": "render_wrapper", "detail": "x"})
+        _w, _kv, block = build.geometry_warrant(self.comp(self.POLYSET), probe)
+        self.assertEqual(block["evidence"], "against")
+
+
+class TestPosixPaths(unittest.TestCase):
+    def test_windows_separators_are_normalised(self):
+        from pathlib import PureWindowsPath
+
+        raw = PureWindowsPath("versions\\Current\\V.1.5.0\\data\\dataset-shuffled.json")
+        self.assertIn("\\", str(raw))
+        self.assertEqual(V.posix(raw), "versions/Current/V.1.5.0/data/dataset-shuffled.json")
+
+    def test_schema_pattern_accepts_the_normalised_form_only(self):
+        import re
+
+        schema = json.loads((REPO / "data" / "v2.0.0" / "schema.json").read_text(encoding="utf-8"))
+        pattern = re.compile(schema["properties"]["provenance"]["properties"]["source_file"]["pattern"])
+        self.assertTrue(pattern.match("versions/Current/V.1.5.0/data/dataset.json"))
+        self.assertFalse(pattern.match("versions\\Current\\V.1.5.0\\data\\dataset.json"))
+
+    def test_provenance_is_posix_and_hash_stable(self):
+        from pathlib import PureWindowsPath
+
+        class Rec:
+            source = "main"
+            record_id = "main:0000"
+            prompt = "make a cube"
+            code = "cube(10);"
+
+        src = V.SOURCES["main"]
+        prov = V.provenance(Rec(), 0)
+        self.assertTrue(prov["source_file"].endswith(".json"))
+        self.assertNotIn("\\", prov["source_file"])
+        self.assertEqual(prov["source_file"], V.posix(src.relative_to(V.REPO)))
+        # idempotent: normalising an already-posix path changes nothing
+        self.assertEqual(V.posix(prov["source_file"]), prov["source_file"])
+        self.assertEqual(V.posix(PureWindowsPath(prov["source_file"])), prov["source_file"])
+
+
+if __name__ == "__main__":
+    unittest.main()

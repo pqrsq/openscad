@@ -173,6 +173,17 @@ def cache_file(name: str) -> Path:
     return p
 
 
+def posix(path) -> str:
+    """Repository-relative path with '/' separators, on every OS.
+
+    Dataset artefacts must be byte-identical whether they were built on Linux or on Windows: a
+    provenance field written as `versions\\Current\\x.json` fails the schema's
+    `^versions/.*\\.json$` pattern, and it would make two builds of the same corpus differ.  On POSIX
+    this is a no-op, so a rebuild here reproduces the published bytes exactly.
+    """
+    return str(path).replace("\\", "/")
+
+
 def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -251,7 +262,7 @@ def extract_params(code: str) -> dict:
 def provenance(rec, index: int, transforms: list | None = None) -> dict:
     src = SOURCES[rec.source]
     return {
-        "source_file": str(src.relative_to(REPO)),
+        "source_file": posix(src.relative_to(REPO)),
         "source_index": index,
         "source_record_id": rec.record_id,
         "source_sha256": sha256(rec.prompt + "\x00" + rec.code),

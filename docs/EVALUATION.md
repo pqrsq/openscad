@@ -127,7 +127,15 @@ Scale of the issue in v2.0.0, measured over the 2,295 compiled programs
 | **total** | **2,295** | | |
 
 So roughly half the corpus was admitted with mesh-only evidence: **1,883 rows rest on a kernel
-verdict, 1,636 on STL closure alone** (G3 reports this as `warrant`).  In v2.0.1 every included row
+verdict, 1,636 on STL closure alone** (G3 reports this as `warrant`).  **This is not closable by
+re-rendering.**  A native sweep of all 1,163 PolySet programs returned `POLYSET_UNVERIFIED` for every
+one of them: they are direct polyhedra (BOSL2 VNF output), and OpenSCAD does not invoke CGAL or
+Manifold for them on any toolchain.  The only way to a kernel verdict is to force the kernel path
+(`render()`) around a *verification copy* — which measures a transformed program, so
+`scripts/native_retest.py --force-kernel-wrap` tags such rows (`kernel_probe: "forced_kernel_wrap"`)
+and `build.py` accepts them **only as evidence against a row**: they can demote or escalate, never
+upgrade `mesh_only` to `kernel_native`.  Extra evidence may remove a row from the corpus; it cannot
+improve the label of a row it did not measure.  In v2.0.1 every included row
 carries the label explicitly (`validation.geometry_warrant`: `kernel` / `kernel_native` / `mesh_only`),
 a program that stays PolySet even natively is recorded as `POLYSET_UNVERIFIED` with the native verdict
 attached, and `build_summary.geometry_disputes` counts any native verdict that contradicts the
@@ -205,6 +213,8 @@ make native-smoke      # one torx row on a *native* OpenSCAD (owner machine); se
 make native            # the full 236-row native sweep -> build/native/native_results.jsonl
 python scripts/native_retest.py --summarise build/native/native_results.jsonl   # coverage report
 python scripts/native_retest.py --poly-set-gap --jobs 4 --openscad <native binary>  # the 1,163
+python scripts/native_retest.py --poly-set-gap --force-kernel-wrap --jobs 4 --openscad <native binary>
+                                                                                  # optional probe: evidence against only
 python scripts/tasks.py v2 --version 2.0.1 --accept-native                      # no make needed
 ```
 

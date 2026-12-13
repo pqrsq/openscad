@@ -1,5 +1,74 @@
 # Dataset changelog
 
+## v2.0.1 blocker round — 2026-12-12. Two bugs fixed, one claim withdrawn. Still no data change.
+
+The owner's local build of v2.0.1 failed, and both failures were mine. Nothing was committed on their
+machine; `data/v2.0.0` is untouched and v2.0.1 still does not exist.
+
+### BUG 1 — `native-ingest` published nothing (fixed)
+
+`--ingest` sat *after* the resume check, so a finished sweep took this path:
+
+```
+nothing to do: 236 selected, 236 already have a verdict in native_results.jsonl   -> return
+```
+
+and returned before publishing. `build.py` then correctly reported `native_coverage: pending_rows
+236, native_verdicts 0, covered 0` — so v2.0.1 was v2.0.0 under a new name, with torx still
+`PENDING_NATIVE` and G10 SKIP. Ingest is now a pure publish/merge step that runs before the resume
+logic, never needs OpenSCAD, **reads the destination back** and fails loudly if it is empty or the
+row count does not match what was written. `V2_DATA_ROOT` allows the path to be tested without
+touching `data/`. Regression test: `scripts/v2/tests/test_ingest_and_paths.py` runs the exact
+scenario (sweep finished → second invocation has nothing to render → `--ingest`) and asserts the
+destination file exists with 3 rows, that `build.native_index()` sees them, and that a second,
+disjoint sweep merges to 5 rows instead of overwriting.
+
+### BUG 2 — G1 failed on Windows: provenance used backslashes (fixed)
+
+The schema pins `provenance.source_file` to `^versions/.*\.json$`. On Windows,
+`str(path.relative_to(REPO))` yields `versions\Current\V.1.5.0\data\dataset-shuffled.json`, so G1
+rejected every row. Paths are now normalised to `/` at write time (`v2_lib.posix()`), which is a
+**no-op on POSIX** — that is why `make v2-reproduce` still reports `PASS (9 files)` and v2.0.0's bytes
+are unchanged. Tests cover the Windows input (`PureWindowsPath`), the schema pattern accepting only the
+normalised form, and idempotence.
+
+### FINDING — the PolySet gap is not closable by re-rendering. Claim withdrawn.
+
+Sweep B re-rendered all 1,163 PolySet programs natively: **every one still printed a `PolySet`
+census, kernel `POLYSET_UNVERIFIED`, mesh `CLOSED`, admissible 0/1,163.** These are direct polyhedra
+(BOSL2 VNF output); OpenSCAD never invokes CGAL or Manifold for them, on any toolchain. So the earlier
+sentence "closing the gap is a measurement, not a rewrite" was wrong, and it is withdrawn here:
+
+> **~1,636 of 3,519 rows (46.5 %) rest on the two-sided mesh criterion (`open_edges == 0` + kernel
+> verdict where one exists), not on a kernel verdict. That is the honest state of v2.0.1 and it is
+> not going to change by running the sweep again.**
+
+`mesh_only` rows are labelled as such, counted separately in G3 and `build_summary.geometry_warrant`,
+and never described as kernel-verified. A native `POLYSET_UNVERIFIED` is **neutral** — it is exactly
+what the WASM render already said — so it raises no dispute (the previous code would have logged
+1,163 false disputes; fixed, and covered by a test).
+
+### Is a forced-wrap probe admissible G3 evidence? Only against a row, never for it.
+
+The way to get a kernel verdict for these programs is to force the kernel path — `render()` (or a
+no-op intersection with an oversized cube) around a **verification copy**, because the dataset code
+must stay byte-identical. Implemented as `--force-kernel-wrap`, which tags every row
+`kernel_probe: "forced_kernel_wrap"`, keeps `program_sha256` of the original and records the
+transform.
+
+Rule, enforced in `build.py`:
+
+* a forced-wrap verdict **may disprove** a row — kernel invalid, mesh open, or kernel/mesh disagree
+  → `evidence: "against"`, recorded in `build_summary.geometry_disputes`, escalated to the owner;
+* it **may never promote** a row: the warrant stays `mesh_only`, because the verdict describes a
+  transformed program, not the one in the dataset. Additional evidence can remove a row from the
+  corpus; it cannot upgrade the label of the row it did not measure.
+
+Closing the gap *legitimately* would mean changing the dataset's programs (emitting `render()`), which
+is a code transform with provenance and prompt-sync consequences — a separate, explicit decision for a
+future version, not a measurement tweak and not something to slip into v2.0.1.
+
+
 ## PolySet sweep + Windows entry points — 2026-12-12 (tooling; still no data change)
 
 The torx sweep settled that `WASM_CRASH` was environmental. The second measurement gap from
