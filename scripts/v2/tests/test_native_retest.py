@@ -162,6 +162,58 @@ class TestNativeRetest(unittest.TestCase):
         _p, rows = self.run_runner([row("main:0009")], "--smoke")
         self.assertFalse(rows[0]["isolation"]["user_library_leak"])
 
+    # ------------------------------------------------------------------------- summarise/ingest
+    def test_summarise_reports_a_complete_sweep(self):
+        _p, rows = self.run_runner([row("main:0009"), row("main:0054")], "--jobs", "2")
+        self.assertEqual(len(rows), 2)
+        out = self.tmp / "native_results.jsonl"
+        p = subprocess.run([PY, str(RUNNER), "--summarise", str(out),
+                            "--pending", str(self.tmp / "pending.jsonl")],
+                           capture_output=True, text=True, timeout=120)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        summary = json.loads((out.with_suffix(".summary.json")).read_text(encoding="utf-8"))
+        self.assertTrue(summary["complete"])
+        self.assertEqual((summary["rows"], summary["pending_rows"], summary["covered"]), (2, 2, 2))
+        self.assertEqual(summary["problems"], [])
+        self.assertEqual(summary["geometry"], {"VALID": 2})
+        self.assertEqual(summary["toolchain"]["bosl2_version"], "2.0.791")
+
+    def test_summarise_catches_a_partial_sweep(self):
+        """235 of 236 must not look like a finished job -- that is the owner-run failure mode."""
+        self.run_runner([row("main:0009")], "--jobs", "1")
+        out = self.tmp / "native_results.jsonl"
+        pending = self.write_pending([row("main:0009"), row("main:0054")])
+        p = subprocess.run([PY, str(RUNNER), "--summarise", str(out), "--pending", str(pending)],
+                           capture_output=True, text=True, timeout=120)
+        self.assertEqual(p.returncode, 1)
+        summary = json.loads(out.with_suffix(".summary.json").read_text(encoding="utf-8"))
+        self.assertFalse(summary["complete"])
+        self.assertEqual(summary["missing_ids"], ["main:0054"])
+        self.assertTrue(any("no verdict" in prob for prob in summary["problems"]))
+
+    def test_ingest_refuses_a_partial_sweep(self):
+        self.run_runner([row("main:0009")], "--jobs", "1")
+        out = self.tmp / "native_results.jsonl"
+        pending = self.write_pending([row("main:0009"), row("main:0054")])
+        p = subprocess.run([PY, str(RUNNER), "--ingest", "2.0.1", "--out", str(out),
+                            "--pending", str(pending)],
+                           capture_output=True, text=True, timeout=120)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("refusing to ingest", (p.stdout + p.stderr))
+        self.assertFalse((REPO / "data/v2.0.1/native_results.jsonl").exists())
+
+    def test_mesh_histogram_keeps_welded_seams_visible(self):
+        """PASS hides the welded case; the summary must not."""
+        self.run_runner([row("main:0009"), row("main:0064", "POLYSET_ME")], "--jobs", "2")
+        out = self.tmp / "native_results.jsonl"
+        p = subprocess.run([PY, str(RUNNER), "--summarise", str(out),
+                            "--pending", str(self.tmp / "pending.jsonl")],
+                           capture_output=True, text=True, timeout=120)
+        summary = json.loads(out.with_suffix(".summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["mesh"], {"CLOSED": 1, "WATERTIGHT": 1})
+        self.assertEqual(summary["geometry"], {"POLYSET_UNVERIFIED": 1, "VALID": 1})
+        self.assertEqual(p.returncode, 0)
+
     # ------------------------------------------------------------------------------- resume
     def test_resume_skips_finished_rows(self):
         _p1, rows1 = self.run_runner([row("main:0009"), row("main:0054")], "--jobs", "2")

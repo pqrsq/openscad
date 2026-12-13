@@ -134,6 +134,48 @@ def param_checks(row: dict) -> list[dict]:
     return checks
 
 
+def native_coverage(data_dir: Path, pending_rows: list[dict]) -> dict:
+    """Gate G10: every pending row must have a native verdict, pinned like everything else.
+
+    A sweep that covers 235 of 236 rows is not a finished sweep: the uncovered row would fall back
+    to `PENDING_NATIVE` and look ordinary.  When no native verdicts exist at all (v2.0.0) the gate
+    is SKIP, not PASS-if-vacuous, so the state is visible in `gates.json`.
+    """
+    path = data_dir / "native_results.jsonl"
+    if not path.exists():
+        path = V.cache_file("native_results.jsonl")
+    rows = V.load_jsonl(path) if path.exists() else []
+    pending_ids = {r["id"] for r in pending_rows}
+    if not rows:
+        return {"status": "SKIP", "pending_rows": len(pending_ids), "native_verdicts": 0,
+                "note": "no native verdicts in this version; torx rows stay PENDING_NATIVE"}
+    got = [r.get("id") for r in rows]
+    missing = sorted(pending_ids - set(got))
+    dupes = sorted({i for i in got if got.count(i) > 1})
+    bad_pin = [r.get("id") for r in rows if r.get("bosl2_commit") != V.BOSL2_COMMIT]
+    unpinned = [r.get("id") for r in rows
+                if not all(r.get(k) for k in ("openscad_version", "openscad_build", "backend"))]
+    no_geo = [r.get("id") for r in rows
+              if r.get("verdict") == "COMPILED"
+              and not (r.get("bbox_extents") and (r.get("volume_mm3") or 0) > 0)]
+    problems = [p for p in (
+        f"{len(missing)} pending rows have no native verdict: {missing[:8]}" if missing else "",
+        f"{len(dupes)} duplicated ids: {dupes[:8]}" if dupes else "",
+        f"{len(bad_pin)} rows carry a different BOSL2 pin" if bad_pin else "",
+        f"{len(unpinned)} rows lack toolchain identity" if unpinned else "",
+        f"{len(no_geo)} compiled rows carry no measured geometry" if no_geo else "",
+    ) if p]
+    return {"status": "PASS" if not problems else "FAIL",
+            "pending_rows": len(pending_ids), "native_verdicts": len(rows),
+            "covered": len(pending_ids & set(got)), "missing": missing[:10],
+            "verdicts": dict(Counter(r.get("verdict") for r in rows)),
+            "geometry": dict(Counter(str(r.get("geometry_verdict")) for r in rows)),
+            "mesh": dict(Counter(str(r.get("mesh_verdict")) for r in rows)),
+            "toolchain": {k: rows[0].get(k) for k in ("openscad_version", "openscad_build_sha256",
+                                                      "bosl2_commit", "backend")},
+            "problems": problems}
+
+
 def main() -> None:
     V.guard_frozen()
     import jsonschema
@@ -302,10 +344,14 @@ def main() -> None:
         "checks": "source_file exists, index in range, prompt+code byte-equal to the source row, sha256 matches",
     }
 
+    gates["G10_native_coverage"] = native_coverage(DATA, pending)
+
     summary = {
         "version": V.VERSION,
         "gate_status": {k: v["status"] for k, v in gates.items()},
-        "all_pass": all(v["status"] == "PASS" for v in gates.values()),
+        # SKIP is a deliberate state (e.g. G10 when a version has no native verdicts yet), not a
+        # failure; silently treating it as either would hide the difference.
+        "all_pass": all(v["status"] in ("PASS", "SKIP") for v in gates.values()),
         "counts": {"included": len(rows), "quarantine": len(quarantine), "pending_native": len(pending),
                    "sources_in": sum(sum(v.values()) for v in build_summary["sources"].values())},
         "gates": gates,

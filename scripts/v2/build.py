@@ -356,6 +356,21 @@ def main() -> None:
     V.write_jsonl(DATA / "quarantine.jsonl", quarantine)
     V.write_jsonl(DATA / "pending_native.jsonl", pending)
     V.write_jsonl(DATA / "native_divergent.jsonl", divergent)
+
+    # Coverage of the native sweep, so a partial run is visible in the build summary instead of
+    # looking like ordinary pending rows.  v2.0.0 has no native verdicts at all -> zeros.
+    pending_ids = {r["id"] for r in pending}
+    covered = pending_ids & set(native)
+    native_coverage = {
+        "pending_rows": len(pending_ids),
+        "native_verdicts": len(native),
+        "covered": len(covered),
+        "missing": sorted(pending_ids - set(native))[:20],
+        "accept_native": V.ACCEPT_NATIVE,
+        "note": ("every pending row has a native verdict" if not (pending_ids - set(native)) and native
+                 else "no native verdicts in this version" if not native else
+                 "INCOMPLETE: some pending rows have no native verdict"),
+    }
     V.write_jsonl(DATA / "transform_log.jsonl", log)
 
     # ---- geometry triage (owner request: categorise before fixing) ------------------------
@@ -403,6 +418,7 @@ def main() -> None:
         "quarantine": len(quarantine),
         "pending_native": len(pending),
         "native_divergent": len(divergent),
+        "native_coverage": native_coverage,
         "quarantine_by_reason": dict(Counter(r["exclusion"]["reason"] for r in quarantine)),
         "pending_by_reason": dict(Counter(r["exclusion"]["reason"] for r in pending)),
         "divergent_by_reason": dict(Counter(r["exclusion"]["reason"] for r in divergent)),

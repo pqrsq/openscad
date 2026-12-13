@@ -309,6 +309,99 @@ def run_row(row: dict, openscad: Path, tc: dict, backend: str, timeout: int, kee
     return rec
 
 
+# -------------------------------------------------------------------------------- summarise ---
+def _hist(rows: list[dict], key: str) -> dict:
+    counts: dict[str, int] = {}
+    for r in rows:
+        v = r.get(key)
+        k = "None" if v is None else (v if isinstance(v, str) else json.dumps(v))
+        counts[k] = counts.get(k, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def summarise(results_path: Path, pending_path: Path) -> dict:
+    """Audit a finished sweep *before* it is allowed to become a dataset version.
+
+    A sweep that covers 235 of 236 rows must not silently become v2.0.1: the missing row would look
+    like a legitimate `PENDING_NATIVE` and nobody would notice.  So coverage, duplicates, the BOSL2
+    pin and the presence of measured geometry are checked here, and `--ingest` refuses to publish a
+    partial or unpinned sweep.
+    """
+    rows = load_jsonl(results_path)
+    pending = load_jsonl(pending_path)
+    want = [r["id"] for r in pending]
+    want_set = set(want)
+    got = [r.get("id") for r in rows]
+    dupes = sorted({rid for rid in got if got.count(rid) > 1})
+    missing = sorted(want_set - set(got))
+    extra = sorted(set(got) - want_set)
+    pin = bosl2_pin()
+    bad_pin = [r.get("id") for r in rows if pin["commit"] and r.get("bosl2_commit") != pin["commit"]]
+    unpinned = [r.get("id") for r in rows
+                if not all(r.get(k) for k in ("openscad_version", "openscad_build", "bosl2_commit", "backend"))]
+    no_geometry = [r.get("id") for r in rows
+                   if r.get("verdict") == "COMPILED" and not (r.get("bbox_extents") and r.get("volume_mm3"))]
+    covered = len(want_set & set(got))
+    walls = sorted(r.get("wall_ms") or 0 for r in rows)
+    report = {
+        "results": str(results_path),
+        "rows": len(rows),
+        "pending_rows": len(pending),
+        "covered": covered,
+        "complete": not missing and not dupes and not extra,
+        "missing_ids": missing,
+        "duplicate_ids": dupes or [],
+        "unexpected_ids": extra,
+        "bad_bosl2_pin": bad_pin,
+        "missing_toolchain_identity": unpinned,
+        "compiled_without_measured_geometry": no_geometry,
+        "verdicts": _hist(rows, "verdict"),
+        "kernel": _hist(rows, "kernel_verdict"),
+        "geometry": _hist(rows, "geometry_verdict"),
+        "mesh": _hist(rows, "mesh_verdict"),
+        "welded_seam": sum(1 for r in rows if r.get("mesh_verdict") == "WELDED_SEAM"),
+        "admissible": sum(1 for r in rows if r.get("verdict") == "COMPILED" and _is_pass(r)),
+        "wall_ms": {"min": walls[0] if walls else None, "median": walls[len(walls) // 2] if walls else None,
+                    "max": walls[-1] if walls else None, "total": sum(walls)},
+        "toolchain": {k: (rows[0].get(k) if rows else None) for k in
+                      ("openscad_version", "openscad_build_sha256", "openscad_path", "bosl2_commit",
+                       "bosl2_version", "backend", "flags")},
+        "isolation": (rows[0].get("isolation") if rows else None),
+        "host": (rows[0].get("host") if rows else None),
+    }
+    report["problems"] = [p for p in (
+        f"{len(missing)} pending rows have no verdict: {missing[:8]}" if missing else "",
+        f"{len(dupes)} ids appear more than once: {dupes[:8]}" if dupes else "",
+        f"{len(extra)} ids are not in the pending list: {extra[:8]}" if extra else "",
+        f"{len(bad_pin)} rows carry a different BOSL2 pin than the vendored one" if bad_pin else "",
+        f"{len(unpinned)} rows lack toolchain identity (build.py would ignore them)" if unpinned else "",
+        f"{len(no_geometry)} rows compiled without measured geometry (unadmittable)" if no_geometry else "",
+    ) if p]
+    for r in report["problems"]:
+        print(f"PROBLEM: {r}", file=sys.stderr)
+    return report
+
+
+def ingest(out: Path, version: str, pending_path: Path, allow_partial: bool) -> Path:
+    """Publish a finished sweep into a new version directory.  The only door into data/."""
+    report = summarise(out, pending_path)
+    print(json.dumps({k: report[k] for k in ("rows", "pending_rows", "covered", "complete",
+                                             "verdicts", "geometry", "mesh", "admissible")}, indent=1))
+    if report["problems"] and not allow_partial:
+        raise SystemExit(
+            "refusing to ingest: the sweep has problems (above).  A partial sweep must not become "
+            "a dataset version -- finish the run, or pass --allow-partial if you really mean it.")
+    target_dir = REPO / "data" / f"v{version}"
+    if (target_dir / "manifest.sha256").exists():
+        raise SystemExit(f"data/v{version}/ is frozen (manifest.sha256 exists): bump the version "
+                         f"instead of writing verdicts into it")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / "native_results.jsonl"
+    shutil.copyfile(out, target)          # the audit summary stays in build/native/, not in data/
+    print(f"ingested -> {target.relative_to(REPO)}  ({report['rows']} rows)")
+    return target
+
+
 # ------------------------------------------------------------------------------------- main ---
 def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -340,6 +433,11 @@ def main() -> None:
     ap.add_argument("--keep-stl", action="store_true")
     ap.add_argument("--allow-user-libraries", action="store_true",
                     help="continue even though a user library directory is on the search path")
+    ap.add_argument("--summarise", metavar="RESULTS",
+                    help="audit a finished sweep (coverage, pins, geometry) without rendering anything; "
+                         "exit code 1 if anything is missing")
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="with --ingest: publish a sweep that does not cover every pending row")
     ap.add_argument("--ingest", metavar="VERSION",
                     help="after the run, copy the results into data/v<VERSION>/native_results.jsonl "
                          "(refused when that version is frozen)")
@@ -362,6 +460,15 @@ def main() -> None:
     if args.smoke:
         pending = pending[:1]
 
+    if args.summarise:
+        report = summarise(Path(args.summarise), Path(args.pending))
+        Path(args.summarise).with_suffix(".summary.json").write_text(
+            json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({k: report[k] for k in ("rows", "pending_rows", "covered", "complete",
+                                                 "verdicts", "geometry", "mesh", "admissible", "problems")},
+                         indent=1))
+        sys.exit(0 if not report["problems"] else 1)
+
     done: set[str] = set()
     if args.resume and not args.fresh and out.exists():
         for row in load_jsonl(out):
@@ -370,6 +477,11 @@ def main() -> None:
     todo = [r for r in pending if r["id"] not in done]
     if not todo:
         print(f"nothing to do: {len(pending)} selected, {len(done)} already have a verdict in {out.name}")
+        return
+
+    if args.ingest and out.exists() and not args.fresh:
+        # --ingest alone publishes what is already on disk; it must not need OpenSCAD on PATH
+        ingest(out, args.ingest, Path(args.pending), args.allow_partial)
         return
 
     openscad = find_openscad(args.openscad)
@@ -405,34 +517,30 @@ def main() -> None:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 fh.flush()
                 flag = "PASS" if (rec["verdict"] == "COMPILED" and _is_pass(rec)) else "    "
+                geo = f"{rec['geometry_verdict']}/{rec['mesh_verdict']}" if rec["mesh_verdict"] else rec["geometry_verdict"]
                 print(f"  [{i}/{len(todo)}] {flag} {rec['id']:<14} {rec['verdict']:<13} "
-                      f"{str(rec['geometry_verdict']):<20} {rec['wall_ms']:>7} ms", flush=True)
+                      f"{str(geo):<30} {rec['wall_ms']:>7} ms", flush=True)
 
     passed = [r for r in results if r["verdict"] == "COMPILED" and _is_pass(r)]
-    counts: dict[str, int] = {}
-    for r in results:
-        counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
-    by_geo: dict[str, int] = {}
-    for r in results:
-        by_geo[str(r["geometry_verdict"])] = by_geo.get(str(r["geometry_verdict"]), 0) + 1
+    hist = {
+        "verdicts": _hist(results, "verdict"),
+        "kernel": _hist(results, "kernel_verdict"),
+        "geometry": _hist(results, "geometry_verdict"),
+        "mesh": _hist(results, "mesh_verdict"),
+    }
     print()
-    print(f"verdicts       : {counts}")
-    print(f"geometry       : {by_geo}")
+    for label, counts in hist.items():
+        print(f"{label + ':':<14} {counts}")
+    if hist["mesh"].get("WELDED_SEAM"):
+        print(f"               note: {hist['mesh']['WELDED_SEAM']} rows are closed but not 2-manifold "
+              f"(welded coincident vertices on export) -- admissible, kernel verdict governs")
     print(f"admissible     : {len(passed)}/{len(results)}  ({int(time.time() - t0)}s total)")
     print(f"results        : {out}")
     print("next           : build.py consumes this via data/v<VER>/native_results.jsonl; publish with "
           f"--ingest <version> once a version is not frozen.")
 
     if args.ingest:
-        target_dir = REPO / "data" / f"v{args.ingest}"
-        manifest = target_dir / "manifest.sha256"
-        if manifest.exists():
-            raise SystemExit(f"data/v{args.ingest}/ is frozen (manifest.sha256 exists): bump the "
-                             f"version instead of writing verdicts into it")
-        target_dir.mkdir(parents=True, exist_ok=True)
-        target = target_dir / "native_results.jsonl"
-        shutil.copyfile(out, target)
-        print(f"ingested -> {target.relative_to(REPO)}  ({len(results)} rows this run)")
+        ingest(out, args.ingest, Path(args.pending), args.allow_partial)
 
     if args.smoke:
         r = results[0]

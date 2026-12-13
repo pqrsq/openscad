@@ -198,7 +198,13 @@ make v2-verify         # G9(ii): 50 programs, fixed seed, stratified by family a
 make recheck-geometry  # re-measure the 78 "non-watertight" programs (§3.2) -> reports/
 make native-smoke      # one torx row on a *native* OpenSCAD (owner machine); see §3.1
 make native            # the full 236-row native sweep -> build/native/native_results.jsonl
+python scripts/native_retest.py --summarise build/native/native_results.jsonl   # coverage report
 ```
+
+A sweep is publishable only when `--summarise` reports `complete: true` with no problems: every
+pending row covered, no duplicates, the vendored BOSL2 pin on every row, toolchain identity present,
+and measured geometry on every COMPILED row. Gate **G10_native_coverage** enforces the same thing at
+build time and is `SKIP` (not `PASS`) for a version that has no native verdicts at all.
 
 `make native-smoke` / `make native` need a native OpenSCAD (`OPENSCAD="C:/Program Files/OpenSCAD/openscad.exe"`);
 they write to `build/native/` only, and they refuse to run while a user library directory is on the

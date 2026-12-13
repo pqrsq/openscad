@@ -1,5 +1,51 @@
 # Dataset changelog
 
+## Owner native sweep — 2026-12-12 (Windows 11, OpenSCAD nightly 2026.12.12). Results not yet ingested.
+
+The owner ran the full torx sweep with `scripts/native_retest.py`:
+
+```
+pending  : 235/236 rows   ->  C:\Users\Parsa\openscad\build\native\native_results.jsonl
+isolation: pulley-generator.scad did not resolve, so no user library was searched
+verdicts : {'COMPILED': 235}      geometry : {'VALID': 235}      admissible : 235/235  (56s total)
+openscad : 2026.12.12   binary sha256 2507d65c547314da…   BOSL2 8158a705… (2.0.791)
+```
+
+Read carefully, that line means:
+
+* **235/236 pending, then 235/235 rendered.** Both numbers are right: one row already had a verdict
+  in the results file (the earlier single-row smoke test), so this run only rendered the remaining
+  235 — it did not skip a row. The file should therefore hold **236** rows.
+* **`admissible 235/235`** — every row is `COMPILED` with a kernel verdict and a closed mesh. The
+  `geometry: {'VALID': 235}` histogram is the *combined* verdict; how many of those are closed-but-
+  welded (`mesh_verdict: WELDED_SEAM`) is a separate question and is now printed by `--summarise`.
+* **56 s for 235 rows at `--jobs 4`** ≈ 0.86 s/row ≈ the per-row times shown, so the parallelism is
+  real and no row silently timed out (`TIMEOUT` would appear in the verdict histogram).
+* **The isolation canary passed because the library was renamed away** (`pulley-generator.scad.bak`)
+  and restored afterwards — that is the correct precondition for a clean sweep, and it must be
+  repeated on the next run (or accepted explicitly with `--allow-user-libraries`, which stamps the
+  leak into every row).
+
+Two things are *not* yet done, and neither may be skipped:
+
+1. **Coverage.** A 235-row file published as v2.0.1 would leave one torx row looking like an ordinary
+   `PENDING_NATIVE`. New gate **G10_native_coverage** refuses that: every pending row must have a
+   verdict, with toolchain identity, a matching BOSL2 pin, and measured geometry when it says
+   COMPILED. It is `SKIP` for versions without native verdicts (v2.0.0), so nothing is claimed that
+   was not measured. `native_retest.py --summarise <file>` prints the same report *before* anything
+   is published, and `--ingest` refuses an incomplete sweep.
+2. **Ingestion.** The results file lives on the owner's machine; it is not in this repository yet, so
+   this changelog records the transcript, not the verdicts. Nothing below changes `data/v2.0.0`,
+   which is still frozen with 3,519 rows.
+
+The v2.0.1 plan, in order, once the file is here: `--summarise` (expect 236/236, no problems) →
+`--ingest 2.0.1` → build with `V2_ACCEPT_NATIVE=1` (the owner's sign-off, because every one of these
+rows is by definition a WASM-crash/native-pass disagreement and the default disposition is
+`DIVERGENT_BACKEND`, i.e. escalate) → gates → new manifest. Two things the owner is accepting when
+that build runs: torx rows enter as `backend: "native"`, and the corpus then carries **two**
+toolchains (2025.01.19 WASM for 3,283 rows, 2026.12.12 native for ~236), each recorded per row.
+
+
 ## Owner smoke test — 2026-12-12 (Windows 11, OpenSCAD nightly 2026.12.12). No data change.
 
 The owner ran a single torx row natively, on his own machine, with his own OpenSCAD. Four measured

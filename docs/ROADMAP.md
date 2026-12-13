@@ -34,11 +34,14 @@ Plan:
 are in `pending_native.jsonl`; they are neither broken nor acquitted.
 
 Update 2026-12-12: the smoke test passed on the owner's machine (`main:0009`, 0.076 s, `manifold /
-NoError / Genus 0`), so torx is a WASM-only failure — see the changelog entry. The sweep runs with
-`make native-smoke` then `make native` (`scripts/native_retest.py`, Windows-first, no WSL/AppImage).
+NoError / Genus 0`), so torx is a WASM-only failure — see the changelog. **The full sweep has now
+run: 235/235 rendered rows COMPILED and valid, 56 s, OpenSCAD 2026.12.12 native, BOSL2 pinned.** What
+remains is not rendering: `--summarise` (expect 236 of 236 covered), `--ingest 2.0.1`, then a build
+with `V2_ACCEPT_NATIVE=1`, gated by G10_native_coverage.
 
 Plan:
-1. Run `make native` (236 rows) on a machine with a native OpenSCAD; `.github/workflows/native-compile.yml`
+1. ~~Run the native sweep~~ **done 2026-12-12** (235/235 rendered). Publish it: `--summarise`,
+   `--ingest 2.0.1`, build with `V2_ACCEPT_NATIVE=1`. `.github/workflows/native-compile.yml`
    remains the CI path when the owner's machine is not available.
 2. `python scripts/v2/build.py && make v2 VERSION=2.0.1` — passes are reintegrated with
    `openscad.build = native`, failures are quarantined with `DEFECT_UNSUPPORTED_SPEC` and a reason.
