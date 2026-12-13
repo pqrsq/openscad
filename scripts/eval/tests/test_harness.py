@@ -224,10 +224,9 @@ class TestResolutionPicksTheNewestWorkingBinary(unittest.TestCase):
         return p
 
     def test_the_newer_binary_wins_even_when_the_older_is_found_first(self):
-        path = f"{self.old.parent}{os.pathsep}{self.new.parent}"
-        with mock.patch.dict(os.environ, {"PATH": path}, clear=False):
-            os.environ.pop("OSCAD_BIN", None)
-            status = harness.renderer_status(verbose=False)
+        # search roots, not PATH: a developer's machine really has OpenSCAD installed, and the test
+        # must be unaffected by that
+        status = harness.renderer_status(verbose=False, roots=[self.old.parent, self.new.parent])
         self.assertEqual(status["kind"], "native")
         self.assertEqual(Path(status["path"]).parent, self.new.parent,
                          "the first match must not win: the older install cannot render")
@@ -241,10 +240,8 @@ class TestResolutionPicksTheNewestWorkingBinary(unittest.TestCase):
         self.assertNotEqual(res["verdict"], "REJECT")
 
     def test_nothing_usable_says_so(self):
-        with mock.patch.dict(os.environ, {"PATH": f"{self.old.parent}", "OSCAD_WASM_DIR": "/nonexistent"},
-                             clear=False):
-            os.environ.pop("OSCAD_BIN", None)
-            status = harness.renderer_status(verbose=False)
+        with mock.patch.dict(os.environ, {"OSCAD_WASM_DIR": "/nonexistent"}, clear=False):
+            status = harness.renderer_status(verbose=False, roots=[self.old.parent])
         self.assertEqual(status["kind"], "none")
         self.assertIn("self-test", status["detail"])
 

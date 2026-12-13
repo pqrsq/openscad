@@ -97,7 +97,14 @@ If you would rather start clean, `Remove-Item -Recurse -Force data\v2.0.1` is sa
 `git ls-files data/v2.0.1` prints nothing. Do not bump the number to "get past" a draft: 2.0.2 would
 claim a version that never existed.
 
-## 3d. If `G9(i)` fails on a cache file
+## 3d. Line endings and the cache
+
+`.gitattributes` keeps `data/` and `audit/` unconverted, and a reproduction always seeds its cache
+from the **committed** bytes (`git cat-file blob HEAD:…`), never from the checkout. If you see
+`committed blob (the working tree is CRLF: git autocrlf)` in the seeding lines, that is the checkout
+being corrected, not an error.
+
+## 3e. If `G9(i)` fails on a cache file
 
 `cache/cgal_retest.jsonl` and `cache/spec_probe.json` are inputs: a reproduction reads them rather
 than regenerating them. A leftover copy in `build\v2.0.0-repro\cache\` from an earlier run is now

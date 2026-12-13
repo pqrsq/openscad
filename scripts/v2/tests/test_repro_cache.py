@@ -66,6 +66,42 @@ class TestSeedCache(unittest.TestCase):
         self.assertEqual(stale.read_bytes(), b'{"uid": "mine"}\n')
 
 
+class TestSeedingUsesCommittedBytes(unittest.TestCase):
+    """The working tree is not an authority: an autocrlf checkout is CRLF, the commit is LF."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="committed-"))
+        self.pub = self.tmp / "v2.0.0"
+        (self.pub / "cache").mkdir(parents=True)
+        self.src = self.pub / "cache" / "cgal_retest.jsonl"
+        self.src.write_bytes(b'{"uid": "a"}\r\n')          # what a CRLF checkout looks like
+        self.cache = self.tmp / "repro" / "cache"
+        self.cache.mkdir(parents=True)
+
+    def test_the_committed_blob_wins_over_the_crlf_checkout(self):
+        old = V.committed_bytes
+        try:
+            V.committed_bytes = lambda p: b'{"uid": "a"}\n'   # the LF bytes at HEAD
+            changes = V.seed_cache_from_published(cache=self.cache, published=self.pub, scratch=True)
+        finally:
+            V.committed_bytes = old
+        self.assertEqual((self.cache / "cgal_retest.jsonl").read_bytes(), b'{"uid": "a"}\n')
+        self.assertNotIn(b"\r", (self.cache / "cgal_retest.jsonl").read_bytes())
+        self.assertTrue(any("committed blob" in c for c in changes), changes)
+
+    def test_the_real_published_cache_seeds_without_carriage_returns(self):
+        if not (PUBLISHED / "cache").exists():
+            self.skipTest("no published cache")
+        target = self.tmp / "real" / "cache"
+        target.mkdir(parents=True)
+        V.seed_cache_from_published(cache=target, published=PUBLISHED, scratch=True)
+        for name in ("cgal_retest.jsonl", "spec_probe.json"):
+            seeded = (target / name).read_bytes()
+            self.assertEqual(seeded, V.committed_bytes(PUBLISHED / "cache" / name)
+                             or (PUBLISHED / "cache" / name).read_bytes(), name)
+            self.assertNotIn(b"\r\n", seeded, f"{name} was seeded with CRLF")
+
+
 class TestCompareNamesTheDifference(unittest.TestCase):
     def test_first_differing_line_and_field_are_named(self):
         tmp = Path(tempfile.mkdtemp())
@@ -78,6 +114,22 @@ class TestCompareNamesTheDifference(unittest.TestCase):
         d = compare.first_difference(a, b)
         self.assertEqual(d["line"], 2)
         self.assertEqual(d["fields"], ["validation"])
+
+    def test_the_subkeys_of_a_row_are_named_with_both_values(self):
+        expected = json.dumps({"id": "main:0992", "validation": {"volume": {"mm3": 4419.4174},
+                                                                 "param_checks": [{"status": "PASS"}]}})
+        actual = json.dumps({"id": "main:0992", "validation": {"volume": {"mm3": 4420.0},
+                                                               "param_checks": [{"status": "SKIP"}]}})
+        diffs = {d["key"]: (d["expected"], d["actual"]) for d in compare.line_key_diff(expected, actual)}
+        self.assertIn("validation.volume.mm3", diffs)
+        self.assertIn("validation.param_checks[0].status", diffs)
+        self.assertEqual(diffs["validation.volume.mm3"][0], "4419.4174")
+
+    def test_a_platform_dependent_value_is_flagged(self):
+        expected = json.dumps({"id": "x", "provenance": {"source_file": "versions/a.json"}})
+        actual = json.dumps({"id": "x", "provenance": {"source_file": "C:\\work\\versions\\a.json"}})
+        flagged = [d for d in compare.line_key_diff(expected, actual) if d["platform"]]
+        self.assertTrue(flagged, "a Windows path in a record must be called out, not just printed")
 
     def test_a_crlf_difference_is_not_a_content_difference(self):
         tmp = Path(tempfile.mkdtemp())
@@ -123,8 +175,10 @@ class TestReproductionIgnoresAStaleScratchCache(unittest.TestCase):
         self.assertEqual((self.scratch / "dataset.jsonl").read_bytes(), reference,
                          "a stale scratch cache changed the reproduction")
         for name in ("cgal_retest.jsonl", "spec_probe.json"):
-            # nothing regenerates these: the reproduction must have re-seeded them byte for byte
-            self.assertEqual((cache / name).read_bytes(), (PUBLISHED / "cache" / name).read_bytes(),
+            # nothing regenerates these: the reproduction must have re-seeded them from the *committed*
+            # bytes (a CRLF checkout must not be able to leak into the corpus)
+            want = V.committed_bytes(PUBLISHED / "cache" / name) or (PUBLISHED / "cache" / name).read_bytes()
+            self.assertEqual((cache / name).read_bytes(), want,
                              f"cache/{name} was reused instead of re-seeded")
         self.assertFalse((cache / "stale_experiment.json").exists(),
                          "a cache file belonging to no version must be removed")

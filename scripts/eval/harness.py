@@ -133,7 +133,20 @@ def _probe(binary: Path, workdir: Path) -> dict:
             "detail": f"{version or 'unknown version'}, self-test {why}"}
 
 
-def _candidates() -> list[Path]:
+def _candidates(roots: list[Path] | None = None) -> list[Path]:
+    """Where to look for an OpenSCAD binary.
+
+    `roots` restricts the search to explicit directories (used by tests: a developer's machine really
+    does have OpenSCAD installed, so a test that only manipulates PATH cannot isolate itself).
+    """
+    if roots is not None:
+        out: list[Path] = []
+        for d in roots:
+            for name in ("openscad", "openscad.exe", "openscad.com"):
+                cand = Path(d) / name
+                if cand.exists():
+                    out.append(cand)
+        return out
     out: list[Path] = []
     # every PATH match, not just the first: `which` stops at the oldest install, which is exactly how
     # a 2021 toolchain ended up adjudicating a BOSL2 2.0.791 corpus
@@ -160,7 +173,8 @@ def _candidates() -> list[Path]:
     return uniq
 
 
-def renderer_status(explicit: str | None = None, workdir: Path | None = None, verbose: bool = True) -> dict:
+def renderer_status(explicit: str | None = None, workdir: Path | None = None, verbose: bool = True,
+                    roots: list[Path] | None = None) -> dict:
     """{'kind': 'native'|'wasm'|'none', 'path', 'version', 'stub', 'detail', 'rejected'}
 
     Picks the **newest working** binary: an old install earlier on disk must not win by being found
@@ -178,7 +192,7 @@ def renderer_status(explicit: str | None = None, workdir: Path | None = None, ve
         return {"kind": "native", "path": pr["path"], "version": pr["version"],
                 "stub": pr["stub"], "detail": pr["detail"], "rejected": [],
                 "self_test": pr["self_test"]}
-    probes = [_probe(c, work) for c in _candidates()]
+    probes = [_probe(c, work) for c in _candidates(roots)]
     usable = [p for p in probes if p["self_test"]]
     if usable:
         # newest wins; at equal versions prefer openscad.com (the console wrapper -- .exe is the GUI

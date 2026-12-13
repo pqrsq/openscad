@@ -184,6 +184,36 @@ def cache_parts(backend: str, build: str | None = None) -> dict:
 
 
 # --- verdict artefacts produced by Task 1 (and by the Task-2 CGAL retest) ----------------
+def committed_bytes(path: Path) -> bytes | None:
+    """The bytes git has at HEAD for a path, or None when untracked/git absent.
+
+    The working tree is not an authority: with `core.autocrlf=true` a checkout rewrites every text
+    file to CRLF, so `read_bytes()` on `data/v2.0.0/cache/cgal_retest.jsonl` returns a file whose hash
+    matches nothing in the manifest.  Reproduction compares bytes, so it must read the committed ones.
+    """
+    try:
+        rel = path.relative_to(REPO).as_posix()
+    except ValueError:
+        return None
+    try:
+        p = subprocess.run(["git", "cat-file", "blob", f"HEAD:{rel}"], cwd=REPO, capture_output=True)
+        return p.stdout if p.returncode == 0 else None
+    except Exception:  # noqa: BLE001 - no git: fall back to the working tree
+        return None
+
+
+def working_tree_is_mangled(paths: list[Path]) -> list[str]:
+    """Files whose working-tree bytes differ from the committed bytes (i.e. a CRLF checkout)."""
+    out = []
+    for p in paths:
+        if not p.exists():
+            continue
+        head = committed_bytes(p)
+        if head is not None and p.read_bytes() != head:
+            out.append(p.relative_to(REPO).as_posix() if p.is_relative_to(REPO) else str(p))
+    return out
+
+
 def seed_cache_from_published(cache: Path | None = None, published: Path | None = None,
                               scratch: bool | None = None) -> list[str]:
     """Make a reproduction's cache *be* the published cache, byte for byte.
@@ -209,9 +239,17 @@ def seed_cache_from_published(cache: Path | None = None, published: Path | None 
             continue
         expected.add(src.name)
         dst = cache / src.name
-        if not dst.exists() or dst.read_bytes() != src.read_bytes():
-            dst.write_bytes(src.read_bytes())
-            changes.append(f"cache/{src.name} <- {published.name}/cache (byte-exact copy)")
+        # the committed bytes, not the checkout: autocrlf turns every "\n" into "\r\n" on Windows
+        want = committed_bytes(src)
+        note = "byte-exact copy of the committed blob"
+        if want is None:
+            want = src.read_bytes()
+            note = "byte-exact copy of the working tree (not tracked)"
+        elif want != src.read_bytes():
+            note = "committed blob (the working tree is CRLF: git autocrlf)"
+        if not dst.exists() or dst.read_bytes() != want:
+            dst.write_bytes(want)
+            changes.append(f"cache/{src.name} <- {published.name}/cache, {note}")
     for dst in sorted(cache.iterdir()) if cache.exists() else []:
         if dst.is_file() and dst.name not in expected:
             dst.unlink()

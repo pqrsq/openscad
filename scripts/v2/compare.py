@@ -8,6 +8,8 @@ Usage: python scripts/v2/compare.py [--version 2.0.0]
 from __future__ import annotations
 
 import hashlib
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -19,7 +21,49 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def first_difference(a: Path, b: Path) -> dict:
+def _read(x) -> bytes:
+    """Accept bytes or a path, and prefer the committed bytes for a tracked path."""
+    if isinstance(x, (bytes, bytearray)):
+        return bytes(x)
+    head = V.committed_bytes(Path(x))
+    return head if head is not None else Path(x).read_bytes()
+
+
+def _flatten(obj, prefix: str = "") -> dict:
+    out = {}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out.update(_flatten(v, f"{prefix}.{k}" if prefix else k))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            out.update(_flatten(v, f"{prefix}[{i}]"))
+    else:
+        out[prefix] = obj
+    return out
+
+
+PLATFORMISH = re.compile(r"(?:^[A-Za-z]:[\\/])|\\|/home/|/Users/|/tmp/")
+
+
+def line_key_diff(expected: str, actual: str) -> list[dict]:
+    """Field-by-field difference of one row, both values, no truncation of the *keys*."""
+    import json
+
+    try:
+        e, a = json.loads(expected), json.loads(actual)
+    except Exception:  # noqa: BLE001 - not JSON: the lines themselves are the evidence
+        return [{"key": "<line>", "expected": expected, "actual": actual, "platform": False}]
+    fe, fa = _flatten(e), _flatten(a)
+    out = []
+    for key in sorted(set(fe) | set(fa)):
+        if fe.get(key) != fa.get(key):
+            vals = [str(fe.get(key)), str(fa.get(key))]
+            out.append({"key": key, "expected": vals[0][:300], "actual": vals[1][:300],
+                        "platform": any(PLATFORMISH.search(v) for v in vals)})
+    return out
+
+
+def first_difference(a, b) -> dict:
     """{line, fields, expected, actual} for the first differing line, or {reason}.
 
     Nine hashes without a line number cost a round trip to the owner's machine; naming the line and
@@ -27,8 +71,8 @@ def first_difference(a: Path, b: Path) -> dict:
     """
     import json
 
-    x = a.read_text(encoding="utf-8", errors="replace").splitlines()
-    y = b.read_text(encoding="utf-8", errors="replace").splitlines()
+    x = _read(a).decode("utf-8", "replace").splitlines()
+    y = _read(b).decode("utf-8", "replace").splitlines()
     if len(x) != len(y):
         return {"reason": f"line count {len(x)} vs {len(y)}"}
     for i, (p, q) in enumerate(zip(x, y)):
@@ -41,19 +85,20 @@ def first_difference(a: Path, b: Path) -> dict:
                 fields = sorted(k for k in set(jo) | set(jn) if jo.get(k) != jn.get(k))
         except Exception:  # noqa: BLE001 - not JSON lines: the raw text is the evidence
             fields = []
-        return {"line": i + 1, "fields": fields, "expected": p[:300], "actual": q[:300]}
+        return {"line": i + 1, "fields": fields, "expected": p[:300], "actual": q[:300],
+                "expected_full": p, "actual_full": q}          # keys are named from the full line
     return {"reason": None}
 
 
-def diff_kind(a: Path, b: Path) -> str:
+def diff_kind(a, b) -> str:
     """Name the *kind* of difference, because nine opaque hashes cost the owner a round trip.
 
     A file that differs only by CRLF is a platform bug in a writer, not a content change; saying so
     is the difference between a five-minute fix and a hunt through the build.
     """
-    if not b.exists():
+    if not isinstance(b, (bytes, bytearray)) and not Path(b).exists():
         return "missing"
-    x, y = a.read_bytes(), b.read_bytes()
+    x, y = _read(a), _read(b)
     if x == y:
         return ""
     if x.replace(b"\r\n", b"\n") == y.replace(b"\r\n", b"\n"):
@@ -116,10 +161,18 @@ def main() -> None:
             continue
         d = first_difference(a, b)
         if d.get("line"):
+            row_id = ""
+            try:
+                row_id = json.loads(d["expected"]).get("id", "")
+            except Exception:  # noqa: BLE001
+                pass
             print(f"\n{name}: first difference at line {d['line']}"
+                  f"{' (' + row_id + ')' if row_id else ''}"
                   f"{', fields: ' + ', '.join(d['fields']) if d['fields'] else ''}")
-            print(f"  expected: {d['expected'][:200]}")
-            print(f"  actual  : {d['actual'][:200]}")
+            for kd in line_key_diff(d.get("expected_full", d["expected"]),
+                                    d.get("actual_full", d["actual"])):
+                flag = "   <-- PLATFORM-DEPENDENT" if kd["platform"] else ""
+                print(f"  {kd['key']}: {kd['expected']!r} -> {kd['actual']!r}{flag}")
         elif d.get("reason"):
             print(f"\n{name}: {d['reason']}")
 

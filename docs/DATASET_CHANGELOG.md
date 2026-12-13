@@ -1,5 +1,66 @@
 # Dataset changelog
 
+## v2.0.1 blocker round 7 — 2026-12-12. The working tree is not the commit.
+
+Three items; the first two were mine, the third turned out not to be a platform problem at all.
+
+### 1. Seeding was byte-exact — but it copied the *checkout*, not the commit
+
+`seed_cache_from_published()` did use `write_bytes`, so the bytes it wrote were exactly the bytes it
+read. It read `data/v2.0.0/cache/*` **from the working tree**, and on a Windows clone with
+`core.autocrlf=true` those files are CRLF: the checkout rewrites every text file, while the manifest
+records the committed LF bytes. Copying faithfully therefore still produced `faaf970d…`/`1a4a348e…`.
+The absent "LINE ENDINGS ONLY" label was the tell: published-on-disk and reproduction were *identical*
+CRLF, so the only difference left was against the manifest hash.
+
+Fixed: seeding takes `git cat-file blob HEAD:<path>` (the committed bytes) and only falls back to the
+working tree for untracked files, saying which it used. `.gitattributes` (`data/** -text`,
+`audit/** -text`, `*.json[l] text eol=lf`) stops the checkout from mangling these files in the first
+place. Tests: seeding prefers the committed blob over a CRLF working tree, and the real published
+cache seeds without a single `\r`.
+
+### 2. The resolution tests could not isolate themselves
+
+On a machine that really has OpenSCAD installed, `renderer_status()` scanned the Windows install
+directories regardless of the test's PATH override, so the fixture could not win and "nothing usable"
+could not be simulated. `_candidates(roots=…)` / `renderer_status(roots=…)` now accept an explicit
+search root, and the tests use it. The product behaviour was right; the test was not isolated.
+
+### 3. `dataset.jsonl` line 850 — not a platform-dependent value
+
+Evidence gathered before changing anything:
+
+* **All 3,519 published rows were scanned** for drive letters, backslashes, `/home/`, `/Users/`,
+  `/tmp/` and carriage returns: **no match in any field**.
+* `main:0992` — the row the owner named — is line 850, backend `manifold`, and its program is not even
+  in the CGAL cache. Every field in its `validation` comes from committed artefacts:
+  `compile.wall_ms` and `compile.cache_parts` from `audit/compile_results.jsonl`,
+  `manifold`/`bbox`/`volume` from `audit/geometry_results.jsonl`, `param_checks` from `validate.py`.
+  None of them is platform-dependent, so nothing needs normalising and nothing should be removed from
+  the record.
+* A **full CRLF-mangled checkout** of `data/v2.0.0` (every text file converted, as autocrlf does) was
+  built through the whole pipeline: `G9(i) reproduction: PASS (9 files)`, all nine SAME.
+
+Conclusion: the line-850 difference was **content**, and the only content channel a reproduction can
+get from outside the commit is a leftover in `build/v2.0.0-repro/` — which item 1's fix now closes, and
+which `compare.py` prints exhaustively if it ever happens again: for every mismatch it now shows the
+first differing line, the row id, and **each differing key with both values**, e.g.
+
+```
+dataset.jsonl: first difference at line 850 (main:0992), fields: validation
+  validation.volume.mm3: '4419.4174' -> '4420.0'
+  validation.param_checks[0].status: 'PASS' -> 'SKIP'
+```
+
+and flags any value that *does* look platform-dependent with `<-- PLATFORM-DEPENDENT`.
+
+### Verified here
+
+`make test`: 28 eval (9 skipped: no real renderer in this sandbox) + 101 v2, OK.
+`make v2-reproduce` from a wiped reproduction directory: `ALL GATES: PASS`, `G9(i) reproduction:
+PASS (9 files)`, all nine SAME with their source named. `data/` clean.
+
+
 ## v2.0.1 blocker round 6 — 2026-12-12. The reproduction was reading a cache nobody chose.
 
 Six of nine files now reproduce (the CRLF fix holds). The three that did not were two cache files and
