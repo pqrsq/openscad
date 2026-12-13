@@ -17,7 +17,7 @@ In order, first failure wins:
 | 4 | volume > 1e-6 mm³ | `ZERO_VOLUME` |
 | 5 | every bbox extent > 1e-6 mm | `DEGENERATE_BBOX` |
 | 6 | bbox max ≤ 5 000 mm | `OUT_OF_SCALE` |
-| 7 | watertight and winding-consistent under the declared backend | `NOT_WATERTIGHT` / … |
+| 7 | **kernel verdict and mesh agreement** under the declared backend (§3): kernel valid **and** mesh closed | `NOT_WATERTIGHT` / `MESH_KERNEL_DISAGREE` / `POLYSET_UNVERIFIED` / `KERNEL_INVALID` |
 | 8 | every applicable analytic parameter check passes (§2) | `CHECK_FAILED` |
 | 9 | every `spec=` names a fastener that exists in the pinned BOSL2 tables | domain lint |
 
@@ -46,16 +46,103 @@ regression fixtures (`scripts/eval/tests/test_harness.py`, `harness.py --fixture
 `SKIP` is reported separately in `gates.json` (`G4_param_checks.checks.SKIP`). A skipped check is
 never counted as a pass — the gate states both numbers.
 
-## 3. Backend policy
+## 3. Backend policy — two verdicts, not one
 
 * Verdicts are measured on the **Manifold** backend (the default of OpenSCAD 2025.01.19).
 * BOSL2 thread geometry is not always watertight under Manifold. Such a program is re-rendered with
   **CGAL**; if CGAL yields a valid solid, the row is **included** with `backend: "cgal"` and the
-  Manifold result preserved in `validation.manifold`. The audit measured that ~92 % of these
-  convert (`audit/backend_sensitivity.json`).
+  Manifold result preserved in `validation.manifold`.
 * If a program is invalid under both backends it is quarantined with `DEFECT_GEOMETRY`.
 * No verdict in this repository may be quoted without its backend. "Watertight" alone is not a
   measurement; "watertight on CGAL, not on Manifold" is.
+
+### 3.1 `is_watertight` is not a verdict (owner smoke test, 2026-12-12)
+
+`main:0009`, rendered natively on Windows 11 with OpenSCAD nightly 2026.12.12, prints
+
+    Top level object is a 3D object (manifold):
+       Status:     NoError
+       Genus:      0
+       Vertices:   1085
+       Facets:     2166
+
+and the STL it writes loads in trimesh as 1061 vertices / 2166 faces, `is_watertight = False`,
+euler 26, **open_edges = 0**, nonmanifold_edges = 24.  The same holds for the OFF export.  The kernel
+kept 1085 vertices and called the solid valid; the export welded 24 coincident-but-distinct vertices,
+so 24 edges are shared by more than two faces.
+
+A mesh with `open_edges == 0` is **closed** — no face is missing.  `is_watertight` additionally
+demands that every edge belongs to exactly *two* faces, which is false for a solid that touches
+itself tangentially.  So the criterion is now two-sided:
+
+| | meaning |
+|---|---|
+| **kernel verdict** | what OpenSCAD's backend printed (`manifold / NoError`, `Nef polyhedron / Simple: yes`, …) |
+| **mesh verdict** | what the exported triangles say, with closure (`open_edges`) as the property that matters |
+
+A row is a PASS only when the kernel says valid **and** the mesh is closed
+(`KERNEL_OK_WATERTIGHT` or `KERNEL_OK_WELDED_SEAM`).  The welded case is recorded, never hidden:
+`mesh_verdict: "WELDED_SEAM"`, with `open_edges`, `nonmanifold_edges` and `euler_number` in the row.
+A kernel-valid model whose export *is* open is `MESH_KERNEL_DISAGREE` and goes to the owner.
+
+### 3.2 What this says about the published v2.0.0 backend split
+
+The audit moved 78 programs (176 rows) to CGAL on the strength of `is_watertight` alone.
+`make recheck-geometry` re-rendered all 78 with the pinned toolchain and measured them again
+(`reports/watertight_recheck.json`):
+
+| | count |
+|---|---|
+| programs re-measured | 78 |
+| kernel verdict `manifold / NoError` | 77 |
+| kernel verdict absent (raw `PolySet`) | 1 |
+| **`open_edges > 0` — a real hole** | **0** |
+| mesh verdict `WELDED_SEAM` (closed, not 2-manifold) | 77 |
+
+Not one of the 78 has a hole.  The CGAL reclassification was caused by an export artefact, not by a
+geometry defect — including the 4 programs that CGAL also called non-watertight (they are closed
+too, with 1–4 non-manifold edges).  `data/v2.0.0` is frozen, so its `backend` fields are unchanged;
+undoing the split is a v2.0.1 decision and needs the owner.
+
+### 3.3 A PolySet top-level object has no kernel verdict at all
+
+`main:0064` (Gear) exports as
+
+    Top level object is a 3D object (PolySet):
+       Convex:       no
+       Triangles:    4120
+
+with an empty CGAL cache: a direct `polyhedron()` bypasses the kernel, so OpenSCAD prints a census
+and **no topology verdict**.  Silence is not a pass.  Such a row is `POLYSET_UNVERIFIED` (closed
+mesh) or `POLYSET_OPEN` (open mesh) and must be escalated; it never counts as a PASS, however
+perfect its mesh looks.
+
+Scale of the issue in v2.0.0, measured over the 2,295 compiled programs
+(`audit/compile_results.jsonl`):
+
+| kernel census | programs | mesh watertight | published as |
+|---|---|---|---|
+| `manifold` | 1,132 | 1,055 | included (1,055) · re-rendered with CGAL (77) |
+| `PolySet` — no kernel verdict | **1,163** | 1,162 | included on **mesh evidence only** (1,162) · 1 re-rendered |
+| **total** | **2,295** | | |
+
+So roughly half the corpus was admitted with mesh-only evidence.  That is a real weakening of G3 as
+published, it is now measured rather than assumed, and closing it (forcing a render path that yields
+a kernel verdict, or explicitly accepting `POLYSET_UNVERIFIED` rows) is a v2.0.1 item.
+
+### 3.4 User-library contamination is a reproducibility hazard
+
+OpenSCAD always searches its user library directory, and `OPENSCADPATH` only prepends to it. The
+owner's box has `pulley-generator.scad` there, so a pulley row that fails everywhere else **renders
+locally** (`manifold / NoError / Genus 3 / Vertices 5451 / Facets 10910`). A verdict produced that
+way depends on a file that is not in this repository.
+
+`scripts/native_retest.py` therefore runs a canary before any sweep — a program that includes
+`pulley-generator.scad`, a library deliberately **not** vendored. If the canary resolves, the machine
+has a user library on the path and the sweep is refused (overridable with `--allow-user-libraries`,
+which records `isolation.user_library_leak: true` in every row, plus every absolute path OpenSCAD
+mentioned that lies outside the repository). BOSL2 is vendored at the pin, so a clean machine needs
+nothing outside the repo.
 
 ## 4. Leakage (gate G6) — formal definition
 
@@ -105,10 +192,17 @@ re-renders what the key no longer covers.
 ## 6. How to run
 
 ```bash
-make test          # unit tests incl. the 8 defect fixtures (must be rejected) and the runtime lock
-make eval          # calibration: the dataset's own answers must all PASS; fixtures must all FAIL
-make v2-verify     # G9(ii): 50 programs, fixed seed, stratified by family and backend
+make test              # unit tests: defect fixtures, runtime lock, kernel+mesh verdicts, native runner
+make eval              # calibration: the dataset's own answers must all PASS; fixtures must all FAIL
+make v2-verify         # G9(ii): 50 programs, fixed seed, stratified by family and backend
+make recheck-geometry  # re-measure the 78 "non-watertight" programs (§3.2) -> reports/
+make native-smoke      # one torx row on a *native* OpenSCAD (owner machine); see §3.1
+make native            # the full 236-row native sweep -> build/native/native_results.jsonl
 ```
+
+`make native-smoke` / `make native` need a native OpenSCAD (`OPENSCAD="C:/Program Files/OpenSCAD/openscad.exe"`);
+they write to `build/native/` only, and they refuse to run while a user library directory is on the
+search path (§3.4).
 
 Model output is scored with:
 
@@ -126,6 +220,10 @@ Calibration artefacts committed with v2.0.0:
 | gold answers, 120-row stratified slice | **120/120 PASS** | `eval_report_gold_calibration.json` |
 | the 11 known defect programs | **11/11 rejected** (`EMPTY_OBJECT`) | `eval_report_negative_fixtures.json` |
 
+Reports from re-measurements live in `reports/` (`watertight_recheck.json`, `pulley_provenance.json`);
+they are evidence for v2.0.1 decisions, not dataset artefacts, and `data/v2.0.0` is not touched by
+producing them.
+
 The full gold run over all 3,519 rows is available (`--limit 0`, ≈2.5 h of rendering) but is not
 required: gate G9(i) already rebuilds every committed number from the cache.
 
@@ -136,6 +234,9 @@ required: gate G9(i) already rebuilds every committed number from the cache.
   a generation file.
 * **Printability** (wall thickness, overhang, fit, meshing) is out of scope — the project's
   long-term signature, not a v2.0.0 deliverable.
+* **Kernel verdicts for the PolySet half of the corpus** (§3.3): 1,163 programs have mesh evidence
+  only. Forcing a render path that yields a topology verdict — and re-admitting or quarantining
+  those rows on it — is a v2.0.1 item.
 * **Semantic task success** beyond parameters: a `screw` answering a `nut` prompt is caught only if
   a family classifier is applied to the output. `synthetic`/family agreement is not yet scored;
   see `ROADMAP.md` (item 4).

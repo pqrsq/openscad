@@ -78,6 +78,10 @@ RETRY_ERRS_FOR_CRASH = True
 
 def run_one(uid: str, code: str, backend: str) -> dict:
     code_path = WORK / "code" / f"{uid}.scad"
+    # callers include the eval harness and one-off re-measurements, not only main(): create the
+    # scratch tree here so a fresh clone (audit/workspace/ is gitignored) does not need a warm-up run.
+    code_path.parent.mkdir(parents=True, exist_ok=True)
+    (WORK / "stl").mkdir(parents=True, exist_ok=True)
     stl_path = WORK / "stl" / f"{uid}.stl"
     code_path.write_text(code, encoding="utf-8")
     cmd = ["node", str(SCRIPTS / "oscad_render.mjs"), "--code", str(code_path), "--stl", str(stl_path),

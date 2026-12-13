@@ -1,0 +1,47 @@
+{
+ "generated_by": "manual check of the upstream fork, 2026-12-12 (owner-supplied header compared with the hosted file)",
+ "purpose": "evidence for the LICENSE_UNVERIFIED quarantine of the 313 pulley rows; the library is NOT vendored",
+ "source_repo": {
+  "full_name": "IanSC/openscad.pulley-generator",
+  "fork": true,
+  "license": null,
+  "size": 84,
+  "pushed_at": "2021-08-14T13:22:47Z",
+  "description": "Generic Version of https://www.thingiverse.com/thing:16627"
+ },
+ "file": {
+  "path": "pulley-generator.scad",
+  "bytes": 27125,
+  "sha256_blob": "7f344e2fce66f8d8c5d2b735dc244753968e9b1e"
+ },
+ "header_first_lines": [
+  "// Parametric Pulley with multiple belt profiles",
+  "// by droftarts January 2012",
+  "// by isc August 2021",
+  "",
+  "// Based on pulleys by:",
+  "// http://www.thingiverse.com/thing:11256 by me!",
+  "// https://github.com/prusajr/PrusaMendel by Josef Prusa",
+  "// http://www.thingiverse.com/thing:3104 by GilesBathgate",
+  "// http://www.thingiverse.com/thing:2079 by nophead"
+ ],
+ "credits_in_file": [
+  "thing:11256 (droftarts)",
+  "github.com/prusajr/PrusaMendel (Josef Prusa)",
+  "thing:3104 (GilesBathgate)",
+  "thing:2079 (nophead)"
+ ],
+ "license_search": {
+  "pattern": "licen[cs]e|copyright|GPL|MIT|BSD|Creative|CC-BY",
+  "hits": [],
+  "outcome": "no licence statement anywhere in the file: only credit URLs"
+ },
+ "owner_local_copy": {
+  "path": "C:/Users/<owner>/Documents/OpenSCAD/libraries/pulley-generator.scad",
+  "header": "identical to the hosted fork's first lines",
+  "renders": true,
+  "sample": "include <pulley-generator.scad>; pulley3DP(\"MXL\", 80, 10, 6); -> manifold / NoError / Genus 3 / Vertices 5451 / Facets 10910"
+ },
+ "provenance_note": "the GitHub repo description calls it a generic version of thing:16627, but the file's own credits point at thing:11256 + 3 further designs; both are recorded instead of picking one",
+ "conclusion": "LICENSE_UNVERIFIED stands, now evidenced rather than assumed; do not vendor, do not ship the rows"
+}

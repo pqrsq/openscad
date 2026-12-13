@@ -19,11 +19,17 @@ Extrude 41 · Prim-Sphere 20 · Screw+Nut 2.
 By language: EN 1,783 · FA 1,736.
 By validation backend: manifold 3,343 · cgal 176.
 
+Caveat on that split, measured after publication (2026-12-12, `reports/watertight_recheck.json`): all
+78 programs that were moved to CGAL are **closed** meshes (`open_edges = 0`), 77 of them with a
+`manifold / NoError` kernel verdict. The move was caused by an export artefact (coincident vertices
+welded on write), not by a geometry defect; see `docs/EVALUATION.md` §3.2. The numbers above are the
+frozen ones and are not revised here — un-doing the split needs a v2.0.1.
+
 ## 2. What was excluded, and why (never silently)
 
 | reason | rows | what it means |
 |---|---|---|
-| `LICENSE_UNVERIFIED` | 313 | pulley rows; the library they call has no declared licence |
+| `LICENSE_UNVERIFIED` | 313 | pulley rows; the library they call has no declared licence (searched: `reports/pulley_provenance.json`) |
 | `PENDING_NATIVE` | 236 | torx; the WASM evaluator crashes, a native verdict is pending |
 | `DEFECT_DUPLICATE` | 26 | new-nut re-instantiated the same program with re-worded prompts |
 | `DEFECT_UNSUPPORTED_SPEC` | 11 | prompt asks for a part BOSL2 cannot build → empty object |

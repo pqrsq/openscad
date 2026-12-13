@@ -7,9 +7,17 @@ stopped before training.
 
 The 313 pulley records call `pulley3DP(...)` from `pulley-generator.scad`, which is not in the
 repository, not in BOSL2, and **has no declared licence in any upstream copy**
-(`IanSC/openscad.pulley-generator`, `rbuckland/openscad.parametric-pulley`, original by droftarts,
-Thingiverse thing:16627). With the library supplied by hand, 160/160 programs compile and a 12-row
-CGAL sample renders 12/12 valid solids — the code is good, the paperwork is missing.
+(`IanSC/openscad.pulley-generator`, `rbuckland/openscad.parametric-pulley`). With the library
+supplied by hand, 160/160 programs compile and a 12-row CGAL sample renders 12/12 valid solids —
+the code is good, the paperwork is missing.
+
+Provenance settled 2026-12-12 (`reports/pulley_provenance.json`): the owner's local copy is the
+IanSC fork byte-for-byte (27,125 bytes), headed *"Parametric Pulley with multiple belt profiles /
+by droftarts January 2012 / by isc August 2021"*, crediting thing:11256, prusajr/PrusaMendel,
+thing:3104 (GilesBathgate) and thing:2079 (nophead). A licence search of the file returns nothing
+but credit URLs, and GitHub reports no licence for the repo. The quarantine therefore stands on
+evidence, not on a guess — and one more reason not to vendor it: a local render only works because
+a user library directory is searched (see `docs/EVALUATION.md` §3.4).
 
 Plan:
 1. Write `bosl2/timing_pulley.scad`: an extruded belt-tooth profile (GT2/GT3/T2.5/T5) plus flanges,
@@ -25,11 +33,18 @@ Plan:
 `drive="torx"` crashes the WASM evaluator deterministically (354 attempts, 0 successes). The rows
 are in `pending_native.jsonl`; they are neither broken nor acquitted.
 
+Update 2026-12-12: the smoke test passed on the owner's machine (`main:0009`, 0.076 s, `manifold /
+NoError / Genus 0`), so torx is a WASM-only failure — see the changelog entry. The sweep runs with
+`make native-smoke` then `make native` (`scripts/native_retest.py`, Windows-first, no WSL/AppImage).
+
 Plan:
-1. Run `.github/workflows/native-compile.yml` (or `scripts/native_retest.sh` locally).
-2. `python scripts/v2/build.py && make v2` — passes are reintegrated with
+1. Run `make native` (236 rows) on a machine with a native OpenSCAD; `.github/workflows/native-compile.yml`
+   remains the CI path when the owner's machine is not available.
+2. `python scripts/v2/build.py && make v2 VERSION=2.0.1` — passes are reintegrated with
    `openscad.build = native`, failures are quarantined with `DEFECT_UNSUPPORTED_SPEC` and a reason.
-3. If the crash turns out to be a BOSL2 2.0.791 bug, file it upstream with the minimal reproducer
+3. Check the native sweep for `DIVERGENT_BACKEND` rows (native and WASM disagreeing) before trusting
+   either verdict; those escalate to the owner rather than being quarantined.
+4. If the crash turns out to be a BOSL2 2.0.791 bug, file it upstream with the minimal reproducer
    (`screw(spec="M8", length=25, head="button", drive="torx")`).
 
 ## 3. Model card and a real baseline score

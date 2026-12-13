@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # Native-CLI retest for the torx rows (data/v<VER>/pending_native.jsonl).
 #
+# WHICH SCRIPT DO I WANT?
+#   * on a machine with a native OpenSCAD installed (Windows, macOS, Linux)  -> scripts/native_retest.py
+#     (`make native-smoke` / `make native`; no WSL, no AppImage, kernel+mesh verdicts)
+#   * in CI, where there is no native install                              -> this script (AppImage, Linux)
+#   Both emit the same native_results.jsonl schema.
+#
 # A crash is not a verdict.  The WASM build of OpenSCAD crashes on every torx program
 # (354 attempts, 0 successes -- audit/torx_probe.json), so those rows wait for a native build.
 #

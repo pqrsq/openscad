@@ -9,6 +9,8 @@ name: native-compile (torx pending rows)
 #   `workflow_dispatch` only appears for workflows present on the DEFAULT branch.  On a feature
 #   branch use the push trigger below (touch data/v2.0.0/pending_native.jsonl or this file), or run
 #   scripts/native_retest.sh locally.  Do not expect a "Run workflow" button on a non-default branch.
+#   On a machine with a native OpenSCAD installed, prefer scripts/native_retest.py (`make native`):
+#   same output schema, no AppImage, and it records kernel + mesh verdicts per row.
 #
 # TOOLCHAIN PIN -- READ THIS TOO
 #   The corpus is pinned to OpenSCAD 2025.01.19 (WASM, openscad-wasm-prebuilt 1.2.0) + BOSL2

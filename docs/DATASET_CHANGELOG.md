@@ -1,5 +1,98 @@
 # Dataset changelog
 
+## Owner smoke test — 2026-12-12 (Windows 11, OpenSCAD nightly 2026.12.12). No data change.
+
+The owner ran a single torx row natively, on his own machine, with his own OpenSCAD. Four measured
+facts came back, and three of them change what this project can claim. `data/v2.0.0` is untouched:
+each one is evidence for v2.0.1, recorded here with the artefact that backs it.
+
+### 1. Torx is not broken — the WASM build was
+
+`main:0009` rendered in **0.076 s**: `manifold / NoError / Genus 0 / Vertices 1085 / Facets 2166`.
+The 354 WASM attempts that crashed (audit/torx_probe.json) were a property of the evaluator, not of
+the programs, which is exactly why those 236 rows sit in `pending_native.jsonl` instead of in
+`quarantine.jsonl`. The full 236-row native sweep is now unblocked.
+
+New tooling, because a sweep has to run on the machine that owns a native binary:
+`scripts/native_retest.py` (`make native-smoke`, `make native`). It is cross-platform and
+Windows-first — no WSL, no AppImage, `--openscad "C:/Program Files/OpenSCAD/openscad.exe"` — and it
+carries, per row: OpenSCAD version string, executable path and **sha256 of the executable itself**,
+BOSL2 commit `8158a705…` (2.0.791), backend and flags, the WASM reference it is compared against,
+host OS/python, and both a kernel and a mesh verdict. `TIMEOUT`, `CRASHED`, `COMPILE_ERROR`,
+`NO_OUTPUT` and `COMPILED` are five distinct outcomes — a hang is not a crash and a crash is not a
+defect. It writes `build/native/` only and refuses to write anywhere under `data/`; `--ingest
+<version>` is the one door in, and it refuses a frozen version.
+
+### 2. `is_watertight` is not a safe criterion (G3)
+
+The same row exposed a measurement defect: the STL and the OFF export both load as 1061 v / 2166 f,
+`is_watertight=False`, euler 26, **open_edges=0**, nonmanifold_edges=24, while CGAL keeps 1085
+vertices and reports manifold. Twenty-four coincident-but-distinct vertices are welded on export, so
+24 edges end up shared by >2 faces. A closed mesh with non-manifold edges is a valid solid touching
+itself tangentially; `is_watertight` demands exactly-two-faces-per-edge and says no.
+
+G3 now requires two agreeing verdicts and records both (`scripts/v2/mesh_verdict.py`, gate text in
+`docs/EVALUATION.md` §3): kernel verdict (what the backend printed) + mesh closure (`open_edges`).
+`KERNEL_OK_WELDED_SEAM` is admissible and labelled; `MESH_KERNEL_DISAGREE` (kernel valid, export
+open) escalates. Both findings are regression fixtures:
+`scripts/v2/tests/test_mesh_verdict.py` rebuilds the welded signature from two boxes sharing an edge
+and asserts that the old rule would have failed it and the new one does not.
+
+**Re-measurement of the affected population** (`make recheck-geometry` →
+`reports/watertight_recheck.json`, all 78 programs re-rendered on the pinned toolchain): 77 carry a
+`manifold / NoError` kernel verdict, 1 is a raw PolySet, **0 have a real hole** (`open_edges > 0`),
+77 are `WELDED_SEAM`. The 4 that even CGAL called non-watertight are closed too (1–4 non-manifold
+edges). Conclusion: v2.0.0's `backend: "cgal"` for 176 rows was a reaction to an export artefact,
+not to a geometry defect. Undoing it is a v2.0.1 decision — `data/v2.0.0` keeps its bytes.
+
+### 3. A PolySet render has no kernel verdict — silence must not be a PASS
+
+`main:0064` (Gear) exports as `3D object (PolySet)`, `Convex: no`, `Triangles: 4120`, CGAL cache
+empty: a direct `polyhedron()` bypasses the kernel, so there is no topology verdict at all, only a
+census. Rows like that are now `POLYSET_UNVERIFIED` / `POLYSET_OPEN` and never PASS.
+
+This is not a corner case. Across the 2,295 compiled programs in the audit, **1,163 produced a
+PolySet** — i.e. half the corpus was admitted on mesh evidence alone (1,162 of them watertight, and
+they are the ones the frozen dataset calls `backend: "manifold"` without a kernel verdict). Fixture:
+`test_mesh_verdict.TestPolySetIsNeverAPass`, built from the verbatim census text the owner captured.
+
+### 4. Pulley: provenance located, licence still missing — quarantine stands, now evidenced
+
+The owner has the file: `C:\Users\Parsa\Documents\OpenSCAD\libraries\pulley-generator.scad`,
+and it renders locally (`pulley3DP("MXL", 80, 10, 6)` → `manifold / NoError / Genus 3 / Vertices
+5451 / Facets 10910`). Its header:
+
+    // Parametric Pulley with multiple belt profiles
+    // by droftarts January 2012
+    // by isc August 2021
+    // Based on pulleys by: thing:11256 by me! / prusajr/PrusaMendel by Josef Prusa /
+    // thing:3104 by GilesBathgate / thing:2079 by nophead
+
+That file is byte-identical to `IanSC/openscad.pulley-generator` (27,125 bytes, the size the audit
+recorded; GitHub reports `license: null` for the repo, and the repo description calls it a generic
+version of thing:16627 — while the file itself credits thing:11256). A licence search of the file
+for `licen[cs]e|copyright|GPL|MIT|BSD|Creative|CC-BY` returns **nothing but credit URLs**
+(`reports/pulley_provenance.json`).
+
+So `LICENSE_UNVERIFIED` for the 313 rows stands, and it is now evidenced rather than assumed: no
+licence in the file, no licence on the fork, and the Thingiverse ancestors' terms unverifiable. Do
+not vendor it, do not ship the rows; the BOSL2 rewrite in `ROADMAP.md` item 1 remains the way in.
+
+**Reproducibility hazard recorded:** those local renders succeed only because a *user library
+directory* is on OpenSCAD's search path. `scripts/native_retest.py` runs an isolation canary
+(`include <pulley-generator.scad>`, a library deliberately not vendored) and refuses to sweep if it
+resolves, recording `isolation.user_library_leak` and any out-of-repo absolute path per row. A
+verdict that depends on a file outside this repository is not a verdict.
+
+### What this does **not** change
+
+`data/v2.0.0` (3,519 rows, 9 manifest entries) is byte-identical; `make v2-reproduce` still prints
+`PASS (9 files)`. Every finding above is either a tool, a test, a report, or a note in a doc. The
+three dataset-level consequences — un-doing the CGAL split, deciding what to do about 1,163
+PolySet-only rows, and reintegrating 236 torx rows once the sweep is in — all require a **v2.0.1**,
+in that order, after the native results exist.
+
+
 ## Versioning policy (enforced in code)
 
 `data/v<X.Y.Z>/` is **immutable the moment its `manifest.sha256` is committed**.  This is not a
