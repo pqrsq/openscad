@@ -435,6 +435,11 @@ def bootstrap_version(has_native: bool = False) -> None:
 
 def main() -> None:
     V.guard_frozen()
+    seeded = V.seed_cache_from_published()
+    if seeded:
+        print("reproduction cache re-seeded from the published version:")
+        for line in seeded:
+            print(f"  {line}")
     native = native_index()
     native_prog = native_program_index()
     bootstrap_version(has_native=bool(native) or bool(native_prog))

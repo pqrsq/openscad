@@ -184,9 +184,12 @@ class TestNoRendererIsUntestable(unittest.TestCase):
 
 
 class TestResolutionPicksTheNewestWorkingBinary(unittest.TestCase):
-    """An older install must not win by being found first -- that is what happened on Windows.
+    # Windows: a non-PE file named `openscad` on PATH is WinError 193, which must be a rejected
+    # candidate, not a crash of resolution.
 
-    `C:\Program Files\OpenSCAD\openscad.exe` (2021.01) sorts before the nightly install, so a
+    r"""An older install must not win by being found first -- that is what happened on Windows.
+
+    ``C:\Program Files\OpenSCAD\openscad.exe`` (2021.01) sorts before the nightly install, so a
     first-match resolver silently used a toolchain that cannot run the pinned BOSL2 and reported the
     failure as a geometry verdict about the model.
     """
@@ -198,11 +201,23 @@ class TestResolutionPicksTheNewestWorkingBinary(unittest.TestCase):
         self.old = self.make_binary("old", "OpenSCAD version 2021.01", renders=False)
 
     def make_binary(self, name: str, version: str, renders: bool, stub: Path | None = None) -> Path:
+        """A fake `openscad` that reports `version` and either renders (via the stub) or not.
+
+        On Windows a `#!` script is not executable -- WinError 193 -- so the fixture is a .cmd there,
+        the same way the other stub fixtures are.  A test fixture that cannot run on the platform
+        under test is not a test.
+        """
         d = self.tmp / name
         d.mkdir()
         body = (f'import sys\nif "--version" in sys.argv:\n    print({version!r})\n    sys.exit(0)\n'
                 + (f'import os\nos.execv(sys.executable, [sys.executable, {str(stub)!r}] + sys.argv[1:])\n'
                    if renders else "sys.exit(0)   # the GUI binary returns immediately, writing nothing\n"))
+        if os.name == "nt":
+            script = d / f"{name}_impl.py"
+            script.write_bytes(body.encode())
+            p = d / "openscad.cmd"
+            p.write_text(f'@echo off\r\n"{sys.executable}" "{script}" %*\r\n', encoding="utf-8")
+            return p
         p = d / "openscad"
         p.write_bytes(("#!" + sys.executable + "\n" + body).encode())
         p.chmod(0o755)

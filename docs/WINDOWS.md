@@ -97,6 +97,14 @@ If you would rather start clean, `Remove-Item -Recurse -Force data\v2.0.1` is sa
 `git ls-files data/v2.0.1` prints nothing. Do not bump the number to "get past" a draft: 2.0.2 would
 claim a version that never existed.
 
+## 3d. If `G9(i)` fails on a cache file
+
+`cache/cgal_retest.jsonl` and `cache/spec_probe.json` are inputs: a reproduction reads them rather
+than regenerating them. A leftover copy in `build\v2.0.0-repro\cache\` from an earlier run is now
+replaced byte-for-byte from the published version at the start of every reproduction, and `compare.py`
+prints where each file came from plus the first differing line. If you still see a `DIFF`, the source
+column tells you whether the file was regenerated or reused.
+
 ## 4. Check coverage *before* publishing
 
 ```powershell

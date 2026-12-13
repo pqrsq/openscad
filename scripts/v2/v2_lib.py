@@ -184,6 +184,41 @@ def cache_parts(backend: str, build: str | None = None) -> dict:
 
 
 # --- verdict artefacts produced by Task 1 (and by the Task-2 CGAL retest) ----------------
+def seed_cache_from_published(cache: Path | None = None, published: Path | None = None,
+                              scratch: bool | None = None) -> list[str]:
+    """Make a reproduction's cache *be* the published cache, byte for byte.
+
+    A reproduction reads its caches; it does not regenerate them (they are the CGAL retest and the
+    spec probe, produced by their own scripts).  So whatever sits in build/vX-repro/cache is an input,
+    and a leftover from an earlier -- possibly pre-fix -- local run is an input nobody chose.  That is
+    exactly how two cache files kept their old CRLF bytes and moved a dataset row 850 lines in.
+
+    Copies every published cache file, deletes anything else, and returns what it changed.
+    """
+    cache = CACHE if cache is None else cache
+    published = PUBLISHED if published is None else published
+    scratch = SCRATCH if scratch is None else scratch
+    if not scratch:
+        return []
+    changes: list[str] = []
+    src_dir = published / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    expected: set[str] = set()
+    for src in sorted(src_dir.iterdir()) if src_dir.exists() else []:
+        if not src.is_file():
+            continue
+        expected.add(src.name)
+        dst = cache / src.name
+        if not dst.exists() or dst.read_bytes() != src.read_bytes():
+            dst.write_bytes(src.read_bytes())
+            changes.append(f"cache/{src.name} <- {published.name}/cache (byte-exact copy)")
+    for dst in sorted(cache.iterdir()) if cache.exists() else []:
+        if dst.is_file() and dst.name not in expected:
+            dst.unlink()
+            changes.append(f"cache/{dst.name} removed (not part of {published.name})")
+    return changes
+
+
 def cache_file(name: str) -> Path:
     """Cache artefact for this version, falling back to an earlier version's copy (read-only)."""
     p = CACHE / name

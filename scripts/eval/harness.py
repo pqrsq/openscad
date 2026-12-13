@@ -96,6 +96,11 @@ def _run_cli(binary: Path, code: str, backend: str, workdir: Path, timeout: int 
         rc, out = p.returncode, (p.stdout or "") + (p.stderr or "")
     except subprocess.TimeoutExpired:
         rc, out = -1, "subprocess exceeded the render timeout"
+    except OSError as exc:
+        # PATH can hold a file named `openscad` that is not executable on this OS (WinError 193 is
+        # what a non-PE file produces).  It is a rejected candidate, never a crash of resolution.
+        return {"returncode": None, "output": f"not executable: {exc}", "facets": 0, "stl": stl,
+                "wall_ms": 0, "not_executable": True}
     facets = 0
     if stl.exists():
         try:
@@ -116,11 +121,16 @@ def _probe(binary: Path, workdir: Path) -> dict:
     """
     version = _version_of(binary)
     r = _run_cli(binary, SELF_TEST_CODE, "Manifold", workdir / "selftest")
-    ok = r["facets"] > 0
+    ok = r["facets"] > 0 and not r.get("not_executable")
+    if r.get("not_executable"):
+        why = "not executable on this OS"
+    elif ok:
+        why = f"ok ({r['facets']} facets)"
+    else:
+        why = f"FAILED (no geometry: rc={r['returncode']})"
     return {"path": str(binary), "version": version, "version_tuple": _version_tuple(version),
             "self_test": ok, "stub": "stub" in version.lower(),
-            "detail": (f"{version or 'unknown version'}, self-test "
-                       f"{'ok (' + str(r['facets']) + ' facets)' if ok else 'FAILED (no geometry: rc=' + str(r['returncode']) + ')'}")}
+            "detail": f"{version or 'unknown version'}, self-test {why}"}
 
 
 def _candidates() -> list[Path]:
