@@ -40,9 +40,11 @@ remains is not rendering: `--summarise` (expect 236 of 236 covered), `--ingest 2
 with `V2_ACCEPT_NATIVE=1`, gated by G10_native_coverage.
 
 Plan:
-1. ~~Run the native sweep~~ **done 2026-12-12** (235/235 rendered). Publish it: `--summarise`,
-   `--ingest 2.0.1`, build with `V2_ACCEPT_NATIVE=1`. `.github/workflows/native-compile.yml`
-   remains the CI path when the owner's machine is not available.
+1. ~~Run the native sweep~~ **done 2026-12-12** (235/235 rendered). Run the second sweep for the
+   PolySet gap (`--poly-set-gap`, 1,163 programs, minutes), then publish both into **one** version:
+   `python scripts/tasks.py native-ingest --version 2.0.1` and
+   `python scripts/tasks.py v2 --version 2.0.1 --accept-native`. Full Windows runbook:
+   `docs/WINDOWS.md`. `.github/workflows/native-compile.yml` remains the CI path.
 2. `python scripts/v2/build.py && make v2 VERSION=2.0.1` — passes are reintegrated with
    `openscad.build = native`, failures are quarantined with `DEFECT_UNSUPPORTED_SPEC` and a reason.
 3. Check the native sweep for `DIVERGENT_BACKEND` rows (native and WASM disagreeing) before trusting

@@ -1,5 +1,73 @@
 # Dataset changelog
 
+## PolySet sweep + Windows entry points — 2026-12-12 (tooling; still no data change)
+
+The torx sweep settled that `WASM_CRASH` was environmental. The second measurement gap from
+`docs/EVALUATION.md` §3.3 is bigger and now has a tool: **1,163 of the 2,295 compiled programs
+rendered as a raw `PolySet`, i.e. with no kernel verdict at all**, and were admitted on STL closure
+alone. At ~0.9 s/program on the owner's hardware that is minutes of work, so it is worth doing before
+anything is frozen.
+
+### One pipeline, two sweeps, one version bump
+
+`scripts/native_retest.py` now accepts an arbitrary program list instead of only the pending rows:
+
+```powershell
+python scripts/native_retest.py --poly-set-gap --jobs 4 --openscad $osc   # the 1,163
+python scripts/native_retest.py --programs my_list.jsonl                  # {"uid": ...} or {"id":..., "code":...}
+python scripts/native_retest.py --from-report reports/watertight_recheck.json
+```
+
+Program rows are keyed by **uid**, not by record id, because a kernel verdict is a property of the
+program while one program can back several records (the FA/EN twins); each row carries `id_kind:
+"uid"` and the `record_ids` it covers. `--ingest` **merges** by id into
+`data/v<ver>/native_results.jsonl`, so the torx sweep and the PolySet sweep become one version
+(v2.0.1), not two.
+
+### Every included row now says how its verdict was earned
+
+`validation.geometry_warrant`, one of:
+
+| value | meaning |
+|---|---|
+| `kernel` | the WASM render itself printed a kernel verdict (`manifold / NoError`, `Nef polyhedron`) |
+| `kernel_native` | WASM printed only a `PolySet` census; the native sweep supplied the verdict |
+| `mesh_only` | still a `PolySet` after the native sweep — admitted on STL closure **alone** |
+
+`mesh_only` rows keep the label for the life of the version; they are counted separately in G3
+(`warrant: {...}`) and in `build_summary.geometry_warrant`, and they are never described as
+kernel-verified. A native verdict that *contradicts* the mesh-only admission does not silently
+rewrite the row: it is recorded in `validation.native_kernel.agrees_with_mesh_admission: false`,
+counted in `build_summary.geometry_disputes`, and escalated — the row stays included on the evidence
+it was admitted on.
+
+On the published v2.0.0 the same split reads **1,883 rows `kernel` · 1,636 `mesh_only`** (47 % of rows
+rest on mesh evidence), computed from `audit/compile_results.jsonl` because the frozen schema forbids
+the new field. In v2.0.1 the field is real, and the schema that permits it is inherited-and-extended
+by `bootstrap_version()` (`backend: native`, `compile.status: TOOLING_CRASH` only on native rows,
+`geometry_warrant`, `kernel_verdict`, `native_kernel`).
+
+Two gate fixes fell out of exercising the native path end to end (throwaway 2.0.1 build in
+`build/`, since deleted; no `data/` write):
+
+* **G2** demanded `compile.status == "COMPILED"` from every row, which a native-admitted row cannot
+  say honestly — its WASM compile *did* crash. G2 now accepts exactly the pair (native verdict
+  COMPILED + backend `native` + geometry VALID) and reports `native_admitted`.
+* **G10** measured coverage against the *remaining* pending rows, which is vacuously true after a
+  full adoption. It now measures against the rows that needed a verdict, recorded in
+  `build_summary.native_coverage.pending_ids`.
+
+### Windows entry points (no `make`)
+
+`docs/WINDOWS.md` is the full PowerShell runbook; `scripts/tasks.py` is the runner it uses
+(`status`, `native-summarise`, `native-ingest`, `v2 --accept-native`, `reproduce`, `test`, `eval`,
+`commit --yes`, each with `--dry-run`). It only calls the same modules the Makefile does, through
+`sys.executable`, and sets `VERSION` / `V2_ACCEPT_NATIVE` / `V2_SCRATCH` / `BOSL2_DIR` explicitly.
+
+**Nothing is frozen yet.** `data/v2.0.0` is untouched, no verdict has been ingested, and v2.0.1 does
+not exist until the owner runs the two sweeps and the build.
+
+
 ## Owner native sweep — 2026-12-12 (Windows 11, OpenSCAD nightly 2026.12.12). Results not yet ingested.
 
 The owner ran the full torx sweep with `scripts/native_retest.py`:

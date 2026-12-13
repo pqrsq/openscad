@@ -134,7 +134,7 @@ def param_checks(row: dict) -> list[dict]:
     return checks
 
 
-def native_coverage(data_dir: Path, pending_rows: list[dict]) -> dict:
+def native_coverage(data_dir: Path, pending_rows: list[dict], build_summary: dict | None = None) -> dict:
     """Gate G10: every pending row must have a native verdict, pinned like everything else.
 
     A sweep that covers 235 of 236 rows is not a finished sweep: the uncovered row would fall back
@@ -145,7 +145,10 @@ def native_coverage(data_dir: Path, pending_rows: list[dict]) -> dict:
     if not path.exists():
         path = V.cache_file("native_results.jsonl")
     rows = V.load_jsonl(path) if path.exists() else []
-    pending_ids = {r["id"] for r in pending_rows}
+    # After a full adoption the pending list is empty, so "nothing pending, nothing missing" would be
+    # a vacuous pass.  The build records which rows *needed* a verdict; use that when it is there.
+    recorded = (build_summary or {}).get("native_coverage") or {}
+    pending_ids = set(recorded.get("pending_ids") or []) or {r["id"] for r in pending_rows}
     if not rows:
         return {"status": "SKIP", "pending_rows": len(pending_ids), "native_verdicts": 0,
                 "note": "no native verdicts in this version; torx rows stay PENDING_NATIVE"}
@@ -216,11 +219,30 @@ def main() -> None:
 
     # ---- G2 compile -----------------------------------------------------------------------
     eligible = len(rows)
-    not_compiled = [r["id"] for r in rows if r["validation"]["compile"]["status"] != "COMPILED"]
+
+    def _compiled(r: dict) -> bool:
+        """A row is compiled when *a* pinned toolchain compiled it.
+
+        WASM-crash rows admitted on a native verdict keep `compile.status = TOOLING_CRASH`, because
+        that is the truth about the WASM build -- the native verdict lives in `validation.native`.
+        G2 therefore accepts exactly that pair and nothing else.
+        """
+        st = r["validation"]["compile"]["status"]
+        if st == "COMPILED":
+            return True
+        natural = (r["validation"].get("native") or {})
+        return (st == "TOOLING_CRASH" and r["validation"].get("backend") == "native"
+                and natural.get("verdict") == "COMPILED" and bool(r["validation"]["manifold"].get("verdict") == "VALID"))
+
+    not_compiled = [r["id"] for r in rows if not _compiled(r)]
+    native_admitted = sum(1 for r in rows if r["validation"]["compile"]["status"] != "COMPILED" and _compiled(r))
     excl = Counter(r["exclusion"]["reason"] for r in quarantine + pending)
     gates["G2_compile"] = {
         "status": "PASS" if not not_compiled else "FAIL",
         "eligible": eligible, "compiled": eligible - len(not_compiled), "failed": not_compiled[:10],
+        "native_admitted": native_admitted,
+        "note": ("native_admitted rows compiled on the native toolchain after the WASM build crashed; "
+                 "their compile.status stays TOOLING_CRASH on purpose"),
         "excluded_total": sum(excl.values()), "excluded_by_reason": dict(sorted(excl.items())),
     }
 
@@ -237,14 +259,32 @@ def main() -> None:
         if not ok:
             bad_geo.append(r["id"])
     backends = Counter(r["validation"]["backend"] for r in rows)
+
+    # How each row's geometry was warranted.  v2.0.0 rows do not carry the field (the schema it was
+    # published under forbids unknown keys), so it is computed from the audit's compile log instead:
+    # the point is that the count is visible in every build, not only in the ones that can store it.
+    warrant = Counter(r["validation"].get("geometry_warrant") for r in rows
+                      if r["validation"].get("geometry_warrant"))
+    if not warrant:
+        import mesh_verdict as MV
+
+        comp_w = {c["uid"]: c for c in V.load_jsonl(V.REPO / "audit" / "compile_results.jsonl")}
+        for r in rows:
+            c = comp_w.get(r["groups"]["program_uid"])
+            k = MV.parse_kernel((c or {}).get("stderr_tail") or "")
+            warrant["kernel" if k["valid"] else "mesh_only"] += 1
     gates["G3_geometry"] = {
         "status": "PASS" if not bad_geo else "FAIL",
         "rows": len(rows), "valid_under_declared_backend": len(rows) - len(bad_geo),
+        "warrant": dict(sorted(warrant.items())),
         "backends": dict(backends), "failures": bad_geo[:10],
         "note": "Manifold is primary; rows whose Manifold mesh is not watertight but whose CGAL "
                 "mesh is a valid solid are included with backend=cgal and manifold verdict kept; "
                 "backend=native means the WASM build crashed and the row was admitted on the native "
-                "STL probe, which must supply both the verdict and the measured geometry",
+                "STL probe, which must supply both the verdict and the measured geometry. "
+                "`warrant` says how each row earned its verdict: kernel (the render printed one), "
+                "kernel_native (only a PolySet census under WASM, verdict from the native sweep), or "
+                "mesh_only (still a PolySet: STL closure alone, never counted as kernel-verified)",
     }
 
     # ---- G4 param checks ------------------------------------------------------------------
@@ -344,7 +384,7 @@ def main() -> None:
         "checks": "source_file exists, index in range, prompt+code byte-equal to the source row, sha256 matches",
     }
 
-    gates["G10_native_coverage"] = native_coverage(DATA, pending)
+    gates["G10_native_coverage"] = native_coverage(DATA, pending, build_summary)
 
     summary = {
         "version": V.VERSION,

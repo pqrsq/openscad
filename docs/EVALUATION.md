@@ -126,9 +126,14 @@ Scale of the issue in v2.0.0, measured over the 2,295 compiled programs
 | `PolySet` — no kernel verdict | **1,163** | 1,162 | included on **mesh evidence only** (1,162) · 1 re-rendered |
 | **total** | **2,295** | | |
 
-So roughly half the corpus was admitted with mesh-only evidence.  That is a real weakening of G3 as
-published, it is now measured rather than assumed, and closing it (forcing a render path that yields
-a kernel verdict, or explicitly accepting `POLYSET_UNVERIFIED` rows) is a v2.0.1 item.
+So roughly half the corpus was admitted with mesh-only evidence: **1,883 rows rest on a kernel
+verdict, 1,636 on STL closure alone** (G3 reports this as `warrant`).  In v2.0.1 every included row
+carries the label explicitly (`validation.geometry_warrant`: `kernel` / `kernel_native` / `mesh_only`),
+a program that stays PolySet even natively is recorded as `POLYSET_UNVERIFIED` with the native verdict
+attached, and `build_summary.geometry_disputes` counts any native verdict that contradicts the
+mesh-only admission.  Closing the gap for good would mean changing the programs (a `render()`
+wrapper is a code transform, so it needs provenance and a prompt-sync check), not changing the
+measurement — see `docs/WINDOWS.md`.
 
 ### 3.4 User-library contamination is a reproducibility hazard
 
@@ -199,7 +204,11 @@ make recheck-geometry  # re-measure the 78 "non-watertight" programs (§3.2) -> 
 make native-smoke      # one torx row on a *native* OpenSCAD (owner machine); see §3.1
 make native            # the full 236-row native sweep -> build/native/native_results.jsonl
 python scripts/native_retest.py --summarise build/native/native_results.jsonl   # coverage report
+python scripts/native_retest.py --poly-set-gap --jobs 4 --openscad <native binary>  # the 1,163
+python scripts/tasks.py v2 --version 2.0.1 --accept-native                      # no make needed
 ```
+
+On Windows (no `make`), `docs/WINDOWS.md` has the complete runbook built on `scripts/tasks.py`.
 
 A sweep is publishable only when `--summarise` reports `complete: true` with no problems: every
 pending row covered, no duplicates, the vendored BOSL2 pin on every row, toolchain identity present,

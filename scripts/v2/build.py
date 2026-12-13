@@ -28,6 +28,7 @@ Usage: python scripts/v2/build.py
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -35,6 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v2_lib as V  # noqa: E402
 import lib_data as L  # noqa: E402
+import mesh_verdict as MV  # noqa: E402
 
 DATA = V.DATA
 
@@ -91,6 +93,73 @@ def disposition(rec, verd: dict, source: str, dup_of: str | None) -> tuple[str, 
     return ("include", backend, f"compiled and geometry-valid under {backend}", transforms)
 
 
+UID_RE = re.compile(r"^[0-9a-f]{16}$")
+
+
+def native_program_index() -> dict[str, dict]:
+    """uid -> native verdict for *programs* (the PolySet gap), not pending records.
+
+    These rows answer a different question from `native_index()`: a program that rendered without a
+    kernel verdict under WASM (`top level object is a 3D object (PolySet)`, CGAL cache empty) can be
+    re-rendered natively to find out whether it is a solid.  Keyed by uid because a kernel verdict is
+    a property of the program, while one program can back several records (the FA/EN twins).
+    """
+    path = V.DATA / "native_results.jsonl"
+    if not path.exists():
+        path = V.PUBLISHED / "native_results.jsonl"
+    if not path.exists():
+        return {}
+    out: dict[str, dict] = {}
+    for row in V.load_jsonl(path):
+        rid = row.get("id") or ""
+        if not UID_RE.match(rid):
+            continue
+        if not all(row.get(k) for k in ("openscad_version", "openscad_build", "bosl2_commit", "backend")):
+            continue
+        if row.get("bosl2_commit") != V.BOSL2_COMMIT:
+            continue
+        out[rid] = row
+    return out
+
+
+def geometry_warrant(comp: dict, nv_prog: dict | None,
+                     nv_record: dict | None = None) -> tuple[str, str, dict | None]:
+    """How a row's geometry verdict was warranted, in the order the evidence improves.
+
+        kernel        the WASM render itself printed a kernel verdict (manifold / Nef polyhedron)
+        kernel_native WASM printed only a PolySet census; the native sweep produced the verdict
+        mesh_only     neither did -- still a PolySet -- so the row rests on STL closure alone
+
+    A row that only ever had `mesh_only` evidence keeps that label for its whole life: it is not
+    upgraded by a later measurement of *some other* program, and it is never silently counted as
+    kernel-verified.
+    """
+    wasm = MV.parse_kernel(comp.get("stderr_tail") or "")
+    if wasm["kernel"] in (MV.KERNEL_MANIFOLD, MV.KERNEL_CGAL) and wasm["valid"]:
+        return "kernel", wasm.get("raw_verdict") or "KERNEL_OK", None
+    source = nv_record if (nv_record and nv_record.get("verdict") == "COMPILED") else nv_prog
+    if source and source.get("verdict") == "COMPILED":
+        nv_prog = source
+        block = {
+            "id": nv_prog.get("id"),
+            "kernel_verdict": nv_prog.get("kernel_verdict"),
+            "mesh_verdict": nv_prog.get("mesh_verdict"),
+            "geometry_verdict": nv_prog.get("geometry_verdict"),
+            "open_edges": nv_prog.get("open_edges"),
+            "nonmanifold_edges": nv_prog.get("nonmanifold_edges"),
+            "openscad_version": nv_prog.get("openscad_version"),
+            "openscad_build": nv_prog.get("openscad_build"),
+            "openscad_build_sha256": nv_prog.get("openscad_build_sha256"),
+            "bosl2_commit": nv_prog.get("bosl2_commit"),
+            "backend": nv_prog.get("backend"),
+            "agrees_with_mesh_admission": nv_prog.get("geometry_verdict") == "VALID",
+        }
+        if nv_prog.get("geometry_verdict") == "VALID":
+            return "kernel_native", nv_prog.get("kernel_verdict") or "KERNEL_OK", block
+        return "mesh_only", nv_prog.get("kernel_verdict") or "POLYSET_UNVERIFIED", block
+    return "mesh_only", wasm.get("raw_verdict") or "POLYSET_UNVERIFIED", None
+
+
 def native_index() -> dict[str, dict]:
     """Native-CLI verdicts for the torx rows, if the owner has run native_retest.sh.
 
@@ -105,6 +174,8 @@ def native_index() -> dict[str, dict]:
         return {}
     out, rejected = {}, 0
     for row in V.load_jsonl(path):
+        if UID_RE.match(row.get("id") or ""):
+            continue                      # a program verdict, not a pending record: see native_program_index
         missing = [k for k in ("id", "openscad_version", "openscad_build", "bosl2_commit", "backend")
                    if not row.get(k)]
         if missing or row.get("bosl2_commit") != V.BOSL2_COMMIT:
@@ -201,6 +272,35 @@ def bootstrap_version(has_native: bool = False) -> None:
                     _allow_native(value)
 
         _allow_native(schema["properties"]["validation"])
+        if "geometry_warrant" not in vprops:
+            # how the geometry verdict was earned: WASM kernel, native kernel, or STL closure only
+            vprops["geometry_warrant"] = {
+                "enum": ["kernel", "kernel_native", "mesh_only"],
+                "description": "kernel = the WASM render printed a kernel verdict; kernel_native = "
+                               "WASM printed only a PolySet census and the native sweep supplied the "
+                               "verdict; mesh_only = still a PolySet, admitted on STL closure alone",
+            }
+            vprops["kernel_verdict"] = {"type": ["string", "null"]}
+            vprops["native_kernel"] = {
+                "type": ["object", "null"],
+                "description": "native-CLI program verdict attached to an included row (PolySet gap)",
+                "properties": {
+                    "id": {"type": "string"},
+                    "kernel_verdict": {"type": ["string", "null"]},
+                    "mesh_verdict": {"type": ["string", "null"]},
+                    "geometry_verdict": {"type": ["string", "null"]},
+                    "open_edges": {"type": ["integer", "null"]},
+                    "nonmanifold_edges": {"type": ["integer", "null"]},
+                    "openscad_version": {"type": "string"},
+                    "openscad_build": {"type": "string"},
+                    "openscad_build_sha256": {"type": "string"},
+                    "bosl2_commit": {"type": "string"},
+                    "backend": {"type": "string"},
+                    "agrees_with_mesh_admission": {"type": "boolean"},
+                },
+                "required": ["id", "geometry_verdict", "bosl2_commit"],
+                "additionalProperties": True,
+            }
         if "native" not in vprops:
             # rows admitted on a native-CLI verdict must carry that verdict, or the dataset cannot
             # say which toolchain acquitted them.  The published schema forbids unknown keys
@@ -228,9 +328,13 @@ def bootstrap_version(has_native: bool = False) -> None:
 def main() -> None:
     V.guard_frozen()
     native = native_index()
-    bootstrap_version(has_native=bool(native))
+    native_prog = native_program_index()
+    bootstrap_version(has_native=bool(native) or bool(native_prog))
     verd = V.verdicts()
     included, quarantine, pending, divergent, log = [], [], [], [], []
+    warrants: Counter = Counter()
+    disputes: list[dict] = []
+    pending_all: set[str] = set()      # rows that needed a native verdict, before adoption moves them
     seen_program: dict[str, str] = {}
     counts: dict[str, Counter] = defaultdict(Counter)
 
@@ -254,6 +358,8 @@ def main() -> None:
 
             bucket, reason, detail, transforms = disposition(rec, verd.get(uid, {}), source, dup_of)
             native_block = None
+            if bucket == "pending_native":
+                pending_all.add(rec.record_id)
             if bucket == "pending_native" and rec.record_id in native:
                 bucket, reason, detail = native_disposition(rec, comp, native[rec.record_id])
                 native_block = native[rec.record_id]
@@ -271,6 +377,11 @@ def main() -> None:
             if bucket in ("include", "include_native"):
                 backend = reason  # for includes, `reason` carries the declared backend name
                 row = dict(base)
+                nv_prog = native_prog.get(uid)
+                warrant, kernel_verdict, native_kernel = geometry_warrant(comp, nv_prog, native_block)
+                warrants[warrant] += 1
+                if native_kernel is not None and not native_kernel["agrees_with_mesh_admission"]:
+                    disputes.append({"uid": uid, "id": rec.record_id, **native_kernel})
                 row.update({
                     "params": V.extract_params(rec.code),
                     "deps": {
@@ -308,6 +419,10 @@ def main() -> None:
                         "param_checks": [],           # filled by validate.py (G4)
                         "backend": backend,
                         **({"native": native_block} if bucket == "include_native" else {}),
+                        # only emitted once a program sweep exists, so a v2.0.0 reproduction is
+                        # byte-identical to the published one (and the frozen schema still applies)
+                        **({"geometry_warrant": warrant, "kernel_verdict": kernel_verdict,
+                            "native_kernel": native_kernel} if native_prog else {}),
                     },
                     "groups": {"program_uid": uid, "skeleton_id": L.skeleton_id(rec.prompt),
                                "twin_group": None},   # filled below (needs every row of the program)
@@ -359,17 +474,19 @@ def main() -> None:
 
     # Coverage of the native sweep, so a partial run is visible in the build summary instead of
     # looking like ordinary pending rows.  v2.0.0 has no native verdicts at all -> zeros.
-    pending_ids = {r["id"] for r in pending}
-    covered = pending_ids & set(native)
+    covered = pending_all & set(native)
     native_coverage = {
-        "pending_rows": len(pending_ids),
+        "pending_rows": len(pending_all),
         "native_verdicts": len(native),
         "covered": len(covered),
-        "missing": sorted(pending_ids - set(native))[:20],
+        "missing": sorted(pending_all - set(native)),
+        "pending_ids": sorted(pending_all),
+        "program_verdicts": len(native_prog),
         "accept_native": V.ACCEPT_NATIVE,
-        "note": ("every pending row has a native verdict" if not (pending_ids - set(native)) and native
-                 else "no native verdicts in this version" if not native else
-                 "INCOMPLETE: some pending rows have no native verdict"),
+        "note": ("no native sweep in this version: these rows stay PENDING_NATIVE" if not native
+                 else "every row that needed a native verdict has one" if pending_all and not (pending_all - set(native))
+                 else "no rows needed a native verdict in this build" if not pending_all
+                 else "INCOMPLETE: some pending rows have no native verdict"),
     }
     V.write_jsonl(DATA / "transform_log.jsonl", log)
 
@@ -419,6 +536,12 @@ def main() -> None:
         "pending_native": len(pending),
         "native_divergent": len(divergent),
         "native_coverage": native_coverage,
+        "geometry_warrant": dict(warrants),
+        "geometry_disputes": {"n": len(disputes), "examples": disputes[:5],
+                              "note": ("native kernel verdicts that contradict the mesh-only "
+                                       "admission; the row stays included on the evidence it was "
+                                       "admitted on, and the dispute is escalated, not hidden")
+                              if disputes else "none"},
         "quarantine_by_reason": dict(Counter(r["exclusion"]["reason"] for r in quarantine)),
         "pending_by_reason": dict(Counter(r["exclusion"]["reason"] for r in pending)),
         "divergent_by_reason": dict(Counter(r["exclusion"]["reason"] for r in divergent)),

@@ -63,7 +63,8 @@ sys.path.insert(0, str(REPO / "scripts" / "v2"))
 import mesh_verdict as MV  # noqa: E402
 
 SCRATCH = REPO / "build" / "native"
-DEFAULT_OUT = SCRATCH / "native_results.jsonl"
+DEFAULT_OUT = SCRATCH / "native_results.jsonl"          # torx (pending rows, keyed by record id)
+DEFAULT_PROGRAM_OUT = SCRATCH / "program_results.jsonl"  # any other program sweep (keyed by uid)
 DEFAULT_PENDING = REPO / "data" / "v2.0.0" / "pending_native.jsonl"
 WASM_REFERENCE = {
     "openscad_version": "2025.01.19",
@@ -85,6 +86,80 @@ CRASH_MARKERS = (
     "segmentation fault", "segfault", "assertion", "terminate called", "stack overflow",
     "aborted", "fatal error", "access violation", "stack smashing", "out of memory", "bad_alloc",
 )
+
+
+# --------------------------------------------------------------- program lists (uid space) ---
+UID = re.compile(r"^[0-9a-f]{16}$")
+
+
+def code_by_uid() -> dict[str, dict]:
+    """uid -> {code, record_ids, families}, read from the audit sources; no rendering involved."""
+    sys.path.insert(0, str(REPO / "audit" / "scripts"))
+    import lib_data as L  # noqa: E402
+
+    out: dict[str, dict] = {}
+    for rec in L.load_all(("main", "helical", "newnut")):
+        uid = L.sha256(L.normalize_code(rec.code))[:16]
+        row = out.setdefault(uid, {"id": uid, "id_kind": "uid", "code": rec.code,
+                                   "record_ids": [], "families": []})
+        row["record_ids"].append(rec.record_id)
+        if rec.family not in row["families"]:
+            row["families"].append(rec.family)
+    return out
+
+
+def polyset_uids() -> list[str]:
+    """The programs whose WASM render produced a raw PolySet, i.e. no kernel verdict (§3.3)."""
+    rows = load_jsonl(REPO / "audit" / "compile_results.jsonl")
+    return sorted(r["uid"] for r in rows
+                  if r.get("status") == "COMPILED"
+                  and "Top level object is a 3D object (PolySet)" in (r.get("stderr_tail") or ""))
+
+
+def resolve_programs(args) -> list[dict] | None:
+    """Build the work list for a non-pending sweep: --programs | --poly-set-gap | --from-report.
+
+    Rows are keyed by program uid, because one program can back several records (the FA/EN twins)
+    and a kernel verdict is a property of the program, not of the prompt.  `code` may be supplied
+    inline ({"id": ..., "code": ...}) or resolved from the audit sources by uid.
+    """
+    if not (args.programs or args.poly_set_gap or args.from_report):
+        return None
+    need_lookup = False
+    wanted: list[dict] = []
+    if args.programs:
+        for r in load_jsonl(Path(args.programs)):
+            rid = r.get("id") or r.get("uid")
+            if not rid:
+                raise SystemExit(f"{args.programs}: every row needs 'id' or 'uid'")
+            wanted.append({"id": rid, "id_kind": "uid" if UID.match(rid) else "record",
+                           "code": r.get("code"), "record_ids": r.get("record_ids") or []})
+            need_lookup = need_lookup or not r.get("code")
+    elif args.poly_set_gap:
+        wanted = [{"id": u, "id_kind": "uid", "code": None, "record_ids": []} for u in polyset_uids()]
+        need_lookup = True
+    else:
+        report = json.loads(Path(args.from_report).read_text(encoding="utf-8"))
+        progs = report.get("programs") or []
+        wanted = [{"id": p["uid"], "id_kind": "uid", "code": p.get("code"),
+                   "record_ids": p.get("record_ids") or []} for p in progs]
+        need_lookup = any(not r["code"] for r in wanted)
+
+    if need_lookup:
+        table = code_by_uid()
+        missing = []
+        for r in wanted:
+            if r["code"]:
+                continue
+            src = table.get(r["id"])
+            if not src:
+                missing.append(r["id"])
+                continue
+            r["code"] = src["code"]
+            r["record_ids"] = r["record_ids"] or src["record_ids"]
+        if missing:
+            raise SystemExit(f"{len(missing)} ids could not be resolved to code: {missing[:8]}")
+    return wanted
 
 
 # ---------------------------------------------------------------------------------- toolchain --
@@ -273,6 +348,8 @@ def run_row(row: dict, openscad: Path, tc: dict, backend: str, timeout: int, kee
 
     rec = {
         "id": rid,
+        "id_kind": row.get("id_kind", "record"),
+        "record_ids": row.get("record_ids") or [],
         "verdict": verdict,
         "error_class": error_class,
         "detail": detail,
@@ -319,7 +396,7 @@ def _hist(rows: list[dict], key: str) -> dict:
     return dict(sorted(counts.items()))
 
 
-def summarise(results_path: Path, pending_path: Path) -> dict:
+def summarise(results_path: Path, expected: list[dict]) -> dict:
     """Audit a finished sweep *before* it is allowed to become a dataset version.
 
     A sweep that covers 235 of 236 rows must not silently become v2.0.1: the missing row would look
@@ -328,7 +405,7 @@ def summarise(results_path: Path, pending_path: Path) -> dict:
     partial or unpinned sweep.
     """
     rows = load_jsonl(results_path)
-    pending = load_jsonl(pending_path)
+    pending = expected
     want = [r["id"] for r in pending]
     want_set = set(want)
     got = [r.get("id") for r in rows]
@@ -370,7 +447,7 @@ def summarise(results_path: Path, pending_path: Path) -> dict:
         "host": (rows[0].get("host") if rows else None),
     }
     report["problems"] = [p for p in (
-        f"{len(missing)} pending rows have no verdict: {missing[:8]}" if missing else "",
+        f"{len(missing)} expected rows have no verdict: {missing[:8]}" if missing else "",
         f"{len(dupes)} ids appear more than once: {dupes[:8]}" if dupes else "",
         f"{len(extra)} ids are not in the pending list: {extra[:8]}" if extra else "",
         f"{len(bad_pin)} rows carry a different BOSL2 pin than the vendored one" if bad_pin else "",
@@ -382,9 +459,13 @@ def summarise(results_path: Path, pending_path: Path) -> dict:
     return report
 
 
-def ingest(out: Path, version: str, pending_path: Path, allow_partial: bool) -> Path:
-    """Publish a finished sweep into a new version directory.  The only door into data/."""
-    report = summarise(out, pending_path)
+def ingest(out: Path, version: str, expected: list[dict], allow_partial: bool) -> Path:
+    """Publish a finished sweep into a new version directory.  The only door into data/.
+
+    Merges into an existing `native_results.jsonl` (latest row wins per id), so the torx sweep and a
+    later PolySet sweep land in ONE file for ONE version bump instead of two versions.
+    """
+    report = summarise(out, expected)
     print(json.dumps({k: report[k] for k in ("rows", "pending_rows", "covered", "complete",
                                              "verdicts", "geometry", "mesh", "admissible")}, indent=1))
     if report["problems"] and not allow_partial:
@@ -397,8 +478,17 @@ def ingest(out: Path, version: str, pending_path: Path, allow_partial: bool) -> 
                          f"instead of writing verdicts into it")
     target_dir.mkdir(parents=True, exist_ok=True)
     target = target_dir / "native_results.jsonl"
-    shutil.copyfile(out, target)          # the audit summary stays in build/native/, not in data/
-    print(f"ingested -> {target.relative_to(REPO)}  ({report['rows']} rows)")
+    merged: dict[str, dict] = {}
+    if target.exists():                   # a previous sweep of a different kind: torx, then PolySet
+        for r in load_jsonl(target):
+            merged[r.get("id")] = r
+    before = len(merged)
+    for r in load_jsonl(out):
+        merged[r.get("id")] = r
+    target.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in merged.values()),
+                      encoding="utf-8")
+    print(f"ingested -> {target.relative_to(REPO)}  ({report['rows']} rows this sweep, "
+          f"{before} previously, {len(merged)} total)")
     return target
 
 
@@ -421,7 +511,17 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--openscad", help="path to the native openscad binary (Windows: openscad.exe)")
     ap.add_argument("--pending", default=str(DEFAULT_PENDING), help="rows awaiting a native verdict")
-    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--programs", metavar="JSONL",
+                    help="sweep an arbitrary program list instead of the pending rows: each line needs "
+                         "'id' (or 'uid') and optionally 'code'")
+    ap.add_argument("--poly-set-gap", action="store_true",
+                    help="sweep exactly the programs whose rendered top-level object was a PolySet, "
+                         "i.e. those with no kernel verdict in audit/compile_results.jsonl")
+    ap.add_argument("--from-report", metavar="JSON",
+                    help="sweep the uids listed in a report (e.g. reports/watertight_recheck.json)")
+    ap.add_argument("--out", default=None,
+                    help=f"results file (default: {DEFAULT_OUT.name} for pending rows, "
+                         f"{DEFAULT_PROGRAM_OUT.name} for a program sweep)")
     ap.add_argument("--jobs", type=int, default=1, help="parallel renders (default 1: timings stay comparable)")
     ap.add_argument("--timeout", type=int, default=300, help="per-program wall-clock timeout, seconds")
     ap.add_argument("--backend", default="Manifold", choices=["Manifold", "CGAL"])
@@ -443,25 +543,33 @@ def main() -> None:
                          "(refused when that version is frozen)")
     args = ap.parse_args()
 
-    out = Path(args.out).expanduser().resolve()
+    programs = resolve_programs(args)
+    if args.out:
+        out = Path(args.out).expanduser().resolve()
+    elif programs is not None:
+        out = (SCRATCH / DEFAULT_PROGRAM_OUT.name).resolve()
+    else:
+        out = DEFAULT_OUT.resolve()
     refuse_frozen_target(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     SCRATCH.mkdir(parents=True, exist_ok=True)
 
-    pending = load_jsonl(Path(args.pending))
+    # `expected` is the full list the sweep is accountable for; `work` is what this invocation runs.
+    expected = programs if programs is not None else load_jsonl(Path(args.pending))
+    pending = list(expected)
     if args.only:
         want = set(args.only)
         pending = [r for r in pending if r["id"] in want]
         missing = want - {r["id"] for r in pending}
         if missing:
-            raise SystemExit(f"not in {args.pending}: {sorted(missing)}")
+            raise SystemExit(f"not in the work list: {sorted(missing)}")
     if args.limit:
         pending = pending[: args.limit]
     if args.smoke:
         pending = pending[:1]
 
     if args.summarise:
-        report = summarise(Path(args.summarise), Path(args.pending))
+        report = summarise(Path(args.summarise), expected)
         Path(args.summarise).with_suffix(".summary.json").write_text(
             json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps({k: report[k] for k in ("rows", "pending_rows", "covered", "complete",
@@ -481,7 +589,7 @@ def main() -> None:
 
     if args.ingest and out.exists() and not args.fresh:
         # --ingest alone publishes what is already on disk; it must not need OpenSCAD on PATH
-        ingest(out, args.ingest, Path(args.pending), args.allow_partial)
+        ingest(out, args.ingest, expected, args.allow_partial)
         return
 
     openscad = find_openscad(args.openscad)
@@ -540,7 +648,7 @@ def main() -> None:
           f"--ingest <version> once a version is not frozen.")
 
     if args.ingest:
-        ingest(out, args.ingest, Path(args.pending), args.allow_partial)
+        ingest(out, args.ingest, expected, args.allow_partial)
 
     if args.smoke:
         r = results[0]
