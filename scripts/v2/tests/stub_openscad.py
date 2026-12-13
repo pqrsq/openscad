@@ -16,6 +16,7 @@ that text.  The model is chosen by markers in the .scad source:
 user-library isolation canary (the real OpenSCAD always searches its user library directory).
 """
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -80,6 +81,10 @@ def main() -> int:
         return 2
 
     code = src.read_text(encoding="utf-8", errors="replace")
+    # real OpenSCAD says this and writes nothing; the eval harness must see EMPTY_OBJECT, not a pass
+    if not re.sub(r"//[^\n]*|/\*.*?\*/", "", code, flags=re.S).strip():
+        sys.stderr.write("Current top level object is empty.\n")
+        return 0
     if "pulley-generator" in code:
         if os.environ.get("STUB_LEAK") == "1":
             write_stl(out, BOX_V, BOX_F)

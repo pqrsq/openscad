@@ -254,7 +254,7 @@ def main() -> None:
         "assertion_problems": problems,
         "balanced": not problems,
     }
-    (DATA / "split_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    V.write_json(DATA / "split_summary.json", summary, indent=2)
     print(json.dumps({k: summary[k] for k in ("splits", "pct", "groups", "ood_rows", "in_domain_rows",
                                               "leakage", "assertion_problems")}, indent=2, ensure_ascii=False))
     if problems:

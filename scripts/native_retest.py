@@ -695,7 +695,7 @@ def main() -> None:
     results: list[dict] = []
     t0 = time.time()
     mode = "a" if (args.resume and out.exists()) else "w"
-    with open(out, mode, encoding="utf-8") as fh:
+    with open(out, mode, encoding="utf-8", newline="\n") as fh:   # never "\r\n": see docs/...
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
             futs = {ex.submit(run_row, r, openscad, tc, args.backend, args.timeout, args.keep_stl,
                               isolation, args.force_kernel_wrap): r["id"] for r in todo}

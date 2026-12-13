@@ -104,7 +104,7 @@ def main() -> None:
         "all_match": all(r["match"] for r in results) and all(r["cache_key_match"] for r in results),
         "results": results,
     }
-    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    V.write_json(OUT, payload, indent=2)
     print(json.dumps({k: payload[k] for k in ("sampled", "strata_sampled", "cache_key_mismatches", "all_match")},
                      indent=2, ensure_ascii=False))
     if not payload["all_match"]:

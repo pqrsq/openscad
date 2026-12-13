@@ -159,6 +159,10 @@ Rebuilds v2.0.0 into `build\v2.0.0-repro\` and diffs the manifest. Expect
 
 ```powershell
 python scripts/tasks.py test
+
+# the eval harness needs a renderer: it is the same binary the sweep uses
+python scripts/tasks.py eval --openscad $osc --fixtures
+python scripts/tasks.py eval --openscad $osc --gold
 git status --short
 python scripts/tasks.py commit --message "v2.0.1: ..." --yes
 git push origin arena/5ee4e2f1-openscad

@@ -19,6 +19,28 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def diff_kind(a: Path, b: Path) -> str:
+    """Name the *kind* of difference, because nine opaque hashes cost the owner a round trip.
+
+    A file that differs only by CRLF is a platform bug in a writer, not a content change; saying so
+    is the difference between a five-minute fix and a hunt through the build.
+    """
+    if not b.exists():
+        return "missing"
+    x, y = a.read_bytes(), b.read_bytes()
+    if x == y:
+        return ""
+    if x.replace(b"\r\n", b"\n") == y.replace(b"\r\n", b"\n"):
+        return "LINE ENDINGS ONLY (CRLF vs LF): a writer used text mode"
+    xl, yl = x.splitlines(), y.splitlines()
+    if len(xl) != len(yl):
+        return f"line count {len(xl)} vs {len(yl)}"
+    for i, (p, q) in enumerate(zip(xl, yl)):
+        if p != q:
+            return f"first difference at line {i + 1}"
+    return "content differs"
+
+
 def main() -> None:
     published = V.PUBLISHED
     scratch = V.REPO / "build" / f"v{V.VERSION}-repro"
@@ -42,11 +64,12 @@ def main() -> None:
         got = sha(b) if b.exists() else None
         match = got == want
         ok &= match
-        rows.append((name, want, got, match))
+        rows.append((name, want, got, match, diff_kind(a, b) if not match else ""))
 
-    print(f"{'file':34} {'status':6} sha256")
-    for name, want, got, match in rows:
-        print(f"{name:34} {'SAME' if match else 'DIFF':6} {want[:16]}{'' if match else '  -> ' + str(got)[:16]}")
+    print(f"{'file':34} {'status':6} sha256               diagnosis")
+    for name, want, got, match, why in rows:
+        print(f"{name:34} {'SAME' if match else 'DIFF':6} {want[:16]}"
+              f"{'' if match else '  -> ' + str(got)[:16] + ('  ' + why if why else '')}")
 
     extra = sorted({p.relative_to(scratch).as_posix() for p in scratch.rglob('*')
                     if p.is_file()}) if scratch.exists() else []

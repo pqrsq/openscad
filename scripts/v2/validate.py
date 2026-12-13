@@ -390,7 +390,7 @@ def main() -> None:
             p = V.cache_file(name.split("/")[-1])
         h = hashlib.sha256(p.read_bytes()).hexdigest()
         man.append(f"{h}  {name}")
-    (DATA / "manifest.sha256").write_text("\n".join(man) + "\n", encoding="utf-8")
+    V.write_text_exact(DATA / "manifest.sha256", "\n".join(man) + "\n")
     frozen = [l for l in man if "test_" in l]
     gates["G7_test_frozen"] = {
         "status": "PASS" if len(frozen) == 2 else "FAIL",
@@ -439,7 +439,7 @@ def main() -> None:
                    "sources_in": sum(sum(v.values()) for v in build_summary["sources"].values())},
         "gates": gates,
     }
-    (DATA / "gates.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    V.write_json(DATA / "gates.json", summary, indent=2)
 
     print(f"{'gate':24} {'status':6} evidence")
     for k, v in gates.items():

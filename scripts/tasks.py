@@ -179,6 +179,12 @@ def cmd_eval(args, dry_run: bool) -> int:
     cmd = [PY, str(SCRIPTS / "eval" / "harness.py")]
     if args.limit:
         cmd += ["--limit", str(args.limit)]
+    if args.openscad:
+        cmd += ["--openscad", args.openscad]
+    if args.fixtures:
+        cmd.append("--fixtures")
+    if args.gold:
+        cmd.append("--gold")
     return run(cmd, _env(args.version), dry_run)
 
 
@@ -235,6 +241,9 @@ def main() -> None:
     p.set_defaults(func=cmd_eval)
     p.add_argument("--version", default="2.0.0")
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--openscad", help="path to openscad.exe/.com (else OSCAD_BIN, PATH)")
+    p.add_argument("--gold", action="store_true", help="calibrate against the dataset's own answers")
+    p.add_argument("--fixtures", action="store_true", help="the eight known defect programs")
 
     p = sub.add_parser("commit")
     p.set_defaults(func=cmd_commit)

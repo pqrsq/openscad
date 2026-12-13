@@ -38,7 +38,7 @@ for r in rows:
     r["n_bodies"] = g.get("n_bodies", r.get("n_bodies"))
     r["probe"] = "backfilled from the CGAL STL"
     changed += 1
-with open(SRC, "w", encoding="utf-8") as fh:
+with open(SRC, "w", encoding="utf-8", newline="\n") as fh:
     for r in rows:
         fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 print(f"{len(rows)} rows, {changed} backfilled, {len(missing)} STL missing: {missing[:5]}")

@@ -126,7 +126,7 @@ def main() -> None:
                 "them is a v2.0.1 decision and needs the owner.",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    V.write_json(OUT, report, indent=1)
     print(json.dumps(summary, indent=1))
     print(f"report -> {OUT.relative_to(REPO)}")
 

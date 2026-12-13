@@ -107,13 +107,11 @@ def native_program_index() -> dict[str, dict]:
     re-rendered natively to find out whether it is a solid.  Keyed by uid because a kernel verdict is
     a property of the program, while one program can back several records (the FA/EN twins).
     """
-    path = V.DATA / "native_results.jsonl"
-    if not path.exists():
-        path = V.PUBLISHED / "native_results.jsonl"
-    if not path.exists():
+    rows = _native_rows()
+    if not rows:
         return {}
     out: dict[str, dict] = {}
-    for row in V.load_jsonl(path):
+    for row in rows:
         rid = row.get("id") or ""
         if not UID_RE.match(rid):
             continue
@@ -183,6 +181,30 @@ def emits_warrant(native: dict, native_prog: dict) -> bool:
     return bool(native or native_prog)
 
 
+def native_input_files() -> list[Path]:
+    """Where native verdicts may come from, in order.
+
+    A reproduction reads the version being reproduced, never whatever draft happens to sit next to
+    it: `PUBLISHED` used to resolve to a staged v2.0.1 draft whose 1,399 verdicts then stamped
+    warrant fields into a reproduction of v2.0.0.  Ambient state must not change reproduced bytes.
+    """
+    paths = [V.DATA / "native_results.jsonl", V.SELF / "native_results.jsonl"]
+    if not V.SCRATCH:
+        paths.append(V.PUBLISHED / "native_results.jsonl")
+    out: list[Path] = []
+    for p in paths:
+        if p not in out:
+            out.append(p)
+    return out
+
+
+def _native_rows() -> list[dict]:
+    for p in native_input_files():
+        if p.exists():
+            return V.load_jsonl(p)
+    return []
+
+
 def native_index() -> dict[str, dict]:
     """Native-CLI verdicts for the torx rows, if the owner has run native_retest.sh.
 
@@ -190,13 +212,11 @@ def native_index() -> dict[str, dict]:
     backend flag, WASM reference).  A native verdict without that metadata is ignored: an
     unpinned verdict cannot be compared with a pinned one.
     """
-    path = V.DATA / "native_results.jsonl"
-    if not path.exists():
-        path = V.PUBLISHED / "native_results.jsonl"
-    if not path.exists():
+    rows = _native_rows()
+    if not rows:
         return {}
     out, rejected = {}, 0
-    for row in V.load_jsonl(path):
+    for row in rows:
         if UID_RE.match(row.get("id") or ""):
             continue                      # a program verdict, not a pending record: see native_program_index
         missing = [k for k in ("id", "openscad_version", "openscad_build", "bosl2_commit", "backend")
@@ -391,7 +411,7 @@ def bootstrap_version(has_native: bool = False) -> None:
     schema = json.loads(target.read_text(encoding="utf-8"))
     changes = extend_schema_for_native(schema) if has_native else []
     if changes:
-        target.write_text(json.dumps(schema, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        V.write_json(target, schema, indent=2)
         print("schema extended for native verdicts:")
         for c in changes:
             print(f"  + {c}")
@@ -617,7 +637,7 @@ def main() -> None:
                        "cgal": {"verdict": cgal.get("geometry_verdict"), "watertight": cgal.get("watertight"),
                                 "n_bodies": cgal.get("n_bodies")}})
     triage_counts = dict(Counter(t["category"] for t in triage))
-    (DATA / "geometry_triage.json").write_text(json.dumps({
+    V.write_json(DATA / "geometry_triage.json", {
         "question": "the 180 GEOMETRY_SUSPECT rows from audit §3, categorised before any fix",
         "categories": {
             "ENVIRONMENT_LIMITATION": "Manifold mesh not watertight, CGAL mesh is a valid solid -> "
@@ -630,7 +650,7 @@ def main() -> None:
         "fixes_applied": 0,
         "fixable_found": 0,
         "rows": triage,
-    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    })
 
     summary = {
         "version": V.VERSION,
@@ -657,7 +677,7 @@ def main() -> None:
         "unique_programs_included": len({r["groups"]["program_uid"] for r in included}),
         "fixes_applied": 0,
     }
-    (DATA / "build_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    V.write_json(DATA / "build_summary.json", summary, indent=2)
     print(json.dumps(summary, indent=2, ensure_ascii=False))
 
 

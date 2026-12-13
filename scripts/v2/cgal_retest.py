@@ -43,7 +43,7 @@ def main() -> None:
     print(f"{len(bad)} non-valid programs, {len(done)} already retested, {len(todo)} to go")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT, "a", encoding="utf-8") as fh:
+    with open(OUT, "a", encoding="utf-8", newline="\n") as fh:
         def work(uid: str) -> dict:
             meta = R.run_one(uid, codes[uid]["code"], "CGAL")
             stl = Path(meta["stl"]) if meta.get("stl") else None

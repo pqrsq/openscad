@@ -66,7 +66,7 @@ def main() -> None:
         print(f"  {spec:8} screw={'ok' if results['screw']['ok'] else 'FAIL':4} "
               f"nut={'ok' if results['nut']['ok'] else 'FAIL'}", flush=True)
         OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps(prev, indent=2, sort_keys=True), encoding="utf-8")
+        V.write_json(OUT, prev, indent=2, sort_keys=True)
     ok = [s for s, v in prev.items() if v["screw"]["ok"] or v["nut"]["ok"]]
     print(json.dumps({"specs": len(prev), "usable": len(ok), "unusable": sorted(set(prev) - set(ok))}, indent=2))
 

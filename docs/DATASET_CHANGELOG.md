@@ -1,5 +1,87 @@
 # Dataset changelog
 
+## v2.0.1 blocker round 4 — 2026-12-12. Windows: newline translation, and a draft hijacking the parent.
+
+Two Windows-only failures, and they were two different bugs wearing the same coat.
+
+### A. `G9(i)` reproduction failed on all nine files — diagnosed, not guessed
+
+The owner's report gave nine pairs of hashes. Eight of nine reproduce **exactly** as the
+CRLF-transformed bytes of the published files, and the ninth does not:
+
+| file | published | CRLF-simulated | owner's build |
+|---|---|---|---|
+| `split_train.jsonl` | `a9e0b664…` | `54cb50fb…` | `54cb50fb…` ✓ |
+| `split_val.jsonl` | `4a43c7aa…` | `9f26bae5…` | `9f26bae5…` ✓ |
+| `split_test_in_domain.jsonl` | `537e66b8…` | `ab4627fb…` | `ab4627fb…` ✓ |
+| `split_test_ood.jsonl` | `7881582f…` | `d43d2d3a…` | `d43d2d3a…` ✓ |
+| `quarantine.jsonl` | `1dcbe854…` | `96bf27e3…` | `96bf27e3…` ✓ |
+| `pending_native.jsonl` | `8fd4d99c…` | `58d601d5…` | `58d601d5…` ✓ |
+| `cache/cgal_retest.jsonl` | `9e693290…` | `faaf970d…` | `faaf970d…` ✓ |
+| `cache/spec_probe.json` | `1aeb0127…` | `1a4a348e…` | `1a4a348e…` ✓ |
+| `dataset.jsonl` | `5cb558ab…` | `8d002e33…` | `7abd6a14…` ✗ |
+
+So: **eight files were CRLF** — `open(path, "w")` and `Path.write_text()` map `\n` to `os.linesep`,
+so the same corpus written on Windows is a different file, byte for byte. And **`dataset.jsonl` was
+something else**, because reproduction is not broken on every platform: `make v2-reproduce` passes
+here, with the published hashes, on unmodified inputs.
+
+Cause of the ninth, found by reproducing the owner's state: `PUBLISHED` is resolved with
+`git ls-files data`, which reports the **index**. A staged-but-uncommitted `data/v2.0.1` draft — one
+`git add -A` is enough — therefore counted as "published", became the parent of the v2.0.0
+reproduction, and its 1,399 native verdicts stamped `geometry_warrant` / `kernel_verdict` /
+`native_kernel` into 3,519 reproduced rows. Splits, quarantine and pending are id lists and did not
+change; only `dataset.jsonl` did. Reproduced locally before fixing: `PUBLISHED -> data/v2.0.1`.
+
+### Fixed
+
+* **All artefact writes are byte-exact.** `V.write_text_exact()` / `V.write_json()` write UTF-8 bytes;
+  `write_jsonl()` builds the text and writes once. Converted every writer in `scripts/v2/`,
+  `scripts/eval/`, and pinned `newline="\n"` on the two append-mode logs. A static test
+  (`scripts/v2/tests/test_byte_exact.py`) now fails the suite if any writer in `scripts/` uses
+  `write_text()` or a text-mode `open()` without `newline=` — this class of bug is invisible on POSIX,
+  so it needs a test that does not depend on the platform.
+* **`published` means committed at HEAD.** `_published_dir()` and the cache fallback use
+  `manifest_status()` (`git cat-file -e HEAD:`), never the index. A staged draft can no longer become
+  another version's parent, feed its cache, or leak its verdicts.
+* **A reproduction only consumes its own version's inputs.** `native_input_files()` reads the version
+  directory and `SELF`; other versions are consulted only for a *new* build, never in scratch
+  reproduction mode.
+* **`compare.py` names the kind of difference** instead of printing two hashes: "LINE ENDINGS ONLY
+  (CRLF vs LF): a writer used text mode", "missing", "line count 3519 vs 3518", "first difference at
+  line 1204". Nine opaque hashes cost a round trip; a named cause costs five minutes.
+
+Verified with the owner's exact state staged (a draft `data/v2.0.1` with 236 verdicts and a manifest,
+`git add`ed): `PUBLISHED -> data/v2.0.0`, `native_verdicts 0`, `G9(i) reproduction: PASS (9 files)`,
+`ALL GATES: PASS`.
+
+### B. The eval harness had no renderer on Windows — and blamed the model for it
+
+Seven of eighteen eval tests failed, all in the same shape: programs that should be
+`EMPTY_OBJECT` / `MISSING_LIBRARY` / `DEGENERATE_BBOX` came back `COMPILE_ERROR`, and a valid cube
+was rejected with `checks=[]`. The harness called the node/WASM renderer that only ever existed in the
+Linux audit sandbox; on Windows it could not run, and the failure was folded into a verdict about the
+*program*. (The four that "passed" were passing for the wrong reason: everything failed to compile.)
+
+* **Renderer resolution, same as the native sweep**: `--openscad <path>` / `OSCAD_BIN`, then PATH, then
+  the Windows install paths, then the node/WASM build, then nothing. `python scripts/tasks.py eval
+  --openscad "<path>"` passes it through.
+* **No renderer is `UNTESTABLE_TOOLING`, never `COMPILE_ERROR`.** `classify()` returns
+  `UNTESTABLE / UNTESTABLE_TOOLING` before any branch that could blame the model, `evaluate_one`
+  reports `checks: []`, and the summary counts untestable rows separately with the rate computed over
+  *rendered* parts only (`rate: null` when nothing was rendered). The CLI exits 2 with the reason.
+* **Native rendering is the default when available**: `openscad --backend Manifold -o out.stl in.scad`,
+  with empty-object detection (`Current top level object is empty` / zero facets) and missing-include
+  detection (`Can't open include file`/`library`) so a library gap is named as one.
+* **Tests know the difference.** Geometry assertions are skipped when no real renderer exists; a
+  separate class asserts the UNTESTABLE behaviour in both directions (a valid part and a broken import
+  are both UNTESTABLE, never REJECT); and a plumbing class drives the native path through a stub and
+  asserts a stub is recognised as a stub, never as the owner's toolchain. The fixture test now asserts
+  the *class* of rejection (never accepted, never blamed on the environment) rather than one exact
+  label, which was asserting the toolchain's mood.
+* `test_harness.py` opens every file through a context manager (the ResourceWarnings).
+
+
 ## v2.0.1 blocker round 3 — 2026-12-12. The schema the build was validating against never learned the new fields.
 
 The owner's third run built a *correct* corpus — 3,755 rows, 236 native-admitted, `geometry_disputes 0`,

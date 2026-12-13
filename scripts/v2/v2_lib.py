@@ -41,16 +41,38 @@ DATA = (REPO / "build" / f"v{VERSION}-repro") if SCRATCH else (REPO / "data" / f
 # VERSION=2.0.0 that is itself, for VERSION=2.0.1 it is data/v2.0.0.  Keeping them apart is what
 # lets a bump inherit the frozen schema/cache/native verdicts without ever writing to them.
 SELF = REPO / "data" / f"v{VERSION}"
+def manifest_status(manifest: Path) -> str:
+    """'absent' | 'scratch' | 'published'.
+
+    *published* means the manifest is **committed in git** -- that is what freezing is about: the
+    bytes someone can check out.  A manifest that merely exists on disk is a *scratch* build: it was
+    never published, so it may be rebuilt.  The distinction matters because a failed local build
+    writes its manifest before anyone looks at the gates; treating that file as a publication
+    deadlocks the pipeline (verdicts cannot be ingested into it, and nobody dares delete it).
+    """
+    if not manifest.exists():
+        return "absent"
+    try:
+        rel = manifest.relative_to(REPO)
+    except ValueError:                     # outside this checkout: cannot be published here
+        return "scratch"
+    try:
+        # in the *committed tree*, not the index: a staged-but-uncommitted build is still scratch
+        tracked = subprocess.run(["git", "cat-file", "-e", f"HEAD:{rel.as_posix()}"],
+                                 cwd=REPO, capture_output=True, text=True)
+        return "published" if tracked.returncode == 0 else "scratch"
+    except Exception:  # noqa: BLE001 - git absent: be conservative, and say which way
+        return "published"
+
+
 def _published_dir() -> Path:
     """Newest data/v*/ holding a *committed* manifest.  An uncommitted half-built version is not
     published, so it can never become the source of another version's inputs."""
-    cands = sorted(p for p in (REPO / "data").glob("v*/manifest.sha256")) if (REPO / "data").exists() else []
-    try:
-        tracked = set(subprocess.run(["git", "ls-files", "data"], cwd=REPO, capture_output=True,
-                                     text=True).stdout.split())
-    except Exception:  # noqa: BLE001 - git absent: any manifest counts
-        tracked = {str(p.relative_to(REPO)) for p in cands}
-    ok = [p for p in cands if str(p.relative_to(REPO)) in tracked]
+    cands = sorted(p for p in (REPO / "data").glob("v*/manifest.sha256")) \
+        if (REPO / "data").exists() else []
+    # `git ls-files` reports the index: a staged-but-uncommitted draft would count as published and
+    # could then be read as another version's parent.  Committed at HEAD is the only authority.
+    ok = [p for p in cands if manifest_status(p) == "published"]
     return ok[-1].parent if ok else SELF
 
 
@@ -58,7 +80,16 @@ PUBLISHED = _published_dir()
 CACHE = DATA / "cache"
 
 # older version directories whose cache may be reused as *input* (never written)
-CACHE_FALLBACK = sorted({p for p in (REPO / "data").glob("v*/cache")}) if (REPO / "data").exists() else []
+def _published_caches() -> list[Path]:
+    """Caches of *published* versions only: a draft must not feed a published version's build."""
+    if not (REPO / "data").exists():
+        return []
+    out = [p for p in sorted({q for q in (REPO / "data").glob("v*/cache")})
+           if manifest_status(p.parent / "manifest.sha256") == "published"]
+    return out
+
+
+CACHE_FALLBACK = _published_caches()
 
 NATIVE_RESULTS_KEYS = ("id", "openscad_version", "openscad_build", "openscad_build_sha256",
                        "bosl2_commit", "backend", "flags", "wasm_reference", "verdict",
@@ -114,30 +145,6 @@ def cache_key(code: str, backend: str, build: str | None = None) -> str:
     parts = [L.sha256(L.normalize_code(code)), NORM_VERSION, BOSL2_COMMIT, build or OPENSCAD_BUILD,
              backend, RENDER_FLAGS]
     return sha256("|".join(parts))[:32]
-
-
-def manifest_status(manifest: Path) -> str:
-    """'absent' | 'scratch' | 'published'.
-
-    *published* means the manifest is **committed in git** -- that is what freezing is about: the
-    bytes someone can check out.  A manifest that merely exists on disk is a *scratch* build: it was
-    never published, so it may be rebuilt.  The distinction matters because a failed local build
-    writes its manifest before anyone looks at the gates; treating that file as a publication
-    deadlocks the pipeline (verdicts cannot be ingested into it, and nobody dares delete it).
-    """
-    if not manifest.exists():
-        return "absent"
-    try:
-        rel = manifest.relative_to(REPO)
-    except ValueError:                     # outside this checkout: cannot be published here
-        return "scratch"
-    try:
-        # in the *committed tree*, not the index: a staged-but-uncommitted build is still scratch
-        tracked = subprocess.run(["git", "cat-file", "-e", f"HEAD:{rel.as_posix()}"],
-                                 cwd=REPO, capture_output=True, text=True)
-        return "published" if tracked.returncode == 0 else "scratch"
-    except Exception:  # noqa: BLE001 - git absent: be conservative, and say which way
-        return "published"
 
 
 def is_frozen() -> bool:
@@ -286,13 +293,29 @@ def provenance(rec, index: int, transforms: list | None = None) -> dict:
     }
 
 
+def write_text_exact(path: Path, text: str) -> None:
+    """Write UTF-8 bytes, never a platform-dependent newline translation.
+
+    Text mode maps "\n" to os.linesep, so the same corpus written on Windows produced files that
+    differed from the published ones in every line -- nine of nine manifest entries -- while every
+    count and gate matched.  Bytes are the only representation that means the same thing everywhere.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text.encode("utf-8"))
+
+
+def write_json(path: Path, obj, indent: int | None = 2, sort_keys: bool = False) -> None:
+    write_text_exact(path, json.dumps(obj, indent=indent, sort_keys=sort_keys, ensure_ascii=False)
+                     + ("\n" if indent is not None else ""))
+
+
 def write_jsonl(path: Path, rows) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
-    n = 0
-    with open(path, "w", encoding="utf-8") as fh:
-        for r in rows:
-            fh.write(json.dumps(r, ensure_ascii=False, sort_keys=False) + "\n")
-            n += 1
+    lines, n = [], 0
+    for r in rows:
+        lines.append(json.dumps(r, ensure_ascii=False, sort_keys=False) + "\n")
+        n += 1
+    write_text_exact(path, "".join(lines))        # one write, byte-exact, on every platform
     return n
 
 
