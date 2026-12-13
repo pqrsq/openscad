@@ -240,112 +240,177 @@ def native_disposition(rec, comp: dict, nv: dict) -> tuple[str, str, str]:
             f"{nv.get('verdict')}; escalated to owner")
 
 
-def bootstrap_version(has_native: bool = False) -> None:
-    """A new version directory inherits the schema of the latest published one.
+NATIVE_KERNEL_PROPS = {
+    "id": {"type": "string"},
+    "kernel_verdict": {"type": ["string", "null"]},
+    "mesh_verdict": {"type": ["string", "null"]},
+    "geometry_verdict": {"type": ["string", "null"]},
+    "open_edges": {"type": ["integer", "null"]},
+    "nonmanifold_edges": {"type": ["integer", "null"]},
+    "openscad_version": {"type": "string"},
+    "openscad_build": {"type": "string"},
+    "openscad_build_sha256": {"type": "string"},
+    "bosl2_commit": {"type": "string"},
+    "backend": {"type": "string"},
+    "agrees_with_mesh_admission": {"type": "boolean"},
+    "evidence": {"enum": ["neutral", "against"],
+                 "description": "neutral = says nothing new about solidity (e.g. still a PolySet); "
+                                "against = contradicts the mesh-only admission and is escalated"},
+    "kernel_probe": {"type": "string",
+                     "description": "set when the verdict came from a forced kernel probe on a "
+                                    "verification copy; such a verdict can only ever disprove a row"},
+    "probe_transform": {"type": ["string", "null"]},
+}
 
-    The schema is versioned content, so it is copied rather than imported: v2.0.1 may legitimately
+
+def extend_schema_for_native(schema: dict) -> list[str]:
+    """Add exactly the fields a native-admitted build writes.  Idempotent; returns what changed.
+
+    `additionalProperties: false` stays -- relaxing it to `true` would let any future field drift in
+    unnoticed, which is the whole point of validating the corpus against a schema at all.
+    """
+    changes: list[str] = []
+    validation = schema["properties"]["validation"]
+    vprops = validation["properties"]
+
+    st = vprops["compile"]["properties"]["status"]
+    if "TOOLING_CRASH" not in st.get("enum", []):
+        # A native-admitted row keeps the truthful WASM status: the WASM build crashed.  The general
+        # rule "every row COMPILED" is re-imposed for every non-native backend by the allOf below, so
+        # the gate gains a second branch instead of losing teeth.
+        st.setdefault("enum", []).append("TOOLING_CRASH")
+        st["description"] = ("WASM compile status; TOOLING_CRASH only on a row admitted on a native "
+                             "verdict (backend=native), where the crash is why a native verdict was "
+                             "needed at all")
+        schema.setdefault("allOf", []).append({
+            "if": {"properties": {"validation": {"properties": {"backend": {"not": {"const": "native"}}}}},
+                   "required": ["validation"]},
+            "then": {"properties": {"validation": {"properties": {"compile": {"properties": {
+                "status": {"const": "COMPILED"}}}}}}},
+        })
+        changes.append("validation.compile.status += TOOLING_CRASH (COMPILED re-imposed for every "
+                       "non-native backend by an allOf branch)")
+
+    def allow_native(node) -> bool:
+        found = False
+        if isinstance(node, dict):
+            if isinstance(node.get("enum"), list) and "manifold" in node["enum"] \
+                    and "native" not in node["enum"]:
+                node["enum"].append("native")
+                node.setdefault("description",
+                                "manifold (primary) | cgal (Manifold mesh not watertight, CGAL is a "
+                                "valid solid) | native (WASM crashed, admitted on the native STL probe)")
+                found = True
+            for value in node.values():
+                found = allow_native(value) or found
+        elif isinstance(node, list):
+            for value in node:
+                found = allow_native(value) or found
+        return found
+
+    # `backend` appears twice -- as the declared backend and inside compile.cache_parts (the cache
+    # key's identity).  Both must learn the third value, or the key cannot describe its own row.
+    if allow_native(validation):
+        changes.append('backend enum += "native" (declared backend and compile.cache_parts)')
+
+    if "geometry_warrant" not in vprops:
+        vprops["geometry_warrant"] = {
+            "enum": ["kernel", "kernel_native", "mesh_only"],
+            "description": "how the geometry verdict was earned: kernel = the WASM render printed a "
+                           "verdict; kernel_native = WASM printed only a PolySet census and the "
+                           "native sweep supplied it; mesh_only = still a PolySet, admitted on STL "
+                           "closure alone and never described as kernel-verified",
+        }
+        vprops["kernel_verdict"] = {"type": ["string", "null"]}
+        vprops["native_kernel"] = {
+            "type": ["object", "null"],
+            "description": "native-CLI program verdict attached to an included row (PolySet gap)",
+            "properties": NATIVE_KERNEL_PROPS,
+            "required": ["id", "geometry_verdict", "bosl2_commit"],
+            "additionalProperties": True,
+        }
+        changes.append("validation.geometry_warrant (enum) / kernel_verdict / native_kernel")
+
+    if "native" not in vprops:
+        # Rows admitted on a native verdict must carry it, or the dataset cannot say which toolchain
+        # acquitted them.
+        vprops["native"] = {
+            "type": "object",
+            "description": "native-CLI verdict for a row whose WASM compile crashed (torx)",
+            "properties": {
+                "verdict": {"type": "string"},
+                "openscad_version": {"type": "string"},
+                "openscad_build": {"type": "string"},
+                "openscad_build_sha256": {"type": "string"},
+                "bosl2_commit": {"type": "string"},
+                "backend": {"type": "string"},
+                "geometry_verdict": {"type": ["string", "null"]},
+            },
+            "required": ["verdict", "openscad_version", "openscad_build", "bosl2_commit", "backend"],
+            "additionalProperties": True,
+        }
+        changes.append("validation.native (the native-CLI verdict a row was admitted on)")
+
+    return changes
+
+
+NATIVE_SCHEMA_FIELDS = ("geometry_warrant", "kernel_verdict", "native_kernel", "native")
+
+
+def _shown(path: Path) -> str:
+    try:
+        return str(Path(path).relative_to(V.REPO))
+    except ValueError:                 # a scratch data root (tests, alternate checkouts)
+        return str(path)
+
+
+def bootstrap_version(has_native: bool = False) -> None:
+    """A new version inherits the newest published schema, then extends it if this build is native.
+
+    The schema is versioned content, so it is copied rather than imported: a bump may legitimately
     add fields, and that edit has to be visible in the diff instead of happening silently in code.
+    Extension is *convergent*: a draft left behind by a failed build is repaired rather than trusted,
+    because that is exactly how the first v2.0.1 attempt produced a corpus the schema rejected.
     """
     DATA.mkdir(parents=True, exist_ok=True)
     target = DATA / "schema.json"
-    if target.exists():
-        return
-    candidates = sorted((V.REPO / "data").glob("v*/schema.json"))
-    if not candidates:
-        raise SystemExit(f"no schema to inherit for v{V.VERSION} and none published; create {target} first")
-    src = candidates[-1]
-    target.write_bytes(src.read_bytes())
-    print(f"schema inherited from {src.relative_to(V.REPO)} -> {target.relative_to(V.REPO)} "
-          f"(review it: schema changes belong in the changelog)")
-    if has_native:
-        schema = json.loads(target.read_text(encoding="utf-8"))
-        vprops = schema["properties"]["validation"]["properties"]
-        vp = schema["properties"]["validation"]["properties"]
-        st = vp["compile"]["properties"]["status"]
-        if "TOOLING_CRASH" not in st.get("enum", []):
-            # a native-admitted row keeps the truthful WASM status (the WASM build crashed); the
-            # general rule "every row COMPILED" is re-imposed below for every non-native backend,
-            # so the gate does not get weaker, it gets two branches.
-            st.setdefault("enum", []).append("TOOLING_CRASH")
-            st["description"] = ("WASM compile status; TOOLING_CRASH only on a row admitted on a "
-                                 "native verdict (backend=native), where the crash is the reason a "
-                                 "native verdict was needed at all")
-            schema.setdefault("allOf", []).append({
-                "if": {"properties": {"validation": {"properties": {"backend": {"not": {"const": "native"}}}}},
-                       "required": ["validation"]},
-                "then": {"properties": {"validation": {"properties": {"compile": {"properties": {
-                    "status": {"const": "COMPILED"}}}}}}},
-            })
-        # `backend` appears twice -- as the declared backend and inside compile.cache_parts (the
-        # cache key's identity).  Both must learn the third value, or the key cannot describe the
-        # row it belongs to.
-        def _allow_native(node):
-            if isinstance(node, dict):
-                if isinstance(node.get("enum"), list) and "manifold" in node["enum"] \
-                        and "native" not in node["enum"]:
-                    node["enum"].append("native")
-                    node.setdefault("description",
-                                    "manifold (primary) | cgal (Manifold mesh not watertight, CGAL is "
-                                    "a valid solid) | native (WASM crashed, admitted on the native "
-                                    "STL probe)")
-                for value in node.values():
-                    _allow_native(value)
-            elif isinstance(node, list):
-                for value in node:
-                    _allow_native(value)
+    if not target.exists():
+        candidates = sorted((V.REPO / "data").glob("v*/schema.json"))
+        if not candidates:
+            raise SystemExit(f"no schema to inherit for v{V.VERSION} and none published; "
+                             f"create {target} first")
+        # Inherit from the newest *published* schema: a draft left behind by a failed build must not
+        # become the parent of the next version's schema.
+        published = [c for c in candidates
+                     if V.manifest_status(c.parent / "manifest.sha256") == "published"]
+        src = (published or candidates)[-1]
+        target.write_bytes(src.read_bytes())
+        print(f"schema inherited from {_shown(src)} -> {_shown(target)} "
+              f"(review it: schema changes belong in the changelog)")
 
-        _allow_native(schema["properties"]["validation"])
-        if "geometry_warrant" not in vprops:
-            # how the geometry verdict was earned: WASM kernel, native kernel, or STL closure only
-            vprops["geometry_warrant"] = {
-                "enum": ["kernel", "kernel_native", "mesh_only"],
-                "description": "kernel = the WASM render printed a kernel verdict; kernel_native = "
-                               "WASM printed only a PolySet census and the native sweep supplied the "
-                               "verdict; mesh_only = still a PolySet, admitted on STL closure alone",
-            }
-            vprops["kernel_verdict"] = {"type": ["string", "null"]}
-            vprops["native_kernel"] = {
-                "type": ["object", "null"],
-                "description": "native-CLI program verdict attached to an included row (PolySet gap)",
-                "properties": {
-                    "id": {"type": "string"},
-                    "kernel_verdict": {"type": ["string", "null"]},
-                    "mesh_verdict": {"type": ["string", "null"]},
-                    "geometry_verdict": {"type": ["string", "null"]},
-                    "open_edges": {"type": ["integer", "null"]},
-                    "nonmanifold_edges": {"type": ["integer", "null"]},
-                    "openscad_version": {"type": "string"},
-                    "openscad_build": {"type": "string"},
-                    "openscad_build_sha256": {"type": "string"},
-                    "bosl2_commit": {"type": "string"},
-                    "backend": {"type": "string"},
-                    "agrees_with_mesh_admission": {"type": "boolean"},
-                },
-                "required": ["id", "geometry_verdict", "bosl2_commit"],
-                "additionalProperties": True,
-            }
-        if "native" not in vprops:
-            # rows admitted on a native-CLI verdict must carry that verdict, or the dataset cannot
-            # say which toolchain acquitted them.  The published schema forbids unknown keys
-            # (additionalProperties: false), so the extension is explicit and shows up in the diff.
-            vprops["native"] = {
-                "type": "object",
-                "description": "native-CLI verdict for a row whose WASM compile crashed (torx)",
-                "properties": {
-                    "verdict": {"type": "string"},
-                    "openscad_version": {"type": "string"},
-                    "openscad_build": {"type": "string"},
-                    "openscad_build_sha256": {"type": "string"},
-                    "bosl2_commit": {"type": "string"},
-                    "backend": {"type": "string"},
-                    "geometry_verdict": {"type": ["string", "null"]},
-                },
-                "required": ["verdict", "openscad_version", "openscad_build", "bosl2_commit", "backend"],
-                "additionalProperties": True,
-            }
-            target.write_text(json.dumps(schema, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            print(f"schema extended with validation.native (native verdicts present) -- "
-                  f"log this in docs/DATASET_CHANGELOG.md")
+    schema = json.loads(target.read_text(encoding="utf-8"))
+    changes = extend_schema_for_native(schema) if has_native else []
+    if changes:
+        target.write_text(json.dumps(schema, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("schema extended for native verdicts:")
+        for c in changes:
+            print(f"  + {c}")
+        print("  -> log this in docs/DATASET_CHANGELOG.md and docs/DATASET_SCHEMA.md")
+    elif has_native:
+        print(f"schema {_shown(target)} already declares the native fields (no change)")
+
+    if has_native:
+        # Catch schema drift here, before the corpus is written, instead of at G1 afterwards.
+        vprops = schema["properties"]["validation"]["properties"]
+        missing = [f for f in NATIVE_SCHEMA_FIELDS if f not in vprops]
+        if missing or "native" not in vprops.get("backend", {}).get("enum", []):
+            raise SystemExit(
+                f"schema at {_shown(target)} does not allow what this build writes "
+                f"(missing {missing or []}, backend enum {vprops.get('backend', {}).get('enum')}): "
+                f"G1 would fail only after the whole corpus was built")
+        if schema["properties"]["validation"].get("additionalProperties") is not False:
+            raise SystemExit("validation.additionalProperties must stay false: relaxing it would hide "
+                             "exactly the schema drift this check exists to catch")
 
 
 def main() -> None:

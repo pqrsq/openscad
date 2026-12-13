@@ -1,5 +1,70 @@
 # Dataset changelog
 
+## v2.0.1 blocker round 3 — 2026-12-12. The schema the build was validating against never learned the new fields.
+
+The owner's third run built a *correct* corpus — 3,755 rows, 236 native-admitted, `geometry_disputes 0`,
+G4 8,191 checks with zero failures — and G1 rejected all of it:
+
+```
+main:0000: Additional properties are not allowed ('geometry_warrant', ...)
+```
+
+The cause was not the data. `bootstrap_version()` inherited `data/v2.0.0/schema.json` into the draft
+and **returned early if that file already existed** — and it did, because the first, verdict-less
+attempt had inherited it. That draft schema has no `geometry_warrant`, no `native`, no `backend:
+native`, and `additionalProperties: false` forbids all of them. A stale artefact of a failed build was
+silently deciding the shape of the successful one. (Same failure shape as the frozen-manifest
+deadlock: a leftover file treated as an authority.)
+
+### Fixed
+
+* **Extension is convergent, not conditional.** `bootstrap_version()` now inherits only if the file is
+  absent, then always loads it and calls `extend_schema_for_native()`, which is idempotent and reports
+  what it changed. A draft schema is repaired rather than trusted.
+* **Inheritance only from published versions.** The parent schema is chosen from versions whose
+  manifest is committed, so a draft can never become the ancestor of the next version's schema.
+* **Build-time schema check.** After extending, the build asserts the fields it is about to write are
+  allowed (`geometry_warrant`, `kernel_verdict`, `native_kernel`, `native`, `backend: native`) and
+  that `validation.additionalProperties` is still `false`. It exits before writing a corpus that G1
+  would reject afterwards.
+* **No relaxing of `additionalProperties`.** It stays `false` at row and validation level; every new
+  field is declared with a type or closed enum (`geometry_warrant` ∈ {kernel, kernel_native,
+  mesh_only}, `evidence` ∈ {neutral, against}, `backend` ∈ {manifold, cgal, native},
+  `compile.status` ∈ {COMPILED, TOOLING_CRASH}). A schema `allOf` branch keeps `COMPILED` mandatory
+  for every non-native backend, so the gate has two branches instead of a hole.
+
+### The v2.0.1 schema delta (also in docs/DATASET_SCHEMA.md)
+
+```
++ validation.backend                      enum += "native"   (declared backend and compile.cache_parts)
++ validation.compile.status               enum += "TOOLING_CRASH", constrained by allOf:
+                                          backend != native -> status MUST be COMPILED
++ validation.native                       the native-CLI verdict the row was admitted on
++ validation.geometry_warrant             enum: kernel | kernel_native | mesh_only
++ validation.kernel_verdict               string | null
++ validation.native_kernel                object | null: evidence (neutral | against),
+                                          agrees_with_mesh_admission, kernel_probe, probe_transform
+```
+
+`data/v2.0.0/schema.json` and the nine published files are untouched; `make v2-reproduce` still reports
+`G9(i) PASS (9 files)`.
+
+### Verified
+
+Reproduced the owner's exact state (draft directory holding the unextended schema, plus a draft
+manifest), then ingested stub verdicts and built: schema extended, `G1 PASS rows_validated=3755`,
+`G2 PASS native_admitted=236`, `G3 PASS warrant {kernel 1883, kernel_native 236, mesh_only 1636}`,
+`G10 PASS`. Tests: `scripts/v2/tests/test_schema_native.py` asserts the unextended schema rejects a
+native-admitted row **and** the extended one accepts it, that a corpus of such rows validates, that a
+manifold row claiming `TOOLING_CRASH` is still rejected, and that v2.0.0's schema never learns the new
+fields.
+
+### For the record
+
+G4 passed 8,191 checks with 0 failures on the owner's real torx STLs: the 236 native-admitted parts
+are dimensionally correct, not merely renderable.
+
+
 ## v2.0.1 blocker round 2 — 2026-12-12. The deadlock, the vacuous green light, and a mislabel.
 
 The owner's second local run got further and then hit a wall of my making. Nothing was committed,

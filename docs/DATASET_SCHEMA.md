@@ -1,5 +1,9 @@
 # Dataset schema v2.0.0
 
+> **v2.0.1 delta (unrelased).** v2.0.1 inherits this schema and extends `validation` with the fields a
+> native-admitted row needs. Nothing below changes; see "v2.0.1 additions" at the end of this file.
+> The frozen `data/v2.0.0/schema.json` is never edited.
+
 Machine-readable definition: [`data/v2.0.0/schema.json`](../data/v2.0.0/schema.json) (JSON Schema
 2020-12). Every included row is validated against it in gate **G1** — 100 % or the build fails.
 
@@ -59,6 +63,35 @@ One JSON object per line in `data/v2.0.0/dataset.jsonl`.
   in `validation.manifold` either way, so nothing is hidden by the fallback.
 * `param_checks[].status` ∈ {PASS, FAIL, SKIP}. `SKIP` means "no analytic expectation exists for
   this family/parameter combination" — it is counted separately and never reported as a pass.
+
+## v2.0.1 additions
+
+v2.0.1 adds, and only adds:
+
+```json
+{"geometry_warrant": "kernel_native",
+ "kernel_verdict": "KERNEL_OK",
+ "native": {"verdict": "COMPILED", "openscad_version": "OpenSCAD version 2026.12.12",
+            "openscad_build": "…", "openscad_build_sha256": "2507d65c…",
+            "bosl2_commit": "8158a705…", "backend": "Manifold", "geometry_verdict": "VALID"},
+ "native_kernel": {"id": "…uid…", "kernel_verdict": "POLYSET_UNVERIFIED",
+                   "mesh_verdict": "CLOSED", "geometry_verdict": "POLYSET_UNVERIFIED",
+                   "open_edges": 0, "nonmanifold_edges": 2, "evidence": "neutral",
+                   "agrees_with_mesh_admission": true, "kernel_probe": "forced_kernel_wrap"}}
+```
+
+| field | type | meaning |
+|---|---|---|
+| `validation.backend` | `manifold` \| `cgal` \| **`native`** | `native` = the WASM build crashed; the row was admitted on a native-CLI verdict |
+| `validation.compile.status` | +**`TOOLING_CRASH`** | the truthful WASM status of a native-admitted row. A schema `allOf` branch re-imposes `COMPILED` for every non-native backend, so the gate gained a branch, not a hole |
+| `validation.native` | object | the native verdict the row was admitted on (verdict, toolchain, backend, geometry verdict) |
+| `validation.geometry_warrant` | `kernel` \| `kernel_native` \| `mesh_only` | how the geometry verdict was earned — `mesh_only` means STL closure alone, never "kernel-verified" |
+| `validation.kernel_verdict` | string \| null | the kernel's own words, e.g. `KERNEL_OK`, `POLYSET_UNVERIFIED` |
+| `validation.native_kernel` | object \| null | native program verdict attached to a PolySet row: `evidence` is `neutral` (nothing new) or `against` (contradicts the admission, escalated), and `kernel_probe` marks a verdict from a forced-wrap verification copy — admissible only to disprove, never to upgrade |
+
+`validation.additionalProperties` stays **`false`**. Every new field is declared with a type or a
+closed enum, so a future field cannot drift in unnoticed; that is the only reason the schema is worth
+validating against at all.
 
 ## Companion files (not part of the schema)
 
