@@ -1,0 +1,132 @@
+{
+  "version": "2.0.1",
+  "gate_status": {
+    "G1_schema_validity": "PASS",
+    "G2_compile": "PASS",
+    "G3_geometry": "PASS",
+    "G4_param_checks": "PASS",
+    "G5_no_duplicates": "PASS",
+    "G6_no_leakage": "PASS",
+    "G7_test_frozen": "PASS",
+    "G8_provenance": "PASS",
+    "G10_native_coverage": "PASS"
+  },
+  "all_pass": true,
+  "counts": {
+    "included": 3755,
+    "quarantine": 355,
+    "pending_native": 0,
+    "sources_in": 4110
+  },
+  "gates": {
+    "G1_schema_validity": {
+      "status": "PASS",
+      "rows_validated": 3755,
+      "errors": [],
+      "duplicate_ids": [],
+      "schema": "data\\v2.0.1\\schema.json"
+    },
+    "G2_compile": {
+      "status": "PASS",
+      "eligible": 3755,
+      "compiled": 3755,
+      "failed": [],
+      "native_admitted": 236,
+      "note": "native_admitted rows compiled on the native toolchain after the WASM build crashed; their compile.status stays TOOLING_CRASH on purpose",
+      "excluded_total": 355,
+      "excluded_by_reason": {
+        "DEFECT_DUPLICATE": 26,
+        "DEFECT_GEOMETRY": 4,
+        "DEFECT_SEMANTIC": 1,
+        "DEFECT_UNSUPPORTED_SPEC": 11,
+        "LICENSE_UNVERIFIED": 313
+      }
+    },
+    "G3_geometry": {
+      "status": "PASS",
+      "rows": 3755,
+      "valid_under_declared_backend": 3755,
+      "warrant": {
+        "kernel": 1883,
+        "kernel_native": 236,
+        "mesh_only": 1636
+      },
+      "backends": {
+        "manifold": 3343,
+        "native": 236,
+        "cgal": 176
+      },
+      "failures": [],
+      "note": "Manifold is primary; rows whose Manifold mesh is not watertight but whose CGAL mesh is a valid solid are included with backend=cgal and manifold verdict kept; backend=native means the WASM build crashed and the row was admitted on the native STL probe, which must supply both the verdict and the measured geometry. `warrant` says how each row earned its verdict: kernel (the render printed one), kernel_native (only a PolySet census under WASM, verdict from the native sweep), or mesh_only (still a PolySet: STL closure alone, never counted as kernel-verified)"
+    },
+    "G4_param_checks": {
+      "status": "PASS",
+      "checks": {
+        "SKIP": 324,
+        "PASS": 8191
+      },
+      "rows_with_failure": 0,
+      "examples": [],
+      "tolerances": "docs/EVALUATION.md §2"
+    },
+    "G5_no_duplicates": {
+      "status": "PASS",
+      "duplicate_pairs_within_splits": 0,
+      "programs_spanning_splits": 0,
+      "examples": [],
+      "cross_examples": {}
+    },
+    "G6_no_leakage": {
+      "status": "PASS",
+      "programs_spanning_splits": 0,
+      "twins_spanning_splits": 0,
+      "skeletons_spanning_ood_and_rest": 0,
+      "in_domain_rows_with_train_program": 0,
+      "in_domain_rows_whose_skeleton_is_in_train": 253,
+      "in_domain_skeleton_overlap_pct": 100.0,
+      "note": "in-domain rows share a prompt skeleton with train BY DESIGN; they share no program, no twin and no numeric instantiation",
+      "assertion_problems": []
+    },
+    "G7_test_frozen": {
+      "status": "PASS",
+      "manifest": "data\\v2.0.1\\manifest.sha256",
+      "entries": 9,
+      "test_set_hashes": {
+        "split_test_in_domain.jsonl": "76bd829b0c60de0b9c261da0db3d8c0393e84681d8940aebe473e48200d9cd3d",
+        "split_test_ood.jsonl": "892b8d583d0b9d248db34465270de2c0dddc50eb71240c2303546613af0b2734"
+      }
+    },
+    "G8_provenance": {
+      "status": "PASS",
+      "rows_checked": 3755,
+      "problems": [],
+      "checks": "source_file exists, index in range, prompt+code byte-equal to the source row, sha256 matches"
+    },
+    "G10_native_coverage": {
+      "status": "PASS",
+      "pending_rows": 236,
+      "native_verdicts": 1399,
+      "covered": 236,
+      "missing": [],
+      "verdicts": {
+        "COMPILED": 1399
+      },
+      "geometry": {
+        "VALID": 236,
+        "POLYSET_UNVERIFIED": 1163
+      },
+      "mesh": {
+        "WELDED_SEAM": 96,
+        "WATERTIGHT": 140,
+        "CLOSED": 1163
+      },
+      "toolchain": {
+        "openscad_version": "OpenSCAD version 2026.12.12",
+        "openscad_build_sha256": "2507d65c547314dae5c64f9229dc3717dc2003def88c71da1e075030e16a683d",
+        "bosl2_commit": "8158a70535ac09fd6d84235a168610f941e10217",
+        "backend": "Manifold"
+      },
+      "problems": []
+    }
+  }
+}

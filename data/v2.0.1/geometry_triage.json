@@ -1,0 +1,3077 @@
+{
+  "question": "the 180 GEOMETRY_SUSPECT rows from audit §3, categorised before any fix",
+  "categories": {
+    "ENVIRONMENT_LIMITATION": "Manifold mesh not watertight, CGAL mesh is a valid solid -> kept, backend recorded per row",
+    "DEFECT_GEOMETRY": "invalid under both backends -> quarantined, never deleted",
+    "FIXABLE_DIMENSION_ERROR": "geometry valid but a dimension check fails; would need a code edit",
+    "FIXABLE_PARAM_MISMATCH": "code and prompt disagree on a parameter; would need an edit"
+  },
+  "counts": {
+    "ENVIRONMENT_LIMITATION": 176,
+    "DEFECT_GEOMETRY": 4
+  },
+  "fixes_applied": 0,
+  "fixable_found": 0,
+  "rows": [
+    {
+      "id": "main:0030",
+      "family": "Screw",
+      "program_uid": "b944fdeaaa6defdf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0033",
+      "family": "Screw",
+      "program_uid": "021313de12eca208",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0066",
+      "family": "Screw",
+      "program_uid": "f61530d8bfcaa8b9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0087",
+      "family": "Screw",
+      "program_uid": "333345e14ec1b01d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0118",
+      "family": "Screw",
+      "program_uid": "861a128532600010",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0119",
+      "family": "Screw",
+      "program_uid": "f87c70cffc3cc37a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0128",
+      "family": "Screw",
+      "program_uid": "318e8ed54f0ac44b",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0132",
+      "family": "Screw",
+      "program_uid": "3e729e0a7b241b04",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0148",
+      "family": "Screw",
+      "program_uid": "b4cae6c37a89b85f",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0171",
+      "family": "Screw",
+      "program_uid": "4bc2cdbb5ef70aa5",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0174",
+      "family": "Screw",
+      "program_uid": "021313de12eca208",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0175",
+      "family": "Screw",
+      "program_uid": "1a61ca206211ee5c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0180",
+      "family": "Screw",
+      "program_uid": "3905b62dbbcfdafb",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0181",
+      "family": "Screw",
+      "program_uid": "b4cae6c37a89b85f",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0201",
+      "family": "Screw",
+      "program_uid": "c2b1d654714cb9ea",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0203",
+      "family": "Screw",
+      "program_uid": "428fff249ed8710f",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 19
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0214",
+      "family": "Screw",
+      "program_uid": "cd94b9b450b7034c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0226",
+      "family": "Screw",
+      "program_uid": "b0f752c66d54ded8",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0250",
+      "family": "Screw",
+      "program_uid": "65e35194aa476941",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0256",
+      "family": "Screw",
+      "program_uid": "16d6f70d14941945",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0305",
+      "family": "Screw",
+      "program_uid": "8db453441c31b4b2",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0327",
+      "family": "Screw",
+      "program_uid": "4d0038f4dc32e83a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0335",
+      "family": "Screw",
+      "program_uid": "223f42fb438b54be",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0370",
+      "family": "Screw",
+      "program_uid": "87cd2036eaa91d1a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0411",
+      "family": "Screw",
+      "program_uid": "17e4234bae911589",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0438",
+      "family": "Screw",
+      "program_uid": "684736308bd45b78",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0469",
+      "family": "Screw",
+      "program_uid": "50a2f4608ffb6c88",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0476",
+      "family": "Screw",
+      "program_uid": "70db21d639f4efe6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0503",
+      "family": "Screw",
+      "program_uid": "f5f015521b87f57e",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0505",
+      "family": "Screw",
+      "program_uid": "8580ee2090385147",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0509",
+      "family": "Screw",
+      "program_uid": "3b4ca7d70f875692",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0512",
+      "family": "Screw",
+      "program_uid": "64ed1691582524bc",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0515",
+      "family": "Screw",
+      "program_uid": "6e6f7947b9df55b9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0532",
+      "family": "Screw",
+      "program_uid": "65bc28d82426a659",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0550",
+      "family": "Screw",
+      "program_uid": "f42a80971b124e7c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0555",
+      "family": "Screw",
+      "program_uid": "eba06825071c4713",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0614",
+      "family": "Screw",
+      "program_uid": "c80a45d354c1c504",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0616",
+      "family": "Screw",
+      "program_uid": "20d57e39f2f139e4",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0680",
+      "family": "Screw",
+      "program_uid": "1fde3e954b4eb9a6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0683",
+      "family": "Screw",
+      "program_uid": "15eba69dfec47fb0",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0685",
+      "family": "Screw",
+      "program_uid": "ebb8535f00c43f54",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0701",
+      "family": "Screw",
+      "program_uid": "87cd2036eaa91d1a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0728",
+      "family": "Screw",
+      "program_uid": "bd39b513d2ad32a1",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0730",
+      "family": "Screw",
+      "program_uid": "8cb0a1d8e46268fb",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0808",
+      "family": "Screw",
+      "program_uid": "b944fdeaaa6defdf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0824",
+      "family": "Screw",
+      "program_uid": "3905b62dbbcfdafb",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0842",
+      "family": "Screw",
+      "program_uid": "8db453441c31b4b2",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0852",
+      "family": "Screw",
+      "program_uid": "87cd2036eaa91d1a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0905",
+      "family": "Screw",
+      "program_uid": "33fbcac4591a243a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0911",
+      "family": "Screw",
+      "program_uid": "e2746a230647f09f",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0948",
+      "family": "Screw",
+      "program_uid": "3e729e0a7b241b04",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0983",
+      "family": "Screw",
+      "program_uid": "b8e021eb0e4f3100",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0984",
+      "family": "Screw",
+      "program_uid": "87cd2036eaa91d1a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1005",
+      "family": "Screw",
+      "program_uid": "b8e021eb0e4f3100",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1024",
+      "family": "Screw",
+      "program_uid": "b8e021eb0e4f3100",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1043",
+      "family": "Screw",
+      "program_uid": "b4a64f5196239f5d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1052",
+      "family": "Screw",
+      "program_uid": "a3cc3ca1744bb8b9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 11
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1071",
+      "family": "Screw",
+      "program_uid": "b4a64f5196239f5d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1081",
+      "family": "Screw",
+      "program_uid": "f87c70cffc3cc37a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1121",
+      "family": "Screw",
+      "program_uid": "1fde3e954b4eb9a6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1123",
+      "family": "Screw",
+      "program_uid": "8cb0a1d8e46268fb",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1192",
+      "family": "Screw",
+      "program_uid": "975030f3369e8938",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1266",
+      "family": "Screw",
+      "program_uid": "cd94b9b450b7034c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1267",
+      "family": "Screw",
+      "program_uid": "ebb8535f00c43f54",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1272",
+      "family": "Screw",
+      "program_uid": "f2b32a4f88d6b3d9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1286",
+      "family": "Screw",
+      "program_uid": "f5f015521b87f57e",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1298",
+      "family": "Screw",
+      "program_uid": "4d0038f4dc32e83a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1332",
+      "family": "Screw",
+      "program_uid": "3b4ca7d70f875692",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1337",
+      "family": "Screw",
+      "program_uid": "684736308bd45b78",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1343",
+      "family": "Screw",
+      "program_uid": "0158b77e6b2a9acf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1348",
+      "family": "Screw",
+      "program_uid": "fb10cc1dde17bbc6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1351",
+      "family": "Screw",
+      "program_uid": "1f220325a99a2efc",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1368",
+      "family": "Screw",
+      "program_uid": "8580ee2090385147",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1385",
+      "family": "Screw",
+      "program_uid": "e76b73bd0f9ec7d4",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1461",
+      "family": "Screw",
+      "program_uid": "eb36f3acb3b5929a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1504",
+      "family": "Screw",
+      "program_uid": "2f542dabba5d1ecf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 11
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1506",
+      "family": "Screw",
+      "program_uid": "1f220325a99a2efc",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1521",
+      "family": "Screw",
+      "program_uid": "e76b73bd0f9ec7d4",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1526",
+      "family": "Screw",
+      "program_uid": "fb10cc1dde17bbc6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1552",
+      "family": "Screw",
+      "program_uid": "684736308bd45b78",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1560",
+      "family": "Screw",
+      "program_uid": "d7b6a9a5816eddd9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1591",
+      "family": "Screw",
+      "program_uid": "18d2947d52d87700",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1597",
+      "family": "Screw",
+      "program_uid": "1a1b9c8ef2718bb3",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1631",
+      "family": "Screw",
+      "program_uid": "815fd687b0aa83a2",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1661",
+      "family": "Screw",
+      "program_uid": "3d0d710a45e45902",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 19
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1694",
+      "family": "Screw",
+      "program_uid": "eba06825071c4713",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1731",
+      "family": "Screw",
+      "program_uid": "8658a1d1ea1bd368",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1816",
+      "family": "Screw",
+      "program_uid": "c80a45d354c1c504",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1851",
+      "family": "Screw",
+      "program_uid": "2f542dabba5d1ecf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 11
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1860",
+      "family": "Screw",
+      "program_uid": "fffb84f0e1151244",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1865",
+      "family": "Screw",
+      "program_uid": "70db21d639f4efe6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1879",
+      "family": "Screw",
+      "program_uid": "bb1d3ef397287d9d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1883",
+      "family": "Screw",
+      "program_uid": "3d0d710a45e45902",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 19
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1884",
+      "family": "Screw",
+      "program_uid": "16d6f70d14941945",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1907",
+      "family": "Screw",
+      "program_uid": "06b7ec4c7bdfc912",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1908",
+      "family": "Screw",
+      "program_uid": "f42a80971b124e7c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1917",
+      "family": "Screw",
+      "program_uid": "975030f3369e8938",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1918",
+      "family": "Screw",
+      "program_uid": "17e4234bae911589",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1953",
+      "family": "Screw",
+      "program_uid": "15eba69dfec47fb0",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1956",
+      "family": "Screw",
+      "program_uid": "275c3d8c0c7b6b94",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1990",
+      "family": "Screw",
+      "program_uid": "684736308bd45b78",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1991",
+      "family": "Screw",
+      "program_uid": "275c3d8c0c7b6b94",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2005",
+      "family": "Screw",
+      "program_uid": "3905b62dbbcfdafb",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2085",
+      "family": "Screw",
+      "program_uid": "b0f752c66d54ded8",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2108",
+      "family": "Screw",
+      "program_uid": "06b7ec4c7bdfc912",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2110",
+      "family": "Screw",
+      "program_uid": "8658a1d1ea1bd368",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2134",
+      "family": "Screw",
+      "program_uid": "33fbcac4591a243a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2137",
+      "family": "Screw",
+      "program_uid": "c2b1d654714cb9ea",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2146",
+      "family": "Screw",
+      "program_uid": "815fd687b0aa83a2",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2188",
+      "family": "Screw",
+      "program_uid": "b944fdeaaa6defdf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2196",
+      "family": "Screw",
+      "program_uid": "cd94b9b450b7034c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2204",
+      "family": "Screw",
+      "program_uid": "13046a1446ad8cfe",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2217",
+      "family": "Screw",
+      "program_uid": "4a502fd4bb0637e6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2223",
+      "family": "Screw",
+      "program_uid": "d7b6a9a5816eddd9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2229",
+      "family": "Screw",
+      "program_uid": "f398413d5a5e73dc",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2246",
+      "family": "Screw",
+      "program_uid": "6e6f7947b9df55b9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2279",
+      "family": "Screw",
+      "program_uid": "f57a247dcd0c4e08",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2282",
+      "family": "Screw",
+      "program_uid": "318e8ed54f0ac44b",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 17
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2288",
+      "family": "Screw",
+      "program_uid": "bc4f7b0bbd9ba2c3",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2290",
+      "family": "Screw",
+      "program_uid": "8658a1d1ea1bd368",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2323",
+      "family": "Screw",
+      "program_uid": "17e4234bae911589",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2324",
+      "family": "Screw",
+      "program_uid": "bb1d3ef397287d9d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2334",
+      "family": "Screw",
+      "program_uid": "b8e021eb0e4f3100",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2335",
+      "family": "Screw",
+      "program_uid": "c36dbcc2d3bf7914",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2345",
+      "family": "Screw",
+      "program_uid": "8658a1d1ea1bd368",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2384",
+      "family": "Screw",
+      "program_uid": "64ed1691582524bc",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2394",
+      "family": "Screw",
+      "program_uid": "a3cc3ca1744bb8b9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 11
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2454",
+      "family": "Screw",
+      "program_uid": "342e89d64542b533",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2494",
+      "family": "Screw",
+      "program_uid": "bd39b513d2ad32a1",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2497",
+      "family": "Screw",
+      "program_uid": "1a1b9c8ef2718bb3",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2558",
+      "family": "Screw",
+      "program_uid": "342e89d64542b533",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2597",
+      "family": "Screw",
+      "program_uid": "8580ee2090385147",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2626",
+      "family": "Screw",
+      "program_uid": "642c5fab0ae77102",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2631",
+      "family": "Screw",
+      "program_uid": "17e4234bae911589",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2652",
+      "family": "Screw",
+      "program_uid": "642c5fab0ae77102",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2653",
+      "family": "Screw",
+      "program_uid": "65e35194aa476941",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2666",
+      "family": "Screw",
+      "program_uid": "4bc2cdbb5ef70aa5",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2699",
+      "family": "Screw",
+      "program_uid": "eb36f3acb3b5929a",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2720",
+      "family": "Screw",
+      "program_uid": "8db453441c31b4b2",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2751",
+      "family": "Screw",
+      "program_uid": "223f42fb438b54be",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2781",
+      "family": "Screw",
+      "program_uid": "684736308bd45b78",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2782",
+      "family": "Screw",
+      "program_uid": "cd94b9b450b7034c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2797",
+      "family": "Screw",
+      "program_uid": "e2746a230647f09f",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2799",
+      "family": "Screw",
+      "program_uid": "36d0fc3335c48921",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2800",
+      "family": "Screw",
+      "program_uid": "c36dbcc2d3bf7914",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2807",
+      "family": "Screw",
+      "program_uid": "13046a1446ad8cfe",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2827",
+      "family": "Screw",
+      "program_uid": "b4a64f5196239f5d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2834",
+      "family": "Screw",
+      "program_uid": "861a128532600010",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2871",
+      "family": "Screw",
+      "program_uid": "18d2947d52d87700",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2884",
+      "family": "Screw",
+      "program_uid": "b944fdeaaa6defdf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2891",
+      "family": "Screw",
+      "program_uid": "c80a45d354c1c504",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2911",
+      "family": "Screw",
+      "program_uid": "fffb84f0e1151244",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2924",
+      "family": "Screw",
+      "program_uid": "36d0fc3335c48921",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2953",
+      "family": "Screw",
+      "program_uid": "3e3097b44e48bff8",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2964",
+      "family": "Screw",
+      "program_uid": "65bc28d82426a659",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2965",
+      "family": "Screw",
+      "program_uid": "684736308bd45b78",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2981",
+      "family": "Screw",
+      "program_uid": "c80a45d354c1c504",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3030",
+      "family": "Screw",
+      "program_uid": "f61530d8bfcaa8b9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3061",
+      "family": "Screw",
+      "program_uid": "f2b32a4f88d6b3d9",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 32
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3096",
+      "family": "Screw",
+      "program_uid": "b4a64f5196239f5d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3142",
+      "family": "Screw",
+      "program_uid": "c36dbcc2d3bf7914",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3153",
+      "family": "Screw",
+      "program_uid": "428fff249ed8710f",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 19
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3162",
+      "family": "Screw",
+      "program_uid": "20d57e39f2f139e4",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3190",
+      "family": "Screw",
+      "program_uid": "3905b62dbbcfdafb",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3213",
+      "family": "Screw",
+      "program_uid": "8580ee2090385147",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3237",
+      "family": "Screw",
+      "program_uid": "4a502fd4bb0637e6",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 25
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3239",
+      "family": "Screw",
+      "program_uid": "1a61ca206211ee5c",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3261",
+      "family": "Screw",
+      "program_uid": "0158b77e6b2a9acf",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3273",
+      "family": "Screw",
+      "program_uid": "333345e14ec1b01d",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3286",
+      "family": "Screw",
+      "program_uid": "50a2f4608ffb6c88",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 29
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3312",
+      "family": "Screw",
+      "program_uid": "f57a247dcd0c4e08",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 24
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3325",
+      "family": "Screw",
+      "program_uid": "8db453441c31b4b2",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3350",
+      "family": "Screw",
+      "program_uid": "bc4f7b0bbd9ba2c3",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 33
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3351",
+      "family": "Screw",
+      "program_uid": "f398413d5a5e73dc",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 21
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3392",
+      "family": "Screw",
+      "program_uid": "c36dbcc2d3bf7914",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 20
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:3431",
+      "family": "Screw",
+      "program_uid": "3e3097b44e48bff8",
+      "category": "ENVIRONMENT_LIMITATION",
+      "action": "include with backend=cgal",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 26
+      },
+      "cgal": {
+        "verdict": "VALID",
+        "watertight": true,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:0891",
+      "family": "Boolean/Hole",
+      "program_uid": "d535f6a62662a7d0",
+      "category": "DEFECT_GEOMETRY",
+      "action": "quarantine (DEFECT_GEOMETRY)",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 1
+      },
+      "cgal": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:1603",
+      "family": "Extrude",
+      "program_uid": "859f5f87a358a12a",
+      "category": "DEFECT_GEOMETRY",
+      "action": "quarantine (DEFECT_GEOMETRY)",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 3
+      },
+      "cgal": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 3
+      }
+    },
+    {
+      "id": "main:2714",
+      "family": "Boolean/Hole",
+      "program_uid": "92d6b3af84aa4e44",
+      "category": "DEFECT_GEOMETRY",
+      "action": "quarantine (DEFECT_GEOMETRY)",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 1
+      },
+      "cgal": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 1
+      }
+    },
+    {
+      "id": "main:2869",
+      "family": "Boolean/Hole",
+      "program_uid": "66c0f3aa8c5d68b8",
+      "category": "DEFECT_GEOMETRY",
+      "action": "quarantine (DEFECT_GEOMETRY)",
+      "manifold": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 1
+      },
+      "cgal": {
+        "verdict": "NOT_WATERTIGHT",
+        "watertight": false,
+        "n_bodies": 1
+      }
+    }
+  ]
+}
