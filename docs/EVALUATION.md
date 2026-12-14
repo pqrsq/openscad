@@ -280,11 +280,59 @@ producing them.
 The full gold run over all 3,519 rows is available (`--limit 0`, ≈2.5 h of rendering) but is not
 required: gate G9(i) already rebuilds every committed number from the cache.
 
+## 6b. Baselines B0/B1 — the pre-registered comparison (2026-12-12)
+
+`scripts/eval/baseline.py` runs the "do we even need fine-tuning?" experiment. It is separate from
+`harness.py` (which scores a generation file): this module *generates*, then scores with the same
+`evaluate_one`, so the tolerances and the classify order are shared and cannot drift apart.
+
+**Definition of the metric.** A case passes when the generated program compiles on the pinned native
+toolchain, produces a non-degenerate solid, and every analytic check that applies to its family
+passes (bbox / volume / length band / across-flats / material-removed — §2 tables). Checks that do
+not apply are `SKIP`, never a pass. `UNTESTABLE` (no renderer) is removed from the denominator and
+counted separately: an environment failure is not a model failure.
+
+**Baselines.**
+
+| id | what it is |
+|---|---|
+| B0 | zero-shot: the prompt exactly as published, one instruction line, empty system message |
+| B1 | 3 few-shot examples from `split_train` (same family, same language where possible) + 3 BOSL2 documentation extracts from the pinned vendored source + compile-repair loop, max 3 iterations, every attempt logged |
+| B2 | `qwen2.5-coder` variant of B1 — deferred until a scope is approved |
+| B3 | NL → JSON spec → deterministic BOSL2 assembler for gear/nut/screw families — prototype, no model required; deferred as its own unit of work |
+
+**Guarantees the runner enforces** (each has a regression test):
+
+* preflight hashes every split file against `manifest.sha256` and the test files against
+  `gates.json → G7`; mismatch ⇒ abort before the first token;
+* every prompt is checked against all test rows for program uid, twin group, skeleton+instantiation,
+  quoted program, verbatim prompt — abort on any hit;
+* few-shot examples come only from `split_train`;
+* the runtime lock (`temperature 0`, `seed 0`, `top_p 1`, `top_k 1`, one turn, empty system) is
+  re-verified on every request, and the lock's hash is recorded in every case;
+* `test_in_domain` and `test_ood` are reported separately, never averaged; every rate carries a
+  Wilson 95 % interval;
+* stub output is refused by `aggregate()` — plumbing is never evidence.
+
+**Pre-registration.** `experiments/preregistration.json` holds the decision rule and may be edited by
+the owner *before* a run; the file's sha256 is recorded in every case and summary. Default: best
+baseline ≥ 80 % `test_in_domain` **and** ≥ 50 % `test_ood` ⇒ prefer hybrid/RAG and skip LoRA;
+otherwise LoRA is justified and a Task 4 plan is proposed for separate approval.
+
+**Repair cost** is reported per baseline: mean attempts, cases that needed repair, cases repaired to
+pass, prompt/completion tokens and wall-clock spent on repairs, and the count of attempts by index.
+
+Current status: harness complete, 73 tests green, smoke executed on both baselines with a stub client
+and no renderer (`BLOCKED`, not a pass). The first real numbers need the owner's native OpenSCAD and
+Ollama — `docs/WINDOWS.md` §9. Report: `reports/baseline/BASELINE_REPORT.md`.
+
 ## 7. What is *not* measured yet
 
-* **No model was run for v2.0.0.** The GGUF is not in this repository and no generation log exists.
-  The harness is model-agnostic and calibrated on gold answers only; any accuracy claim still needs
-  a generation file.
+* **No model was run for v2.0.0, and none for v2.0.1 yet.** The GGUF is not in this repository and no
+  generation log exists; the harness is model-agnostic and calibrated on gold answers only. The
+  baseline runner (§6b) now produces such a generation file — its smoke has been executed on this
+  side with a stub client only, so the pre-registered comparison remains `BLOCKED` until the owner's
+  native + Ollama run.
 * **Printability** (wall thickness, overhang, fit, meshing) is out of scope — the project's
   long-term signature, not a v2.0.0 deliverable.
 * **Kernel verdicts for the PolySet half of the corpus** (§3.3): 1,163 programs have mesh evidence

@@ -1,0 +1,130 @@
+{
+ "stub_rows": 20,
+ "cases": 20,
+ "verdict": "BLOCKED",
+ "reason": "stub rows are not model verdicts; run with --client ollama",
+ "note": "the cases file is still written: it is the evidence that the pipeline ran",
+ "run": {
+  "started": 1797282054.8020272,
+  "cases": 20,
+  "baselines": [
+   "B0",
+   "B1"
+  ],
+  "model": {
+   "client": "stub",
+   "tag": "qwen2.5:7b-instruct-q4_K_M",
+   "digest": "stub",
+   "size_bytes": 0,
+   "family": null,
+   "parameter_size": null,
+   "quantization": "n/a",
+   "ollama_version": "n/a",
+   "host": "none",
+   "stub": true
+  },
+  "lock": {
+   "ok": true,
+   "lock": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 1,
+    "repeat_penalty": 1.0,
+    "seed": 0,
+    "num_predict": 1024,
+    "num_ctx": 8192,
+    "turns": 1,
+    "system": ""
+   },
+   "sha256_16": "3b76cb7ed90c1634",
+   "problems": []
+  },
+  "renderer": {
+   "kind": "none",
+   "path": null,
+   "version": null,
+   "stub": false,
+   "self_test": false,
+   "detail": "no OpenSCAD found: pass --openscad <path> or set OSCAD_BIN",
+   "rejected": []
+  },
+  "wall_s": 1.0,
+  "timings": {
+   "retrieval_ms": 480,
+   "guard_ms": 489,
+   "harness_ms": 0,
+   "preflight_ms": 18
+  },
+  "preflight": {
+   "ok": true,
+   "data_dir": "v2.0.1",
+   "files": {
+    "split_train.jsonl": true,
+    "split_val.jsonl": true,
+    "split_test_in_domain.jsonl": true,
+    "split_test_ood.jsonl": true,
+    "dataset.jsonl": true,
+    "quarantine.jsonl": true,
+    "pending_native.jsonl": true
+   },
+   "mismatched": [],
+   "missing": [
+    "cache/cgal_retest.jsonl",
+    "cache/spec_probe.json"
+   ],
+   "unverifiable": [
+    "cache/cgal_retest.jsonl",
+    "cache/spec_probe.json"
+   ],
+   "unlisted": [],
+   "gates_json_mismatch": [],
+   "entries": 9,
+   "required": [
+    "split_train.jsonl",
+    "split_val.jsonl",
+    "split_test_in_domain.jsonl",
+    "split_test_ood.jsonl",
+    "dataset.jsonl"
+   ]
+  },
+  "bosl2": {
+   "commit": "8158a70535ac09fd6d84235a168610f941e10217",
+   "version_in_source": "2,0,791",
+   "files": 56
+  },
+  "preregistration": {
+   "version": 1,
+   "frozen_at": "2026-12-12",
+   "status": "DEFAULT — the owner may edit this file BEFORE any real run, and only before",
+   "why_this_file": "A decision rule chosen after seeing the numbers is not a decision rule. Every run records this file's sha256 (first 16 hex) in its cases.jsonl and summary.json, and the commit in which the run lived. Editing the rule after a run makes that run's evidence stale by construction; re-running after an edit produces a new hash.",
+   "primary_metric": "geometry-verified requirement satisfaction: compiles on the pinned native toolchain AND yields a non-degenerate solid AND every applicable analytic check passes (bbox / volume / length band / across-flats / material-removed). Tolerances: docs/EVALUATION.md §2. Rows whose check set is entirely SKIP are judged on compile + geometry only, and are counted separately.",
+   "reporting_unit": "per split x language x family. test_in_domain (interpolation) and test_ood (extrapolation) are NEVER averaged into one number: in-domain shares prompt skeletons with train by design (G6), OOD shares none.",
+   "rule": {
+    "in_domain_min": 0.8,
+    "ood_min": 0.5,
+    "on_pass": "prefer hybrid/RAG; do not start LoRA",
+    "on_fail": "LoRA is justified; propose a Task 4 plan for separate approval",
+    "tie_break": "higher test_ood rate, then fewer mean repairs"
+   },
+   "small_n_policy": "test_ood has 98 rows. Every rate is reported with a 95% Wilson interval, and no decision rests on a difference smaller than the intervals' overlap.",
+   "excluded_from_verdicts": [
+    "UNTESTABLE (no renderer / broken toolchain) is an environment fact, never a model failure",
+    "stub rows (--client stub) are plumbing checks, never model verdicts"
+   ],
+   "warrant_bound": "The strength of any geometry claim is bounded by how many judged rows are mesh_only: such a row's acceptance rests on STL closure, not on a kernel verdict (1636 of 3755 dataset rows, and the same limitation applies to a model output that renders to a PolySet).",
+   "sha256_16": "df390c1ccc0c8615"
+  }
+ },
+ "decision": {
+  "verdict": "BLOCKED",
+  "why": "stub rows are not model verdicts; run with --client ollama",
+  "rule": {
+   "in_domain_min": 0.8,
+   "ood_min": 0.5,
+   "on_pass": "prefer hybrid/RAG; do not start LoRA",
+   "on_fail": "LoRA is justified; propose a Task 4 plan for separate approval",
+   "tie_break": "higher test_ood rate, then fewer mean repairs"
+  },
+  "preregistration": "df390c1ccc0c8615"
+ }
+}

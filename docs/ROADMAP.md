@@ -1,3 +1,22 @@
+## Baselines and the architecture question (opened 2026-12-12)
+
+4. **Run the B0/B1 smoke on the owner's machine, then the pre-registered comparison.** The runner,
+   preflight, leakage guard, runtime lock and aggregation are in place and tested
+   (`scripts/eval/baseline.py`, `reports/baseline/BASELINE_REPORT.md`); what is missing is a machine
+   with a native OpenSCAD and a 7B model. Scope options A–E are priced in the report; the default
+   recommendation is the 150-case stratified run (~1.5 h) before the full 351.
+5. **Prototype B3 (NL → JSON spec → deterministic BOSL2 assembler) for gear/nut/screw.** It needs no
+   GPU and no fine-tuning, and it is the only cheap way to test the project's actual architecture
+   claim. Capture coverage (how many prompts map to a spec) and correctness (how many specs compile
+   and pass the same analytic checks) separately.
+6. **Improve B1 retrieval.** BM25 over documentation blocks is a first pass: for `Prim-Cylinder` it
+   can rank `isosurface.scad` above `shapes3d.scad`. Ranking by module ownership (query family →
+   the file that defines the family's modules) would be a small, measurable improvement, and it
+   matters because B1's result is only as good as what it retrieves.
+7. **Fix the v2.0.1 manifest gap.** Two entries (`cache/cgal_retest.jsonl`, `cache/spec_probe.json`)
+   name files that were never committed, so the manifest cannot be fully verified. Either commit the
+   inputs or keep inputs out of the output manifest — in the next version, not by editing v2.0.1.
+
 ## Cross-platform determinism (opened 2026-12-12)
 
 1. **Quantise computed `expected` values to a documented precision from v2.0.2 onward.** Analytic

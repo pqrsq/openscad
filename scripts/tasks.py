@@ -206,6 +206,16 @@ def cmd_eval(args, dry_run: bool) -> int:
     return run(cmd, _renderer_env(args), dry_run)
 
 
+def cmd_baseline(args, dry_run: bool) -> int:
+    """B0/B1 baselines.  Arguments after `baseline` go to scripts/eval/baseline.py unchanged.
+
+    Deliberately a thin pass-through: the baseline runner owns its own CLI, so a flag cannot be
+    silently dropped between here and there (and `--openscad` reaches the renderer probe as well).
+    """
+    cmd = [PY, str(SCRIPTS / "eval" / "baseline.py"), *args.baseline_args]
+    return run(cmd, _renderer_env(args), dry_run)
+
+
 def cmd_commit(args, dry_run: bool) -> int:
     status = subprocess.run(["git", "status", "--porcelain"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     print(status or "(nothing to commit)")
@@ -263,6 +273,12 @@ def main() -> None:
     p.add_argument("--openscad", help="path to openscad.exe/.com (else OSCAD_BIN, PATH)")
     p.add_argument("--gold", action="store_true", help="calibrate against the dataset's own answers")
     p.add_argument("--fixtures", action="store_true", help="the eight known defect programs")
+
+    p = sub.add_parser("baseline", help="B0/B1 baselines (NO training); `preflight`, then `smoke`")
+    p.set_defaults(func=cmd_baseline)
+    p.add_argument("--openscad", help="path to openscad.com; forwarded as OSCAD_BIN")
+    p.add_argument("baseline_args", nargs=argparse.REMAINDER,
+                   help="preflight | smoke | run, plus their flags (see scripts/eval/baseline.py)")
 
     p = sub.add_parser("commit")
     p.set_defaults(func=cmd_commit)

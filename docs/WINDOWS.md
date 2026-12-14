@@ -189,6 +189,80 @@ git push origin arena/5ee4e2f1-openscad
 `commit --yes` stages everything (`git add -A`); that is why it needs the flag and prints the diffstat
 first. Restore the pulley library (step 1) either way.
 
+## 9. Baselines B0/B1 (no training) — smoke first, scope second
+
+The baseline runner answers one question: *does a stock model already clear the pre-registered bar,
+or is fine-tuning justified?* It never trains anything. It refuses to run at all if the corpus on
+disk is not the corpus the manifest describes, if any prompt could have seen a test row, or if the
+runtime lock has drifted.
+
+### 9.1 One-time model setup
+
+```powershell
+ollama --version                                  # needs >= 0.5 for options.seed on /api/chat
+ollama pull qwen2.5:7b-instruct-q4_K_M            # ~4.7 GB of weights
+ollama list                                       # keep the IMAGE ID: that digest goes into every case
+```
+
+There is a reason the digest matters: a tag can be re-pointed, a digest cannot. Every case record
+carries `model.tag`, `model.digest`, `model.quantization` and `ollama_version`.
+
+| laptop class | what happens | rough speed |
+|---|---|---|
+| 6 GB GPU (RTX 3060/4050) | model fits, `ollama ps` shows 100 % GPU | ~20–30 tok/s |
+| 4 GB GPU (RTX 3050 / 3050 Ti) | ~25–28 of 29 layers on GPU, rest on CPU | ~4–8 tok/s |
+| no usable GPU / 16 GB RAM | CPU only | ~2–3 tok/s |
+
+These are order-of-magnitude figures for a 7B q4 model, not measurements. `ollama ps` after the first
+call is the authority, and the smoke records real per-case wall-clock. If 4 GB makes the full sweep
+unaffordable, `qwen2.5:3b-instruct-q4_K_M` is a legitimate fallback **only as a separately named
+baseline** — swapping models under a baseline name invalidates the comparison.
+
+### 9.2 The three commands
+
+```powershell
+$osc = "$env:LOCALAPPDATA\Programs\OpenSCAD\openscad.com"   # or C:\Program Files\OpenSCAD (Nightly)\openscad.com
+
+# 1. preflight — hashes every split file against data\v2.0.1\manifest.sha256 and gates.json G7.
+python scripts/tasks.py baseline --openscad "$osc" preflight
+
+# 2. smoke — 10 cases (5 in-domain, 5 OOD, mixed FA/EN) through B0 and B1. ~5 minutes. Then STOP and read it.
+python scripts/tasks.py baseline --openscad "$osc" smoke `
+    --client ollama --model qwen2.5:7b-instruct-q4_K_M `
+    --baselines B0,B1 --outdir reports/baseline/smoke-owner
+
+# 3. only after the smoke is read and a scope is approved (~1.5 h for 150 cases):
+python scripts/tasks.py baseline --openscad "$osc" run `
+    --client ollama --model qwen2.5:7b-instruct-q4_K_M `
+    --baselines B0,B1 --limit 60 --outdir reports/baseline/stage1
+```
+
+`--openscad` is forwarded as `OSCAD_BIN`, the renderer probe prints the resolved binary and version
+once, and every verdict records `renderer: native`. Without it every case is `UNTESTABLE_TOOLING`,
+which is an environment verdict, not a model verdict — the runner exits 3 rather than reporting a
+pass rate of zero.
+
+### 9.3 What it writes
+
+* `cases.jsonl` — one line per case: verdict, reason, failed checks, both attempt-level token counts
+  and wall-clock, the code's sha256, prompt size, model digest, lock hash, leak-guard result.
+* `summary.json` — per baseline × split × language × family, Wilson 95 % intervals, repair cost,
+  failure taxonomy, timings, preflight evidence, and the pre-registered `decision`.
+
+`test_in_domain` (interpolation) and `test_ood` (extrapolation) are never averaged together: the
+first shares prompt skeletons with train by design, the second shares none.
+
+### 9.4 If something looks wrong
+
+| symptom | cause | fix |
+|---|---|---|
+| `PREFLIGHT FAILED` | a split file changed on disk | `git checkout -- data/v2.0.1`; never edit a frozen version |
+| every case `UNTESTABLE_TOOLING` | no renderer / broken binary | pass `--openscad`, check `openscad.com --version` |
+| `cannot reach Ollama` | `ollama serve` not running | start it, or pass `--host http://127.0.0.1:11434` |
+| `model ... is not pulled` | wrong tag | `ollama list`, use the exact name shown |
+| `RUNTIME LOCK FAILED` | someone edited `RUNTIME_LOCK` | revert; a baseline at temperature 1.5 is not a baseline |
+| `leakage guard failed` | an example shares a test program/twin/instantiation | do not weaken the guard — fix the example pool |
+
 ## What a program that *still* has no kernel verdict looks like
 
 Some models are raw polyhedra: OpenSCAD prints a `PolySet` census and no topology verdict, natively

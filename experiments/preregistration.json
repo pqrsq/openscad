@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "frozen_at": "2026-12-12",
+ "status": "DEFAULT — the owner may edit this file BEFORE any real run, and only before",
+ "why_this_file": "A decision rule chosen after seeing the numbers is not a decision rule. Every run records this file's sha256 (first 16 hex) in its cases.jsonl and summary.json, and the commit in which the run lived. Editing the rule after a run makes that run's evidence stale by construction; re-running after an edit produces a new hash.",
+ "primary_metric": "geometry-verified requirement satisfaction: compiles on the pinned native toolchain AND yields a non-degenerate solid AND every applicable analytic check passes (bbox / volume / length band / across-flats / material-removed). Tolerances: docs/EVALUATION.md §2. Rows whose check set is entirely SKIP are judged on compile + geometry only, and are counted separately.",
+ "reporting_unit": "per split x language x family. test_in_domain (interpolation) and test_ood (extrapolation) are NEVER averaged into one number: in-domain shares prompt skeletons with train by design (G6), OOD shares none.",
+ "rule": {
+  "in_domain_min": 0.80,
+  "ood_min": 0.50,
+  "on_pass": "prefer hybrid/RAG; do not start LoRA",
+  "on_fail": "LoRA is justified; propose a Task 4 plan for separate approval",
+  "tie_break": "higher test_ood rate, then fewer mean repairs"
+ },
+ "small_n_policy": "test_ood has 98 rows. Every rate is reported with a 95% Wilson interval, and no decision rests on a difference smaller than the intervals' overlap.",
+ "excluded_from_verdicts": [
+  "UNTESTABLE (no renderer / broken toolchain) is an environment fact, never a model failure",
+  "stub rows (--client stub) are plumbing checks, never model verdicts"
+ ],
+ "warrant_bound": "The strength of any geometry claim is bounded by how many judged rows are mesh_only: such a row's acceptance rests on STL closure, not on a kernel verdict (1636 of 3755 dataset rows, and the same limitation applies to a model output that renders to a PolySet)."
+}
