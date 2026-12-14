@@ -1,5 +1,96 @@
 # Dataset changelog
 
+## v2.0.1 — cross-platform determinism: a 1-ULP difference in a computed expectation (documented, not fixed)
+
+**Status: v2.0.1 is published (owner commit `29fd742`) and contains this difference in its bytes. It is
+the version of record. Nothing was normalised away, nothing was re-published to hide it, and v2.0.0 is
+untouched.**
+
+The last remaining `G9(i)` difference was one field in one row:
+
+```
+dataset.jsonl line 850 (main:0992), fields: validation
+  validation.param_checks[0].expected: '4419.417382415922' -> '4419.4173824159225'
+```
+
+`param_checks[0]` is `volume_prism` (a rectangular prism, `a·b·c` with a `sqrt` in the family's
+expectation). The two values are **adjacent doubles**: exactly one ULP apart at this magnitude.
+
+### What it is, and what I got wrong
+
+An analytic expectation is computed in floating point by the platform's libm. glibc and MSVCRT
+implement `sqrt`/`sin`/`cos`/`atan` correctly rounded *or* within 1 ULP of each other, so the same
+expression can round differently. This is not a path, a separator, a locale, a stale cache, or a
+toolchain string.
+
+My round-7 scan searched every published row for drive letters, backslashes, `/home/`, `/Users/`,
+`/tmp/` and carriage returns, and then claimed the corpus contained "no platform-dependent values".
+**That claim was too strong and is withdrawn: it was true of strings only.** Numeric platform
+dependence is invisible to a pattern scan and only shows up as a byte diff on another platform.
+
+### Physical significance
+
+| quantity | value |
+|---|---|
+| published `expected` | `4419.417382415922` |
+| reproduced on Windows | `4419.4173824159225` |
+| absolute difference | `9.095e-13 mm³` (= 1 ULP at 4419.4) |
+| relative difference | `2.06e-16` |
+| declared tolerance for `volume_prism` | `0.03` (3 %) |
+| difference / tolerance | `~7e-15` |
+
+The difference is fourteen orders of magnitude below the gate's tolerance and **cannot change any
+verdict**: G4 compares the *measured* volume against the expectation with a 3 % band, and a 1-ULP shift
+in the expectation moves the band by 1e-16 relative. Both builds pass with the same check statuses.
+
+### Provenance: which machine built which version
+
+| version | built on | note |
+|---|---|---|
+| v2.0.0 | Linux x86_64, glibc 2.36, Python 3.11 | the published corpus; its rows carry glibc-rounded expectations |
+| v2.0.1 | Windows 11, MSVCRT, native OpenSCAD | owner's machine, built while publishing; `build_summary.json` predates the field |
+
+Both summaries were checked: v2.0.1's has no `build_host` key yet (`['version', 'geometry_triage',
+…]`), so the table above *is* its provenance until a version is built with the field.
+
+From now on every `build_summary.json` records `build_host {system, release, machine, python, libc}`,
+so a version carries its platform with it. (v2.0.1's own summary predates the field; this table is the
+record for the two published versions.)
+
+### The honest limitation
+
+**A corpus is byte-reproducible on the platform that built it, and to within ≤1 ULP across platforms.**
+`G9(i)` is therefore a *same-platform* byte-identity claim for corpora whose rows contain computed
+expectations. Everything else about the corpus — rows, splits, quarantine, caches, hashes of
+non-numeric fields — reproduces exactly; the numeric difference is confined to `expected` values.
+
+This does not weaken `G9(i)` in the direction that matters: a *drift* (a stale cache, a changed rule, a
+different toolchain) moves values by far more than 1 ULP, and still fails. Re-verified on Linux after
+this entry: `reproduce --version 2.0.0` → all nine files `SAME`, `G9(i) PASS (9 files)`.
+
+### Also fixed this round — publishing v2.0.1 broke the *parent* rule
+
+`PUBLISHED` (the version a build inherits schema, cache and native inputs from) was "the newest
+published version", full stop. That was correct while only one version existed. The moment v2.0.1 was
+committed, **reproducing v2.0.0 inherited v2.0.1's schema, v2.0.1's cache and v2.0.1's native
+results** — a green gate built on another version's evidence, which is the exact failure mode this
+project exists to avoid. It was caught by a one-line probe before it could be reported as a pass.
+
+The rule is now:
+
+* a **published version is its own parent** — a reproduction rebuilds from its own committed inputs,
+  never from a newer sibling;
+* an **unpublished version inherits the newest published version strictly older than itself**
+  (`v2.0.2` → `v2.0.1`), compared numerically so `v2.0.10` sorts after `v2.0.9`;
+* no published parent → the version is the root and inherits nothing.
+
+Three regression tests in `scripts/v2/tests/test_ingest_and_paths.py` (`TestParentVersion`) pin this
+down, including the numeric ordering. Two existing tests were also corrected for the new reality:
+`test_ingest_refuses_a_partial_sweep` asserted that `data/v2.0.1/native_results.jsonl` *did not exist*
+(now it must assert the refusal left the published bytes **unchanged**), and the frozen-version tests
+now run against a genuinely published v2.0.1.
+
+
 ## v2.0.1 blocker round 7 — 2026-12-12. The working tree is not the commit.
 
 Three items; the first two were mine, the third turned out not to be a platform problem at all.

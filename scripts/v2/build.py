@@ -28,6 +28,8 @@ Usage: python scripts/v2/build.py
 from __future__ import annotations
 
 import json
+import os
+import platform
 import re
 import sys
 from collections import Counter, defaultdict
@@ -659,6 +661,14 @@ def main() -> None:
 
     summary = {
         "version": V.VERSION,
+        # Which machine produced these bytes.  Analytic expectations are computed with the platform's
+        # libm, and glibc and MSVCRT can disagree by one ULP on sin/cos/sqrt; a corpus is therefore
+        # reproducible to the bit *on the platform that built it*, and to within ~1 ULP across
+        # platforms.  Recording the platform makes that a fact about the version instead of folklore.
+        "build_host": {"system": platform.system(), "release": platform.release(),
+                       "machine": platform.machine(), "python": platform.python_version(),
+                       "libc": platform.libc_ver()[0] + " " + platform.libc_ver()[1]
+                       if platform.libc_ver()[0] else ("msvcrt (Windows)" if os.name == "nt" else "unknown")},
         "geometry_triage": triage_counts,
         "sources": {s: dict(c) for s, c in counts.items()},
         "included": len(included),

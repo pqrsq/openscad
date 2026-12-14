@@ -1,3 +1,18 @@
+## Cross-platform determinism (opened 2026-12-12)
+
+1. **Quantise computed `expected` values to a documented precision from v2.0.2 onward.** Analytic
+   expectations (`volume_prism`, `volume_cylinder`, …) are computed with the build platform's libm and
+   can differ by 1 ULP between glibc and MSVCRT. Rounding them to a fixed number of decimals (and
+   documenting that precision in `docs/EVALUATION.md §2`) makes future corpora byte-identical on every
+   platform, instead of byte-identical on the one that built them.
+2. **Numeric-tolerance mode in `compare.py`.** Today a 1-ULP difference is reported as `DIFF` with the
+   differing keys, which is honest but blunt. The mode should parse both sides as JSON and report
+   `ULP: 1` for numeric fields, so platform noise and real drift are distinguishable at a glance.
+   A difference of ≤1 ULP in a field whose name ends in `expected`/`tolerance` is not a defect.
+3. ~~Eval resolution tests must isolate themselves with `roots=`.~~ **Done** in `0bf6582`:
+   `_candidates(roots=…)` / `renderer_status(roots=…)` exist and both resolution tests use them, so a
+   machine with OpenSCAD installed no longer leaks into the fixtures.
+
 # Roadmap
 
 Ordered by dependency, not by wish. Everything here is a *follow-up to v2.0.0*, which deliberately

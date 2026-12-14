@@ -195,12 +195,16 @@ class TestNativeRetest(unittest.TestCase):
         self.run_runner([row("main:0009")], "--jobs", "1")
         out = self.tmp / "native_results.jsonl"
         pending = self.write_pending([row("main:0009"), row("main:0054")])
+        # the published file exists now (v2.0.1 is live): "refused" must mean *unchanged*
+        target = REPO / "data/v2.0.1/native_results.jsonl"
+        before = target.read_bytes() if target.exists() else None
         p = subprocess.run([PY, str(RUNNER), "--ingest", "2.0.1", "--out", str(out),
                             "--pending", str(pending)],
                            capture_output=True, text=True, timeout=120)
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("refusing to ingest", (p.stdout + p.stderr))
-        self.assertFalse((REPO / "data/v2.0.1/native_results.jsonl").exists())
+        after = target.read_bytes() if target.exists() else None
+        self.assertEqual(before, after, "a refused ingest must not write into a published version")
 
     def test_mesh_histogram_keeps_welded_seams_visible(self):
         """PASS hides the welded case; the summary must not."""

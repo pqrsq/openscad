@@ -105,6 +105,7 @@ validating against at all.
 | `gates.json` | the acceptance table, with counts |
 | `transform_log.jsonl` | one line per input row: outcome, reason, before/after hashes |
 | `build_summary.json`, `split_summary.json` | counts and per-cell breakdowns |
+| `build_summary.json → build_host` | `{system, release, machine, python, libc}` of the *build* machine. Analytic `expected` values come from that platform's libm, so a corpus reproduces byte-exactly on the platform that built it and to ≤1 ULP elsewhere (see `docs/EVALUATION.md §2.1`). Versions published before this field (v2.0.0, v2.0.1) carry their platform in `docs/DATASET_CHANGELOG.md` instead. |
 | `geometry_triage.json` | the audit's 180 suspect rows, categorised |
 | `cache/cgal_retest.jsonl` | CGAL verdicts for programs whose Manifold mesh was not watertight |
 

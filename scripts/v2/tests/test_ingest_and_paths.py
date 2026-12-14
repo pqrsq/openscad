@@ -149,6 +149,34 @@ class TestFrozenMeansCommitted(unittest.TestCase):
             V.REPO = old
 
 
+class TestParentVersion(unittest.TestCase):
+    """Which version a build inherits from.  Publishing v2.0.1 exposed the bug: the rule was "newest
+    published", so reproducing v2.0.0 inherited v2.0.1's schema, cache and native inputs — a gate
+    passing on another version's evidence."""
+
+    def _parent(self, version):
+        env = dict(os.environ, VERSION=version)
+        out = subprocess.run([PY, "-c", "import sys; sys.path.insert(0, 'scripts/v2');"
+                              "import v2_lib as V; print(V.PUBLISHED.name)"],
+                             cwd=REPO, env=env, capture_output=True, text=True, check=True)
+        return out.stdout.strip()
+
+    def test_a_published_version_is_its_own_parent(self):
+        # a reproduction must rebuild from its own committed inputs, never from a newer sibling
+        self.assertEqual(self._parent("2.0.0"), "v2.0.0")
+
+    def test_a_future_version_inherits_the_newest_older_published_one(self):
+        self.assertEqual(self._parent("9.9.9"), "v2.0.1")
+
+    def test_version_order_is_numeric_not_lexicographic(self):
+        self.assertGreater(v_key("v2.0.10"), v_key("v2.0.9"))
+        self.assertLess(v_key("v2.0.9"), v_key("v2.0.10"))
+
+
+def v_key(name):
+    return V._version_key(REPO / "data" / name)
+
+
 class TestIngestRepairsScratchBuilds(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="scratch-"))

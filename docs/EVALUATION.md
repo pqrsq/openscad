@@ -46,6 +46,34 @@ regression fixtures (`scripts/eval/tests/test_harness.py`, `harness.py --fixture
 `SKIP` is reported separately in `gates.json` (`G4_param_checks.checks.SKIP`). A skipped check is
 never counted as a pass — the gate states both numbers.
 
+### 2.1 Cross-platform determinism of computed expectations
+
+`expected` values are computed in floating point by the build platform's libm. glibc (Linux) and
+MSVCRT (Windows) may disagree by one unit in the last place, so a corpus rebuilt on another platform
+can differ in those numbers and in nothing else.
+
+Measured instance (v2.0.0 built on Linux/glibc 2.36, rebuilt on Windows 11/MSVCRT):
+
+| | |
+|---|---|
+| `main:0992` `volume_prism` expected | `4419.417382415922` → `4419.4173824159225` |
+| difference | `9.095e-13 mm³`, i.e. **1 ULP** (`2.06e-16` relative) |
+| declared tolerance | `0.03` (3 %) |
+| difference as a fraction of the tolerance | `~7e-15` |
+
+Consequences:
+
+* **Gate conclusions are unaffected.** G4 compares the *measured* volume with the expectation inside a
+  3 % band; a 1-ULP shift in the expectation moves that band by ~1e-16 relative. Every check keeps its
+  status.
+* **`G9(i)` is a same-platform claim.** For a corpus containing computed expectations, byte-identical
+  reproduction holds on the platform that built it, and to within ≤1 ULP elsewhere. The platform is
+  recorded in `build_summary.build_host` (`system`, `release`, `machine`, `python`, `libc`).
+* **A byte diff across platforms is not automatically a defect.** `compare.py` prints the differing
+  keys and values; a difference of ≤1 ULP in a computed `expected` is platform noise, not drift. A
+  numeric-tolerance mode that reports `ULP: 1` automatically, and quantising `expected` to a documented
+  precision from the next version onward, are both on the roadmap — the second removes the class.
+
 ## 3. Backend policy — two verdicts, not one
 
 * Verdicts are measured on the **Manifold** backend (the default of OpenSCAD 2025.01.19).

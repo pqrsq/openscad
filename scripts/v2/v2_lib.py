@@ -65,15 +65,33 @@ def manifest_status(manifest: Path) -> str:
         return "published"
 
 
+def _version_key(path: Path) -> tuple[int, ...]:
+    """`v2.0.10` sorts after `v2.0.9` (string order would not)."""
+    return tuple(int(x) for x in path.name.lstrip("v").split(".") if x.isdigit())
+
+
 def _published_dir() -> Path:
-    """Newest data/v*/ holding a *committed* manifest.  An uncommitted half-built version is not
-    published, so it can never become the source of another version's inputs."""
-    cands = sorted(p for p in (REPO / "data").glob("v*/manifest.sha256")) \
-        if (REPO / "data").exists() else []
+    """The version this one inherits from.
+
+    - If *this* version is published, it is its own parent: a reproduction must rebuild from its own
+      committed inputs, never from a newer sibling that happens to exist.
+    - Otherwise the newest published version strictly older than this one (an uncommitted, half-built
+      draft is never published, so it can never become another version's source).
+
+    Publishing v2.0.1 is what exposed this: with a plain "newest published" rule, reproducing v2.0.0
+    silently inherits v2.0.1's schema, cache and native inputs — a green gate built on another
+    version's evidence."""
+    data = REPO / "data"
     # `git ls-files` reports the index: a staged-but-uncommitted draft would count as published and
     # could then be read as another version's parent.  Committed at HEAD is the only authority.
-    ok = [p for p in cands if manifest_status(p) == "published"]
-    return ok[-1].parent if ok else SELF
+    published = [p.parent for p in data.glob("v*/manifest.sha256")
+                 if manifest_status(p) == "published"] if data.exists() else []
+    me = data / f"v{VERSION}"          # from REPO, not the SELF global: tests relocate REPO
+    if me in published:
+        return me
+    older = [p for p in published if _version_key(p) < _version_key(me)]
+    # no published parent: this version is the root, and inherits nothing (SELF == me outside tests)
+    return max(older, key=_version_key) if older else SELF
 
 
 PUBLISHED = _published_dir()
