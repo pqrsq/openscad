@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -277,8 +278,11 @@ class TestG10RefusesToIgnoreEvidence(unittest.TestCase):
 
         self.evidence.write_text(json.dumps({"id": self.ids[0], "verdict": "COMPILED"}) + "\n",
                                  encoding="utf-8")
-        repro = REPO / "build" / "v2.0.0-repro"
-        repro.mkdir(parents=True, exist_ok=True)
+        # a repro target that does not itself own native results: since v2.0.2 `native_results.jsonl`
+        # is a staged input, so a *reused* repro directory may legitimately contain one and the test's
+        # premise (evidence exists only as an un-ingested local sweep) would be false
+        repro = Path(tempfile.mkdtemp(prefix="v9.9.8-repro-", dir=REPO / "build"))
+        self.addCleanup(shutil.rmtree, repro, True)
         g = validate.native_coverage(repro, [], self.summary, evidence_root=self.evidence_dir)
         self.assertEqual(g["status"], "SKIP")
         self.assertIn("published version", g["note"])

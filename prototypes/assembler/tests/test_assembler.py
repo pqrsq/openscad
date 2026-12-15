@@ -19,19 +19,19 @@ import ceiling as C    # noqa: E402
 
 
 def gear(**kw):
-    spec = {"spec_version": "assembler/1", "family": "gear", "module": 2, "teeth": 16, "thickness": 10}
+    spec = {"spec_version": "assembler/2", "family": "gear", "module": 2, "teeth": 16, "thickness": 10}
     spec.update(kw)
     return spec
 
 
 def screw(**kw):
-    spec = {"spec_version": "assembler/1", "family": "screw", "spec": "M6", "length": 20}
+    spec = {"spec_version": "assembler/2", "family": "screw", "spec": "M6", "length": 20}
     spec.update(kw)
     return spec
 
 
 def nut(**kw):
-    spec = {"spec_version": "assembler/1", "family": "nut", "spec": "M6"}
+    spec = {"spec_version": "assembler/2", "family": "nut", "spec": "M6"}
     spec.update(kw)
     return spec
 
@@ -63,24 +63,35 @@ class TestSchemaBoundary(unittest.TestCase):
             self.assertEqual(A.validate(spec)["verdict"], A.EMITTED, spec)
 
     def test_another_family_is_unsupported(self):
-        res = A.assemble({"spec_version": "assembler/1", "family": "pulley", "d": 10})
+        res = A.assemble({"spec_version": "assembler/2", "family": "pulley", "d": 10})
         self.assertEqual(res["verdict"], A.UNSUPPORTED)
         self.assertIsNone(res["code"])
 
-    def test_a_helical_gear_is_unsupported_not_approximated(self):
+    def test_a_helical_gear_is_assembled_in_v2(self):
+        # v1 refused this; v2 emits it because helical is a documented spur_gear argument
         res = A.assemble(gear(helical=15))
+        self.assertEqual(res["verdict"], A.EMITTED)
+        self.assertIn("helical=15", res["code"])
+
+    def test_a_helix_angle_at_bosl2s_bound_is_invalid_not_approximated(self):
+        # BOSL2 asserts |helical| < 90; a spec at 90 is expressible but not buildable
+        res = A.assemble(gear(helical=90))
+        self.assertEqual(res["verdict"], A.INVALID)
+        self.assertEqual(res["problems"][0]["code"], "SCHEMA_VIOLATION")
+
+    def test_a_version_1_spec_is_unsupported(self):
+        res = A.assemble({**gear(), "spec_version": "assembler/1"})
         self.assertEqual(res["verdict"], A.UNSUPPORTED)
-        self.assertEqual(res["problems"][0]["code"], "OUTSIDE_SCHEMA")
 
     def test_an_unknown_head_is_unsupported(self):
         self.assertEqual(A.assemble(screw(head="wing"))["verdict"], A.UNSUPPORTED)
 
     def test_a_missing_required_field_is_invalid(self):
-        bad = {"spec_version": "assembler/1", "family": "gear", "module": 2, "thickness": 5}
+        bad = {"spec_version": "assembler/2", "family": "gear", "module": 2, "thickness": 5}
         self.assertEqual(A.assemble(bad)["verdict"], A.INVALID)
 
     def test_a_wrong_spec_version_is_unsupported(self):
-        res = A.assemble({**nut(), "spec_version": "assembler/2"})
+        res = A.assemble({**nut(), "spec_version": "assembler/9"})
         self.assertEqual(res["verdict"], A.UNSUPPORTED)
 
     def test_a_field_from_another_family_is_refused(self):
@@ -151,7 +162,7 @@ class TestEmissionIsDeterministic(unittest.TestCase):
     def test_argument_order_is_fixed(self):
         a = A.emit(screw(spec="M6", length=20, head="socket", drive="hex"))
         b = A.emit({"drive": "hex", "head": "socket", "length": 20, "spec": "M6",
-                    "family": "screw", "spec_version": "assembler/1"})
+                    "family": "screw", "spec_version": "assembler/2"})
         self.assertEqual(a, b)
 
     def test_a_named_thickness_class_is_emitted_as_a_string(self):
@@ -196,11 +207,28 @@ class TestDerivationFromGoldRows(unittest.TestCase):
         self.assertEqual(d["verdict"], C.DERIVABLE)
         self.assertEqual(d["spec"]["shaft_diam"], 5.0)
 
-    def test_a_helical_gear_is_not_derivable(self):
+    def test_a_helical_gear_derives_with_its_helix_angle(self):
+        # schema v2: helical is a documented argument of the pinned spur_gear, so it is derivable
         d = C.derive_spec(self.row("Gear", "spur_gear(mod=2, teeth=16, thickness=10, helical=15);",
                                    {"module": 2.0, "teeth": 16, "thickness": 10}))
+        self.assertEqual(d["verdict"], C.DERIVABLE)
+        self.assertEqual(d["spec"]["helical"], 15.0)
+
+    def test_a_herringbone_helical_gear_derives(self):
+        d = C.derive_spec(self.row(
+            "Gear", "spur_gear(mod=2, teeth=18, thickness=8, helical=30, herringbone=true, "
+                    "slices=9, pressure_angle=25);",
+            {"module": 2.0, "teeth": 18, "thickness": 8}))
+        self.assertEqual(d["verdict"], C.DERIVABLE)
+        self.assertEqual(d["spec"]["herringbone"], True)
+        self.assertEqual(d["spec"]["slices"], 9)
+        self.assertEqual(d["spec"]["pressure_angle"], 25.0)
+
+    def test_a_gear_argument_outside_the_schema_is_still_not_derivable(self):
+        d = C.derive_spec(self.row("Gear", "spur_gear(mod=2, teeth=16, thickness=10, backlash=0.1);",
+                                   {"module": 2.0, "teeth": 16, "thickness": 10}))
         self.assertEqual(d["verdict"], C.NOT_DERIVABLE)
-        self.assertIn("helical", d["reason"])
+        self.assertIn("backlash", d["reason"])
 
     def test_params_that_contradict_the_code_are_not_derivable(self):
         d = C.derive_spec(self.row("Gear", "spur_gear(mod=2, teeth=16, thickness=10);",
@@ -210,9 +238,22 @@ class TestDerivationFromGoldRows(unittest.TestCase):
         self.assertIn("contradict", d["reason"])
 
     def test_a_screw_with_an_extra_argument_is_not_derivable(self):
-        d = C.derive_spec(self.row("Screw", 'screw(spec="M6", length=20, thread_len=8);',
+        # thread_len and thread are schema v2; `bevel1` is a BOSL2 argument neither version carries
+        d = C.derive_spec(self.row("Screw", 'screw(spec="M6", length=20, bevel1=false);',
                                    {"spec": "M6", "length": 20}))
         self.assertEqual(d["verdict"], C.NOT_DERIVABLE)
+        self.assertIn("bevel1", d["reason"])
+
+    def test_a_screw_with_thread_len_and_thread_derives(self):
+        d = C.derive_spec(self.row("Screw",
+                                   'screw(spec="M8", length=35, head="hex", thread_len=20);',
+                                   {"spec": "M8", "length": 35, "head": "hex", "thread_len": 20}))
+        self.assertEqual(d["verdict"], C.DERIVABLE)
+        self.assertEqual(d["spec"]["thread_len"], 20.0)
+        d2 = C.derive_spec(self.row("Screw", 'screw(spec="M5", length=12, head="pan", thread=true);',
+                                    {"spec": "M5", "length": 12, "head": "pan"}))
+        self.assertEqual(d2["verdict"], C.DERIVABLE)
+        self.assertIs(d2["spec"]["thread"], True)
 
     def test_a_nut_with_a_named_thickness_derives(self):
         d = C.derive_spec(self.row("Nut", 'nut(spec="M6", shape="hex", thickness="thin");',
@@ -344,6 +385,138 @@ class TestGeometryCache(unittest.TestCase):
         C.geometry_probe = lambda path, attempts=2: {"geometry_verdict": "PROBE_FAILED"}
         C.geometry_for(self.stl)
         self.assertFalse(self.stl.with_suffix(".geom.json").exists())
+
+
+class TestSchemaV2Delta(unittest.TestCase):
+    """A2.1: every field v2 adds is a documented argument of the pinned BOSL2 modules."""
+
+    def test_the_gear_arguments_exist_in_the_pinned_bosl2_source(self):
+        src = (A.BOSL2_DIR / "gears.scad").read_text(encoding="utf-8", errors="replace")
+        head = src[src.index("function spur_gear("):]
+        head = head[:head.index(") =")]
+        for arg in ("helical", "herringbone", "pressure_angle", "slices"):
+            self.assertIn(arg, head, f"{arg} is not a spur_gear parameter in the pinned source")
+
+    def test_the_screw_arguments_exist_in_the_pinned_bosl2_source(self):
+        src = (A.BOSL2_DIR / "screws.scad").read_text(encoding="utf-8", errors="replace")
+        head = src[src.index("module screw("):]
+        head = head[:head.index(")")]
+        for arg in ("thread", "thread_len"):
+            self.assertIn(arg, head, f"{arg} is not a screw parameter in the pinned source")
+
+    def test_a_helical_gear_emits_all_four_arguments_in_a_fixed_order(self):
+        spec = gear(module=2, teeth=18, thickness=8, shaft_diam=6, helical=30, herringbone=True,
+                    pressure_angle=25, slices=9)
+        call = A.emit(spec).splitlines()[-1].strip()
+        self.assertEqual(call, "spur_gear(mod=2, teeth=18, thickness=8, shaft_diam=6, helical=30, "
+                               "herringbone=true, pressure_angle=25, slices=9);")
+
+    def test_a_herringbone_flag_of_false_is_not_emitted(self):
+        # BOSL2's default is false, so the geometry is identical and the emitted text says less
+        self.assertNotIn("herringbone", A.emit(gear(herringbone=False)))
+
+    def test_a_helix_changes_the_twist_expectation_but_not_the_tip(self):
+        e0 = A.expectations(gear(module=2, teeth=20, thickness=10))
+        e1 = A.expectations(gear(module=2, teeth=20, thickness=10, helical=30))
+        self.assertEqual(e0["tip_diameter"], e1["tip_diameter"])
+        self.assertEqual(e0["twist_deg"], 0)
+        # 360*10*tan(30deg)/(2*pi*20) = 16.5399 deg, quantised to the documented 0.001 -> 16.54
+        self.assertAlmostEqual(e1["twist_deg"], 16.54, places=3)
+
+    def test_a_screw_threads_by_length_and_by_class(self):
+        self.assertIn("thread_len=20", A.emit(screw(spec="M8", length=35, thread_len=20)))
+        self.assertIn("thread=true", A.emit(screw(thread=True)))
+        self.assertIn("thread=false", A.emit(screw(thread=False)))
+        self.assertIn("thread=1.25", A.emit(screw(thread=1.25)))
+        self.assertIn('thread="fine"', A.emit(screw(thread="fine")))
+
+    def test_a_thread_length_longer_than_the_screw_is_invalid(self):
+        res = A.assemble(screw(spec="M5", length=12, thread_len=20))
+        self.assertEqual(res["verdict"], A.INVALID)
+        self.assertEqual(res["problems"][0]["code"], "THREAD_LEN_EXCEEDS_SHAFT")
+
+    def test_an_internal_thread_must_name_a_class(self):
+        # a boolean/number `thread` is screw language, not nut language
+        self.assertEqual(A.assemble(nut(thread=True))["problems"][0]["code"], "THREAD_CLASS_UNKNOWN")
+        self.assertEqual(A.assemble(nut(thread=1.25))["problems"][0]["code"], "THREAD_CLASS_UNKNOWN")
+        self.assertEqual(A.assemble(nut(thread="fine"))["verdict"], A.EMITTED)
+
+    def test_a_pitch_in_mm_is_reported_as_the_pitch(self):
+        self.assertEqual(A.expectations(screw(thread=1.25))["pitch"], 1.25)
+
+
+class TestPolicyIsSeparateFromPhysics(unittest.TestCase):
+    """A2.3: a non-standard nut and a nearly toothless gear are buildable. The refusal is policy."""
+
+    def test_a_nonstandard_nut_is_refused_by_default(self):
+        res = A.assemble(nut(spec="M6", nutwidth=16))
+        self.assertEqual(res["verdict"], A.INVALID)
+        self.assertEqual(res["problems"][0]["code"], "NUTWIDTH_CONTRADICTS_ISO4032")
+        self.assertEqual(res["notes"], [])
+
+    def test_the_same_nut_is_emitted_under_the_permissive_policy(self):
+        res = A.assemble(nut(spec="M6", nutwidth=16), policy=A.POLICY_PERMISSIVE)
+        self.assertEqual(res["verdict"], A.EMITTED)
+        self.assertIn("nutwidth=16", res["code"])
+        self.assertEqual([p["code"] for p in res["notes"]], ["NUTWIDTH_CONTRADICTS_ISO4032"])
+
+    def test_a_thin_rim_gear_is_policy_not_physics(self):
+        spec = gear(module=3.03, teeth=10, thickness=12, shaft_diam=19.9)
+        self.assertEqual(A.assemble(spec)["verdict"], A.INVALID)
+        res = A.assemble(spec, policy=A.POLICY_PERMISSIVE)
+        self.assertEqual(res["verdict"], A.EMITTED)
+        self.assertEqual([p["code"] for p in res["notes"]], ["SHAFT_LEAVES_NO_RIM"])
+
+    def test_the_policy_never_relaxes_a_physical_contradiction(self):
+        # a thread longer than the screw stays INVALID: no policy makes that buildable
+        res = A.assemble(screw(spec="M5", length=12, thread_len=20), policy=A.POLICY_PERMISSIVE)
+        self.assertEqual(res["verdict"], A.INVALID)
+        self.assertEqual(res["problems"][0]["code"], "THREAD_LEN_EXCEEDS_SHAFT")
+
+
+class TestToolchainFallbacks(unittest.TestCase):
+    """A2.2: what to do where the local toolchain cannot render at all."""
+
+    def test_the_same_program_is_recognised_across_formatting(self):
+        gold = ('include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\n'
+                'screw( spec="M4", length=12, head="button", drive="torx" );')
+        asm = A.emit(screw(spec="M4", length=12, head="button", drive="torx"))
+        self.assertTrue(C.same_program(gold, asm))
+
+    def test_a_different_argument_is_not_the_same_program(self):
+        gold = 'screw(spec="M4", length=12, head="button", drive="torx");'
+        asm = A.emit(screw(spec="M4", length=13, head="button", drive="torx"))
+        self.assertFalse(C.same_program(gold, asm))
+
+    def test_a_native_result_becomes_geometry(self):
+        native = {"verdict": "COMPILED", "bbox_extents": [10, 10, 10], "volume_mm3": 1000.0,
+                  "n_faces": 12, "open_edges": 0, "mesh": {"closed": True}, "n_bodies": 1}
+        geo = C.native_geometry(native)
+        out = C.compare(geo, {"bbox": {"extents": [10, 10, 10]}, "volume": {"mm3": 1000.0}})
+        self.assertTrue(out["match"])
+
+    def test_only_compiled_native_rows_with_geometry_are_usable(self):
+        import json as _json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "n.jsonl"
+            path.write_text("\n".join(_json.dumps(r) for r in [
+                {"id": "asm_a", "verdict": "COMPILED", "bbox_extents": [1, 1, 1], "volume_mm3": 1.0},
+                {"id": "asm_b", "verdict": "CRASHED", "bbox_extents": [1, 1, 1], "volume_mm3": 1.0},
+                {"id": "asm_c", "verdict": "COMPILED", "bbox_extents": None, "volume_mm3": None},
+            ]), encoding="utf-8")
+            got = C.load_native_results(path)
+        self.assertEqual(sorted(got), ["asm_a"])
+
+    def test_the_conditional_ceiling_is_reported_apart_from_the_measured_one(self):
+        rec = {"id": "x:1", "family": "Screw", "split": "train", "warrant": "kernel_native",
+               "derivation": {"verdict": C.DERIVABLE, "reason": ""},
+               "assembler": {"verdict": A.EMITTED, "problems": [], "code": "x"},
+               "outcome": "RENDER_FAIL", "equivalence": {"same_program": True}}
+        s = C.summarise([rec])["families"]["Screw"]
+        self.assertEqual(s["unrendered_equivalent"], 1)
+        self.assertEqual(s["ceiling"]["k"], 0)                     # measured: nothing matched
+        self.assertEqual(s["ceiling_if_equivalent"]["k"], 1)       # identity: would match
 
 
 if __name__ == "__main__":

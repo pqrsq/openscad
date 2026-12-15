@@ -299,7 +299,7 @@ counted separately: an environment failure is not a model failure.
 | B0 | zero-shot: the prompt exactly as published, one instruction line, empty system message |
 | B1 | 3 few-shot examples from `split_train` (same family, same language where possible) + 3 BOSL2 documentation extracts from the pinned vendored source + compile-repair loop, max 3 iterations, every attempt logged |
 | B2 | `qwen2.5-coder` variant of B1 — deferred until a scope is approved |
-| B3 | NL → JSON spec → deterministic BOSL2 assembler for gear/nut/screw families — prototype built and measured with perfect extraction (round 12); no model involved |
+| B3 | NL → JSON spec → deterministic BOSL2 assembler for gear/nut/screw families — built, schema v2, measured with perfect extraction (round 12, re-measured round 13); no model involved |
 
 **Guarantees the runner enforces** (each has a regression test):
 
@@ -323,18 +323,20 @@ otherwise LoRA is justified and a Task 4 plan is proposed for separate approval.
 pass, prompt/completion tokens and wall-clock spent on repairs, and the count of attempts by index.
 
 **B3 (hybrid assembler) is measured, not argued.** `prototypes/assembler/` emits OpenSCAD from a
-versioned JSON spec for spur gear / metric screw / hex nut, and `ceiling.py` derives a spec for every
-gold row in those families, renders the assembler's output with the pinned toolchain and compares the
-geometry to the row's recorded geometry inside declared tolerances (1 % bbox, 2 % volume — tighter
-than any G4 band for these families).
+versioned JSON spec (v2) for spur gear / metric screw / hex nut, and `ceiling.py` derives a spec for
+every gold row in those families, renders the assembler's output with the pinned toolchain and
+compares the geometry to the row's recorded geometry inside declared tolerances (1 % bbox, 2 % volume
+— tighter than any G4 band for these families).
 
-Measured on v2.0.1: the architecture reproduces **2,272 / 2,985 rows = 76.1 %** (95 % CI
-74.6–77.6) end-to-end; of the 1,181 distinct programs the toolchain produced, **all 1,181 matched**
-(100 %). Per family: Gear 928/1,369 (67.8 %), Screw 938/1,180 (79.5 %), Nut 406/436 (93.1 %). The
-713-row gap is 439 rows outside schema v1 (435 helical/herringbone gears), 236 torx screws where the
-WASM backend crashes on the *gold* code too, 36 invalid gold rows (30 nut widths contradicting
-ISO 4032, 6 gear bores leaving no rim) and 2 multi-instance arrangements. Caveat: every in-schema
-spur-gear row is `mesh_only`, so gear matches compare two tessellations. Prose:
+Measured on v2.0.1: **2,711 / 2,985 rows = 90.8 %** (95 % CI 89.7–91.8) end-to-end; of the 1,618
+distinct programs the toolchain produced, **all matched** (100 %). Per family: Gear 1,363/1,369
+(99.6 %), Screw 942/1,180 (79.8 %), Nut 406/436 (93.1 %). 2,983 of 2,985 rows yield a spec. The 274
+that do not match are 236 torx screws whose *emitted code is the gold code, argument for argument*
+(the local WASM build crashes on both; identity, not measurement → 98.7 % conditional), 36 rows the
+standards policy refuses (30 nut widths contradicting ISO 4032, 6 gear bores leaving under ½ module of
+rim; all 36 match under `policy="permissive"` → 99.9 % conditional) and 2 multi-instance arrangements.
+Caveat unchanged: 1,273 of the 1,363 gear matches are against `mesh_only` gold rows; the other 90 are
+kernel-verified helical gears, newly in scope with schema v2. Prose:
 `prototypes/assembler/README.md`; evidence: `reports/assembler/`. Its tests run with `make test`.
 
 Current status: harness complete, 73 tests green, smoke executed on both baselines with a stub client

@@ -77,9 +77,12 @@ DERIVABLE, NOT_DERIVABLE, MULTI_INSTANCE = "DERIVABLE", "NOT_DERIVABLE", "MULTI_
 _CALL = re.compile(r"\b(spur_gear|screw|nut)\s*\((.*?)\)\s*;", re.S)
 _ARG = re.compile(r"(\w+)\s*=\s*([^,]+)")
 
-# arguments each family's schema v1 can express; anything else makes the row NOT_DERIVABLE
-GEAR_ARGS = {"mod", "teeth", "thickness", "shaft_diam"}
-SCREW_ARGS = {"spec", "length", "head", "drive"}
+# arguments each family's schema can express; anything else makes the row NOT_DERIVABLE.
+# v2 adds the four BOSL2 spur_gear arguments the corpus actually uses (helical, herringbone,
+# pressure_angle, slices) and the two screw() arguments (thread_len, thread).
+GEAR_ARGS = {"mod", "teeth", "thickness", "shaft_diam", "helical", "herringbone",
+             "pressure_angle", "slices"}
+SCREW_ARGS = {"spec", "length", "head", "drive", "thread", "thread_len"}
 NUT_ARGS = {"spec", "shape", "thread", "tolerance", "nutwidth", "thickness"}
 
 
@@ -141,6 +144,25 @@ def derive_spec(row: dict) -> dict:
                 return {"verdict": NOT_DERIVABLE, "spec": None,
                         "reason": f"shaft_diam={args['shaft_diam']!r} is not a number"}
             spec["shaft_diam"] = shaft
+        for key in ("helical", "pressure_angle"):
+            if key in args:
+                val = _num(args[key])
+                if val is None:
+                    return {"verdict": NOT_DERIVABLE, "spec": None,
+                            "reason": f"{key}={args[key]!r} is not a number"}
+                spec[key] = val
+        if "herringbone" in args:
+            raw = args["herringbone"].strip().lower()
+            if raw not in ("true", "false"):
+                return {"verdict": NOT_DERIVABLE, "spec": None,
+                        "reason": f"herringbone={args['herringbone']!r} is not boolean"}
+            spec["herringbone"] = raw == "true"
+        if "slices" in args:
+            val = _num(args["slices"])
+            if val is None or int(val) != val:
+                return {"verdict": NOT_DERIVABLE, "spec": None,
+                        "reason": f"slices={args['slices']!r} is not an integer"}
+            spec["slices"] = int(val)
         return {"verdict": DERIVABLE, "spec": spec, "reason": ""}
 
     if fam == "Screw":
@@ -158,6 +180,25 @@ def derive_spec(row: dict) -> dict:
             val = args.get(key, params.get(key))
             if val:
                 spec[key] = str(val).strip().strip('"')
+        if "thread_len" in args or "thread_len" in params:
+            val = _num(args.get("thread_len", params.get("thread_len")))
+            if val is None:
+                return {"verdict": NOT_DERIVABLE, "spec": None,
+                        "reason": f"thread_len={args.get('thread_len')!r} is not a number"}
+            spec["thread_len"] = val
+        if "thread" in args:
+            raw = args["thread"].strip()
+            low = raw.lower()
+            if low in ("true", "false"):
+                spec["thread"] = low == "true"
+            elif raw.startswith('"') or raw.startswith("'"):
+                spec["thread"] = raw.strip().strip('"\'')
+            else:
+                val = _num(raw)
+                if val is None:
+                    return {"verdict": NOT_DERIVABLE, "spec": None,
+                            "reason": f"thread={raw!r} is not a class, a pitch or a boolean"}
+                spec["thread"] = val
         return {"verdict": DERIVABLE, "spec": spec, "reason": ""}
 
     extra = set(args) - NUT_ARGS
@@ -212,6 +253,54 @@ def geometry_probe(stl: Path, attempts: int = 2) -> dict:
         except Exception as exc:                          # noqa: BLE001
             last = str(exc)[:200]
     return {"geometry_verdict": "PROBE_FAILED", "closed": False, "probe_error": last}
+
+
+def load_native_results(path: str | Path) -> dict[str, dict]:
+    """Native (owner-side) render results, keyed by program id.  Only usable measurements are kept."""
+    out: dict[str, dict] = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if rec.get("verdict") != "COMPILED":
+            continue
+        if rec.get("bbox_extents") is None or rec.get("volume_mm3") is None:
+            continue
+        out[rec["id"]] = rec
+    return out
+
+
+def native_geometry(rec: dict) -> dict:
+    """A native result in the same shape `geometry_probe` returns, so one comparison judges both."""
+    return {"n_faces": rec.get("n_faces"), "closed": bool(rec.get("mesh", {}).get("closed")
+                                                          if rec.get("mesh") else False)
+            or rec.get("open_edges") == 0,
+            "open_edges": rec.get("open_edges"), "watertight": rec.get("watertight"),
+            "bbox_extents": rec["bbox_extents"], "volume_mm3": rec["volume_mm3"],
+            "n_bodies": rec.get("n_bodies"), "geometry_verdict": rec.get("geometry_verdict"),
+            "toolchain": "native"}
+
+
+def same_program(gold_code: str, asm_code: str) -> bool:
+    """True when the assembler's program is the gold program, argument for argument.
+
+    Used only where the local toolchain cannot render at all: if the two programs are the same call
+    with the same arguments, a renderer that succeeds on gold succeeds identically on ours.  This is
+    an identity argument, not a measurement, and it is reported separately from the matched count.
+    """
+    g_call, g_args = _code_args(gold_code)
+    a_call, a_args = _code_args(asm_code)
+    if not g_call or g_call != a_call or set(g_args) != set(a_args):
+        return False
+    for key in g_args:
+        gv, av = g_args[key].strip().strip('"').lower(), a_args[key].strip().strip('"').lower()
+        gn, an = _num(gv), _num(av)
+        if gn is not None and an is not None:
+            if abs(gn - an) > 1e-9:
+                return False
+        elif gv != av:
+            return False
+    return True
 
 
 def stl_for(uid: str) -> Path:
@@ -425,6 +514,12 @@ def summarise(records: list[dict]) -> dict:
             # the gap between the two rates is the toolchain, not the architecture
             "render_ok_of_derivable": wilson(rendered_ok, by_derivation.get(DERIVABLE, 0)),
             "outcomes": dict(outcomes),
+            # rows the local toolchain cannot render, but whose emitted program is *the gold
+            # program* argument for argument: an identity, not a match
+            "unrendered_equivalent": sum(1 for r in rs if r.get("equivalence", {}).get("same_program")),
+            "ceiling_if_equivalent": wilson(matched + sum(1 for r in rs
+                                                         if r.get("equivalence", {}).get("same_program")),
+                                            len(rs)),
             "not_derivable_reasons": dict(Counter(
                 r["derivation"]["reason"] for r in rs if r["derivation"]["verdict"] == NOT_DERIVABLE
             ).most_common(6)),
@@ -467,6 +562,56 @@ def calibrate(records: list[dict], per_family: int = 6) -> dict:
     return {"sampled": len(out), "agreed": ok, "rows": out}
 
 
+def measure_refused(records: list[dict], workers: int = 2) -> dict:
+    """Render the rows the *standards policy* refuses, and say whether they would have matched.
+
+    A hex nut 6 mm wider than ISO 4032 and a gear bored until almost no rim is left are buildable
+    solids; the assembler refuses them because the corpus calls itself a corpus of standard
+    fasteners.  That is a policy, so it is measured rather than asserted: these rows are emitted
+    under `policy="permissive"` and compared exactly like the others, and the result is reported
+    separately and never added to the ceiling.
+    """
+    out: dict[str, dict] = {"policy": A.POLICY_PERMISSIVE, "note":
+                            "refused rows measured, not part of the ceiling", "families": {}}
+    todo: dict[str, str] = {}
+    plans = []
+    for rec in records:
+        if rec.get("outcome") != A.INVALID:
+            continue
+        res = A.assemble(rec["spec"], policy=A.POLICY_PERMISSIVE)
+        if res["verdict"] != A.EMITTED:
+            continue
+        uid = f"permissive_{rec['spec_key']}"
+        todo[uid] = res["code"]
+        plans.append((rec, uid))
+
+    def job(item):
+        uid, code = item
+        return uid, render_only(uid, code)
+
+    rendered: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for uid, res in pool.map(job, todo.items()):
+            rendered[uid] = res
+
+    for rec, uid in plans:
+        fam = out["families"].setdefault(rec["family"], {"n": 0, "rendered": 0, "match": 0, "rows": []})
+        fam["n"] += 1
+        res = rendered.get(uid) or {}
+        entry = {"id": rec["id"], "spec": rec["spec"], "policy_note":
+                 [p["code"] for p in A.assemble(rec["spec"], policy=A.POLICY_PERMISSIVE)["notes"]]}
+        if not res.get("rendered"):
+            entry.update(outcome="RENDER_FAIL", error_class=res.get("error_class"))
+        else:
+            fam["rendered"] += 1
+            cmp = compare(geometry_for(res["stl"]), rec["gold"])
+            entry.update(outcome=cmp["kind"], comparison=cmp)
+            if cmp["match"]:
+                fam["match"] += 1
+        fam["rows"].append(entry)
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="derive and validate only, render nothing")
@@ -475,6 +620,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--calibrate", type=int, default=0, metavar="N",
                     help="re-render N gold programs per family and check the recorded geometry")
     ap.add_argument("--outdir", default=str(OUT))
+    ap.add_argument("--native-results", metavar="JSONL",
+                    help="native render results (scripts/native_retest.py --programs ...) to judge the "
+                         "programs the local WASM toolchain cannot render")
+    ap.add_argument("--measure-refused", action="store_true",
+                    help="also render the rows refused by *policy* (non-standard nut widths, "
+                         "toothless gear rims) and report whether they would match; never folded "
+                         "into the ceiling")
+    ap.add_argument("--export-unrendered", metavar="JSONL",
+                    help="write the programs whose render failed, for a native run on the owner's machine")
     ap.add_argument("--resume", "--recompute-geometry", action="store_true", dest="resume",
                     help="keep STLs a previous run left on disk (re-rendering only what changed), "
                          "re-measure everything, and re-derive specs from the dataset")
@@ -498,6 +652,11 @@ def main(argv: list[str] | None = None) -> int:
                   f"multi_instance={s_['multi_instance']:<3} assembler={s_['assembler']}")
         return 0
 
+    gold_code = {r["id"]: r["code"] for r in rows}
+    native = load_native_results(args.native_results) if args.native_results else {}
+    if args.native_results:
+        print(f"native results: {len(native)} usable measurements from {args.native_results}",
+              file=sys.stderr)
     rendered = run_render_pass(records, args.workers, reuse=args.resume)
     for rec in records:
         if rec["derivation"]["verdict"] != DERIVABLE:
@@ -510,10 +669,19 @@ def main(argv: list[str] | None = None) -> int:
         res = rendered.get(rec["spec_key"], {"rendered": False, "error_class": "NOT_RENDERED"})
         rec["render"] = {k: v for k, v in res.items() if k != "geometry"}
         if not res["rendered"]:
-            rec["outcome"] = "RENDER_FAIL"
-            continue
-        # measure after every render in the pass has finished, one STL at a time
-        geo = geometry_for(res["stl"])
+            nat = native.get(f"asm_{rec['spec_key']}")
+            if not nat:
+                rec["outcome"] = "RENDER_FAIL"
+                rec["equivalence"] = {"same_program": same_program(gold_code[rec["id"]],
+                                                                   a["code"])}
+                continue
+            rec["render"] = {"rendered": True, "toolchain": "native", "wasm_error": res.get("error_class"),
+                             "wall_ms": nat.get("wall_ms"), "openscad_build": nat.get("openscad_build")}
+            geo = native_geometry(nat)
+        else:
+            rec["render"]["toolchain"] = "wasm"
+            # measure after every render in the pass has finished, one STL at a time
+            geo = geometry_for(res["stl"])
         cmp = compare(geo, rec["gold"])
         if cmp["kind"] == "PROBE_FAILED":
             rec["outcome"] = "PROBE_FAILED"
@@ -521,6 +689,25 @@ def main(argv: list[str] | None = None) -> int:
             continue
         rec["comparison"] = cmp
         rec["outcome"] = cmp["kind"]
+
+    refused_report = measure_refused(records) if args.measure_refused else None
+    if refused_report:
+        V.write_json(Path(args.outdir) / "refused.json", refused_report)
+        for fam, r in refused_report["families"].items():
+            print(f"refused {fam}: n={r['n']} rendered={r['rendered']} match={r['match']}",
+                  file=sys.stderr)
+
+    if args.export_unrendered:
+        seen, lines = set(), []
+        for rec in records:
+            if rec.get("outcome") == "RENDER_FAIL" and rec["spec_key"] not in seen:
+                seen.add(rec["spec_key"])
+                lines.append({"id": f"asm_{rec['spec_key']}", "id_kind": "uid",
+                              "code": rec["assembler"]["code"]})
+        path = Path(args.export_unrendered)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        V.write_jsonl(path, lines)
+        print(f"exported {len(lines)} unrendered programs to {path}", file=sys.stderr)
 
     summary = summarise(records)
     cal = calibrate(records, args.calibrate) if args.calibrate else None
@@ -539,7 +726,8 @@ def main(argv: list[str] | None = None) -> int:
               f"multi={s_['multi_instance']:<3} emitted={s_['assembler'].get('EMITTED', 0):<5} "
               f"rendered={s_['render_ok']:<4} match={s_['geometry_match']:<4} "
               f"ceiling={p(s_['ceiling'])} of_derivable={p(s_['ceiling_of_derivable'])} "
-              f"of_rendered={p(s_['match_of_rendered'])}")
+              f"of_rendered={p(s_['match_of_rendered'])} "
+              f"equiv={s_['unrendered_equivalent']} if_equiv={p(s_['ceiling_if_equivalent'])}")
     return 0
 
 

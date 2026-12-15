@@ -1,0 +1,1499 @@
+{
+  "policy": "permissive",
+  "note": "refused rows measured, not part of the ceiling",
+  "families": {
+    "Gear": {
+      "n": 6,
+      "rendered": 6,
+      "match": 6,
+      "rows": [
+        {
+          "id": "main:0071",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "gear",
+            "module": 3.03,
+            "teeth": 10,
+            "thickness": 12.0,
+            "shaft_diam": 19.9
+          },
+          "policy_note": [
+            "SHAFT_LEAVES_NO_RIM"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                37.2219,
+                38.8666,
+                12.0
+              ],
+              "gold": [
+                37.2219,
+                38.8666,
+                12.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 5957.8813,
+              "gold": 5957.8813,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0607",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "gear",
+            "module": 0.58,
+            "teeth": 14,
+            "thickness": 44.8,
+            "shaft_diam": 6.5
+          },
+          "policy_note": [
+            "SHAFT_LEAVES_NO_RIM"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                9.318,
+                9.4848,
+                44.8
+              ],
+              "gold": [
+                9.318,
+                9.4848,
+                44.8
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 917.8477,
+              "gold": 917.8477,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:1739",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "gear",
+            "module": 3.03,
+            "teeth": 10,
+            "thickness": 12.0,
+            "shaft_diam": 19.9
+          },
+          "policy_note": [
+            "SHAFT_LEAVES_NO_RIM"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                37.2219,
+                38.8666,
+                12.0
+              ],
+              "gold": [
+                37.2219,
+                38.8666,
+                12.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 5957.8813,
+              "gold": 5957.8813,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:1784",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "gear",
+            "module": 2.5,
+            "teeth": 8,
+            "thickness": 12.0,
+            "shaft_diam": 12.0
+          },
+          "policy_note": [
+            "SHAFT_LEAVES_NO_RIM"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                27.2444,
+                27.2444,
+                12.0
+              ],
+              "gold": [
+                27.2444,
+                27.2444,
+                12.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 3163.1699,
+              "gold": 3163.1699,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:1873",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "gear",
+            "module": 0.58,
+            "teeth": 14,
+            "thickness": 44.8,
+            "shaft_diam": 6.5
+          },
+          "policy_note": [
+            "SHAFT_LEAVES_NO_RIM"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                9.318,
+                9.4848,
+                44.8
+              ],
+              "gold": [
+                9.318,
+                9.4848,
+                44.8
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 917.8477,
+              "gold": 917.8477,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:3317",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "gear",
+            "module": 2.5,
+            "teeth": 8,
+            "thickness": 12.0,
+            "shaft_diam": 12.0
+          },
+          "policy_note": [
+            "SHAFT_LEAVES_NO_RIM"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                27.2444,
+                27.2444,
+                12.0
+              ],
+              "gold": [
+                27.2444,
+                27.2444,
+                12.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 3163.1699,
+              "gold": 3163.1699,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        }
+      ]
+    },
+    "Nut": {
+      "n": 30,
+      "rendered": 30,
+      "match": 30,
+      "rows": [
+        {
+          "id": "main:0156",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "thread": "fine",
+            "tolerance": "6H",
+            "nutwidth": 16.0,
+            "thickness": "thin"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                16.0,
+                18.3912,
+                3.2
+              ],
+              "gold": [
+                16.0,
+                18.3912,
+                3.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 613.1151,
+              "gold": 613.1151,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0163",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M4",
+            "shape": "hex",
+            "nutwidth": 12.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                12.0,
+                13.7178,
+                3.2
+              ],
+              "gold": [
+                12.0,
+                13.7178,
+                3.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 355.2553,
+              "gold": 355.2553,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0398",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M5",
+            "shape": "hex",
+            "nutwidth": 14.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                14.0,
+                16.0042,
+                4.7
+              ],
+              "gold": [
+                14.0,
+                16.0042,
+                4.7
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 704.5495,
+              "gold": 704.5495,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0496",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M8",
+            "shape": "hex",
+            "nutwidth": 20.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                20.0,
+                22.989,
+                6.8
+              ],
+              "gold": [
+                20.0,
+                22.989,
+                6.8
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 2022.5153,
+              "gold": 2022.5153,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0539",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M4",
+            "shape": "hex",
+            "nutwidth": 12.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                12.0,
+                13.7178,
+                3.2
+              ],
+              "gold": [
+                12.0,
+                13.7178,
+                3.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 355.2553,
+              "gold": 355.2553,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0706",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M5",
+            "shape": "hex",
+            "nutwidth": 14.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                14.0,
+                16.0042,
+                4.7
+              ],
+              "gold": [
+                14.0,
+                16.0042,
+                4.7
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 704.5495,
+              "gold": 704.5495,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0710",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "thread": "fine",
+            "tolerance": "6H",
+            "nutwidth": 16.0,
+            "thickness": "thin"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                16.0,
+                18.3912,
+                3.2
+              ],
+              "gold": [
+                16.0,
+                18.3912,
+                3.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 613.1151,
+              "gold": 613.1151,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0975",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "nutwidth": 16.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                16.0,
+                18.3912,
+                5.2
+              ],
+              "gold": [
+                16.0,
+                18.3912,
+                5.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 1005.4715,
+              "gold": 1005.4715,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:0993",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M4",
+            "shape": "hex",
+            "thread": "fine",
+            "nutwidth": 12.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                12.0,
+                13.7178,
+                3.2
+              ],
+              "gold": [
+                12.0,
+                13.7178,
+                3.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 355.3392,
+              "gold": 355.3392,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:2274",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "nutwidth": 16.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                16.0,
+                18.3912,
+                5.2
+              ],
+              "gold": [
+                16.0,
+                18.3912,
+                5.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 1005.4715,
+              "gold": 1005.4715,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "main:2388",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M8",
+            "shape": "hex",
+            "nutwidth": 20.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                20.0,
+                22.989,
+                6.8
+              ],
+              "gold": [
+                20.0,
+                22.989,
+                6.8
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 2022.5153,
+              "gold": 2022.5153,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0114",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M12",
+            "shape": "hex",
+            "nutwidth": 19.0,
+            "thickness": "thin"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                19.0,
+                21.8396,
+                6.0
+              ],
+              "gold": [
+                19.0,
+                21.8396,
+                6.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 1212.1091,
+              "gold": 1212.1091,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0120",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M2.5",
+            "shape": "hex",
+            "nutwidth": 6.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                6.0,
+                6.8589,
+                2.0
+              ],
+              "gold": [
+                6.0,
+                6.8589,
+                2.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 51.0892,
+              "gold": 51.0892,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0122",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M10",
+            "shape": "hex",
+            "nutwidth": 20.4
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                20.4,
+                23.4488,
+                8.4
+              ],
+              "gold": [
+                20.4,
+                23.4488,
+                8.4
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 2402.5146,
+              "gold": 2402.5146,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0123",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M10",
+            "shape": "hex",
+            "nutwidth": 17.0,
+            "thickness": "normal"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                17.0,
+                19.5407,
+                8.4
+              ],
+              "gold": [
+                17.0,
+                19.5407,
+                8.4
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 1483.6121,
+              "gold": 1483.6121,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0124",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M5",
+            "shape": "hex",
+            "nutwidth": 9.6
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                9.6,
+                11.0851,
+                4.7
+              ],
+              "gold": [
+                9.6,
+                11.0851,
+                4.7
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 285.291,
+              "gold": 285.291,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0127",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "nutwidth": 12.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                12.0,
+                13.7178,
+                5.2
+              ],
+              "gold": [
+                12.0,
+                13.7178,
+                5.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 504.9899,
+              "gold": 504.9899,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0129",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M8",
+            "shape": "hex",
+            "nutwidth": 14.0,
+            "thickness": "din"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                14.0,
+                16.0042,
+                6.5
+              ],
+              "gold": [
+                14.0,
+                16.0042,
+                6.5
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 792.2079,
+              "gold": 792.2079,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0133",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M4",
+            "shape": "hex",
+            "nutwidth": 9.0,
+            "thickness": "normal"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                9.0,
+                10.3923,
+                3.2
+              ],
+              "gold": [
+                9.0,
+                10.3923,
+                3.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 182.4902,
+              "gold": 182.4902,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0140",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M10",
+            "shape": "hex",
+            "nutwidth": 18.0,
+            "thickness": "undersized"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                18.0,
+                20.6901,
+                8.0
+              ],
+              "gold": [
+                18.0,
+                20.6901,
+                8.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 1652.2207,
+              "gold": 1652.2207,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0142",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "nutwidth": 11.0,
+            "thickness": "normal"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                11.0,
+                12.7017,
+                5.2
+              ],
+              "gold": [
+                11.0,
+                12.7017,
+                5.2
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 402.409,
+              "gold": 402.409,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0144",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M5",
+            "shape": "hex",
+            "nutwidth": 9.6,
+            "thickness": "undersized"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                9.6,
+                11.0851,
+                4.0
+              ],
+              "gold": [
+                9.6,
+                11.0851,
+                4.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 241.6701,
+              "gold": 241.6701,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0146",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M2.5",
+            "shape": "hex",
+            "nutwidth": 7.0
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                7.0,
+                8.0021,
+                2.0
+              ],
+              "gold": [
+                7.0,
+                8.0021,
+                2.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 73.4203,
+              "gold": 73.4203,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0149",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M5",
+            "shape": "hex",
+            "nutwidth": 9.0,
+            "thickness": "thin"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                9.0,
+                10.3923,
+                2.7
+              ],
+              "gold": [
+                9.0,
+                10.3923,
+                2.7
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 134.7546,
+              "gold": 134.7546,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0152",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M3",
+            "shape": "hex",
+            "thread": "none",
+            "tolerance": "7H",
+            "nutwidth": 6.5,
+            "thickness": "thin"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                6.5,
+                7.4305,
+                1.8
+              ],
+              "gold": [
+                6.5,
+                7.4305,
+                1.8
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 54.7757,
+              "gold": 54.7757,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0153",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M3",
+            "shape": "hex",
+            "thread": "none",
+            "tolerance": "6G",
+            "nutwidth": 7.5,
+            "thickness": "normal"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                7.5,
+                8.5737,
+                2.4
+              ],
+              "gold": [
+                7.5,
+                8.5737,
+                2.4
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 102.0943,
+              "gold": 102.0943,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0155",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M10",
+            "shape": "hex",
+            "thread": "coarse",
+            "tolerance": "6H",
+            "nutwidth": 18.0,
+            "thickness": "normal"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                18.0,
+                20.6901,
+                8.4
+              ],
+              "gold": [
+                18.0,
+                20.6901,
+                8.4
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 1736.6477,
+              "gold": 1736.6477,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0179",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "thread": "fine",
+            "tolerance": "6H",
+            "nutwidth": 12.0,
+            "thickness": "din"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                12.0,
+                13.7178,
+                5.0
+              ],
+              "gold": [
+                12.0,
+                13.7178,
+                5.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 484.3545,
+              "gold": 484.3545,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0183",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M5",
+            "shape": "hex",
+            "thread": "fine",
+            "tolerance": "6G",
+            "nutwidth": 9.0,
+            "thickness": "normal"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                9.0,
+                10.3923,
+                4.7
+              ],
+              "gold": [
+                9.0,
+                10.3923,
+                4.7
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 237.6315,
+              "gold": 237.6315,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        },
+        {
+          "id": "newnut:0184",
+          "spec": {
+            "spec_version": "assembler/2",
+            "family": "nut",
+            "spec": "M6",
+            "shape": "hex",
+            "thread": "coarse",
+            "tolerance": "6G",
+            "nutwidth": 11.0,
+            "thickness": "din"
+          },
+          "policy_note": [
+            "NUTWIDTH_CONTRADICTS_ISO4032"
+          ],
+          "outcome": "MATCH",
+          "comparison": {
+            "match": true,
+            "kind": "MATCH",
+            "bbox": {
+              "assembler": [
+                11.0,
+                12.7017,
+                5.0
+              ],
+              "gold": [
+                11.0,
+                12.7017,
+                5.0
+              ],
+              "rel_delta_max": 0.0
+            },
+            "volume": {
+              "assembler": 385.1916,
+              "gold": 385.1916,
+              "rel_delta": 0.0
+            },
+            "geometry_verdict": null,
+            "open_edges": 0,
+            "watertight": true,
+            "nonmanifold_edges": 0
+          }
+        }
+      ]
+    }
+  }
+}

@@ -3,71 +3,71 @@
   "families": {
     "Gear": {
       "n": 1369,
-      "spec_derivable": 934,
+      "spec_derivable": 1369,
       "multi_instance": 0,
       "derivable_rate": {
-        "p": 0.6822,
-        "lo": 0.6571,
-        "hi": 0.7064,
-        "k": 934,
+        "p": 1.0,
+        "lo": 0.9972,
+        "hi": 1.0,
+        "k": 1369,
         "n": 1369
       },
-      "not_derivable": 435,
+      "not_derivable": 0,
       "assembler": {
-        "EMITTED": 928,
-        "INVALID": 6,
-        "n/a": 435
+        "EMITTED": 1363,
+        "INVALID": 6
       },
-      "render_attempted": 928,
-      "render_ok": 928,
-      "geometry_match": 928,
+      "render_attempted": 1363,
+      "render_ok": 1363,
+      "geometry_match": 1363,
       "match_of_rendered": {
         "p": 1.0,
-        "lo": 0.9959,
+        "lo": 0.9972,
         "hi": 1.0,
-        "k": 928,
-        "n": 928
+        "k": 1363,
+        "n": 1363
       },
       "match_of_attempted": {
         "p": 1.0,
-        "lo": 0.9959,
+        "lo": 0.9972,
         "hi": 1.0,
-        "k": 928,
-        "n": 928
+        "k": 1363,
+        "n": 1363
       },
       "ceiling": {
-        "p": 0.6779,
-        "lo": 0.6526,
-        "hi": 0.7021,
-        "k": 928,
+        "p": 0.9956,
+        "lo": 0.9905,
+        "hi": 0.998,
+        "k": 1363,
         "n": 1369
       },
       "ceiling_of_derivable": {
-        "p": 0.9936,
-        "lo": 0.9861,
-        "hi": 0.9971,
-        "k": 928,
-        "n": 934
+        "p": 0.9956,
+        "lo": 0.9905,
+        "hi": 0.998,
+        "k": 1363,
+        "n": 1369
       },
       "render_ok_of_derivable": {
-        "p": 0.9936,
-        "lo": 0.9861,
-        "hi": 0.9971,
-        "k": 928,
-        "n": 934
+        "p": 0.9956,
+        "lo": 0.9905,
+        "hi": 0.998,
+        "k": 1363,
+        "n": 1369
       },
       "outcomes": {
-        "MATCH": 928,
-        "INVALID": 6,
-        "NOT_DERIVABLE": 435
+        "MATCH": 1363,
+        "INVALID": 6
       },
-      "not_derivable_reasons": {
-        "gear argument(s) outside schema v1: ['helical']": 210,
-        "gear argument(s) outside schema v1: ['helical', 'slices']": 115,
-        "gear argument(s) outside schema v1: ['helical', 'herringbone']": 56,
-        "gear argument(s) outside schema v1: ['helical', 'herringbone', 'slices']": 34,
-        "gear argument(s) outside schema v1: ['helical', 'pressure_angle']": 20
+      "unrendered_equivalent": 0,
+      "ceiling_if_equivalent": {
+        "p": 0.9956,
+        "lo": 0.9905,
+        "hi": 0.998,
+        "k": 1363,
+        "n": 1369
       },
+      "not_derivable_reasons": {},
       "invalid_reasons": {
         "SHAFT_LEAVES_NO_RIM": 6
       }
@@ -130,6 +130,14 @@
         "MATCH": 406,
         "INVALID": 30
       },
+      "unrendered_equivalent": 0,
+      "ceiling_if_equivalent": {
+        "p": 0.9312,
+        "lo": 0.9035,
+        "hi": 0.9514,
+        "k": 406,
+        "n": 436
+      },
       "not_derivable_reasons": {},
       "invalid_reasons": {
         "NUTWIDTH_CONTRADICTS_ISO4032": 30
@@ -137,68 +145,72 @@
     },
     "Screw": {
       "n": 1180,
-      "spec_derivable": 1174,
+      "spec_derivable": 1178,
       "multi_instance": 2,
       "derivable_rate": {
-        "p": 0.9949,
-        "lo": 0.989,
-        "hi": 0.9977,
-        "k": 1174,
+        "p": 0.9983,
+        "lo": 0.9938,
+        "hi": 0.9995,
+        "k": 1178,
         "n": 1180
       },
-      "not_derivable": 4,
+      "not_derivable": 0,
       "assembler": {
-        "EMITTED": 1174,
-        "n/a": 6
+        "EMITTED": 1178,
+        "n/a": 2
       },
-      "render_attempted": 1174,
-      "render_ok": 938,
-      "geometry_match": 938,
+      "render_attempted": 1178,
+      "render_ok": 942,
+      "geometry_match": 942,
       "match_of_rendered": {
         "p": 1.0,
         "lo": 0.9959,
         "hi": 1.0,
-        "k": 938,
-        "n": 938
+        "k": 942,
+        "n": 942
       },
       "match_of_attempted": {
-        "p": 0.799,
-        "lo": 0.7751,
-        "hi": 0.8209,
-        "k": 938,
-        "n": 1174
+        "p": 0.7997,
+        "lo": 0.7758,
+        "hi": 0.8215,
+        "k": 942,
+        "n": 1178
       },
       "ceiling": {
-        "p": 0.7949,
-        "lo": 0.7709,
-        "hi": 0.817,
-        "k": 938,
+        "p": 0.7983,
+        "lo": 0.7745,
+        "hi": 0.8202,
+        "k": 942,
         "n": 1180
       },
       "ceiling_of_derivable": {
-        "p": 0.799,
-        "lo": 0.7751,
-        "hi": 0.8209,
-        "k": 938,
-        "n": 1174
+        "p": 0.7997,
+        "lo": 0.7758,
+        "hi": 0.8215,
+        "k": 942,
+        "n": 1178
       },
       "render_ok_of_derivable": {
-        "p": 0.799,
-        "lo": 0.7751,
-        "hi": 0.8209,
-        "k": 938,
-        "n": 1174
+        "p": 0.7997,
+        "lo": 0.7758,
+        "hi": 0.8215,
+        "k": 942,
+        "n": 1178
       },
       "outcomes": {
-        "MATCH": 938,
+        "MATCH": 942,
         "RENDER_FAIL": 236,
-        "NOT_DERIVABLE": 4,
         "MULTI_INSTANCE": 2
       },
-      "not_derivable_reasons": {
-        "screw argument(s) outside schema v1: ['thread_len']": 2,
-        "screw argument(s) outside schema v1: ['thread']": 2
+      "unrendered_equivalent": 236,
+      "ceiling_if_equivalent": {
+        "p": 0.9983,
+        "lo": 0.9938,
+        "hi": 0.9995,
+        "k": 1178,
+        "n": 1180
       },
+      "not_derivable_reasons": {},
       "invalid_reasons": {}
     }
   },
@@ -207,19 +219,23 @@
     "volume_rel": 0.02
   },
   "assembler": {
-    "spec_version": "assembler/1",
+    "spec_version": "assembler/2",
     "emit_decimals": 6,
     "expect_decimals": 3
   },
   "total": {
     "n": 2985,
-    "matched": 2272,
+    "matched": 2711,
     "ceiling": {
-      "p": 0.7611,
-      "lo": 0.7455,
-      "hi": 0.7761,
-      "k": 2272,
+      "p": 0.9082,
+      "lo": 0.8973,
+      "hi": 0.918,
+      "k": 2711,
       "n": 2985
     }
+  },
+  "calibration": {
+    "sampled": 12,
+    "agreed": 11
   }
 }

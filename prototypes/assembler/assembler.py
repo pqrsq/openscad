@@ -40,6 +40,7 @@ Usage
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -48,14 +49,31 @@ REPO = Path(__file__).resolve().parents[2]
 BOSL2_DIR = REPO / "third_party" / "BOSL2"
 SCHEMA_PATH = Path(__file__).with_name("spec_schema.json")
 
-SPEC_VERSION = "assembler/1"
+SPEC_VERSION = "assembler/2"
 EMIT_DECIMALS = 6        # emitted numbers: stable text, no 1e-17 noise
 EXPECT_DECIMALS = 3      # computed expectations: 0.001 mm, far above any ULP difference
 
 EMITTED, INVALID, UNSUPPORTED = "EMITTED", "INVALID", "UNSUPPORTED"
 
+# Two refusals are *policy*, not physics: a hex nut whose across-flats disagrees with ISO 4032 is a
+# buildable non-standard nut, and a gear whose bore leaves less than half a module of rim is a
+# buildable (badly designed) gear.  `policy="strict"` is the default because the corpus claims
+# standard fasteners; `policy="permissive"` emits them anyway and reports the violation in `notes`,
+# which is how the ceiling test can say whether such a row would otherwise match its gold geometry.
+POLICY_STRICT, POLICY_PERMISSIVE = "strict", "permissive"
+POLICY_CHECKS = {"NUTWIDTH_CONTRADICTS_ISO4032", "SHAFT_LEAVES_NO_RIM"}
+
 # root radius for a standard 20-degree full-depth spur gear: r - 1.25*m (dedendum = 1.25*m)
 DEDENDUM_MODULES = 1.25
+
+# the one list of fields each family owns; `validate` and `emit` both read it, so a field can never
+# be accepted by one and refused by the other
+FAMILY_FIELDS = {
+    "gear": {"module", "teeth", "thickness", "shaft_diam", "helical", "herringbone",
+             "pressure_angle", "slices"},
+    "screw": {"spec", "length", "head", "drive", "thread", "thread_len"},
+    "nut": {"spec", "shape", "thread", "tolerance", "nutwidth", "thickness"},
+}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -176,8 +194,8 @@ def _problem(code: str, detail: str) -> dict:
     return {"code": code, "detail": detail}
 
 
-def validate(spec: dict) -> dict:
-    """Schema first, then engineering.  Returns {'verdict', 'problems'}.
+def validate(spec: dict, policy: str = POLICY_STRICT) -> dict:
+    """Schema first, then engineering.  Returns {'verdict', 'problems', 'notes'}.
 
     `UNSUPPORTED` is reserved for things outside the schema's language (another family, a helical
     gear, a head type v1 does not define).  `INVALID` means expressible but wrong.
@@ -203,10 +221,7 @@ def validate(spec: dict) -> dict:
         return {"verdict": verdict, "problems": [_problem(code, f"{path}: {exc.message}")]}
 
     fam = spec["family"]
-    allowed = {"gear": {"module", "teeth", "thickness", "shaft_diam"},
-               "screw": {"spec", "length", "head", "drive"},
-               "nut": {"spec", "shape", "thread", "tolerance", "nutwidth", "thickness"}}[fam]
-    stray = sorted(set(spec) - allowed - {"spec_version", "family", "comment"})
+    stray = sorted(set(spec) - FAMILY_FIELDS[fam] - {"spec_version", "family", "comment"})
     if stray:
         return {"verdict": UNSUPPORTED,
                 "problems": [_problem("FIELD_NOT_IN_FAMILY_SCHEMA",
@@ -245,6 +260,16 @@ def validate(spec: dict) -> dict:
                                      f"length={spec['length']} > 20*d={20 * d}"))
         if spec.get("head", "none") == "none" and spec.get("drive", "none") != "none":
             problems.append(_problem("DRIVE_WITHOUT_HEAD", "drive= needs a head to drive"))
+        thread_len = spec.get("thread_len")
+        if thread_len is not None:
+            # BOSL2: shank_len = length - thread_len - flat_height, asserted >= 0.  flat_height is 0
+            # for every head in this schema except `flat`, where the library derives it from the
+            # head geometry; the check here is the part that holds for every head, and a flat head
+            # that leaves too little shaft is left for BOSL2 to refuse rather than guessed at.
+            if float(thread_len) > float(spec["length"]):
+                problems.append(_problem(
+                    "THREAD_LEN_EXCEEDS_SHAFT",
+                    f"thread_len={thread_len} > length={spec['length']}: no shaft is left"))
     elif fam == "nut":
         t = tables()
         row = t.nut(spec["spec"])
@@ -252,9 +277,12 @@ def validate(spec: dict) -> dict:
             problems.append(_problem("SPEC_NOT_IN_ISO4032",
                                      f"{spec['spec']} is not in the pinned BOSL2 ISO 4032 table"))
         thread = spec.get("thread")
-        if thread and thread != "none" and t.pitch(spec["spec"], thread) is None:
-            problems.append(_problem("THREAD_CLASS_UNKNOWN",
-                                     f"BOSL2 has no {thread!r} pitch for {spec['spec']}"))
+        if thread not in (None, "none", False):
+            if not isinstance(thread, str) or thread not in Tables.THREAD_COL \
+                    or t.pitch(spec["spec"], thread) is None:
+                problems.append(_problem("THREAD_CLASS_UNKNOWN",
+                                         f"BOSL2 has no {thread!r} internal thread class for "
+                                         f"{spec['spec']}"))
         if row and spec.get("shape", "hex") == "hex" and "nutwidth" in spec:
             if abs(float(spec["nutwidth"]) - row["width"]) > 0.05:
                 problems.append(_problem(
@@ -264,23 +292,25 @@ def validate(spec: dict) -> dict:
     else:                                                  # pragma: no cover - schema catches it
         problems.append(_problem("FAMILY_UNSUPPORTED", f"family {fam!r}"))
 
-    return {"verdict": INVALID if problems else EMITTED, "problems": problems}
+    notes: list[dict] = []
+    if policy == POLICY_PERMISSIVE:
+        keep = [p for p in problems if p["code"] not in POLICY_CHECKS]
+        notes = [p for p in problems if p["code"] in POLICY_CHECKS]
+        problems = keep
+    return {"verdict": INVALID if problems else EMITTED, "problems": problems, "notes": notes}
 
 
 # ---------------------------------------------------------------------------------------------
 # emission
 # ---------------------------------------------------------------------------------------------
-def emit(spec: dict) -> str:
+def emit(spec: dict, policy: str = POLICY_STRICT) -> str:
     """Deterministic OpenSCAD for a spec that validated.  Raises on an unvalidated spec."""
-    verdict = validate(spec)
+    verdict = validate(spec, policy=policy)
     if verdict["verdict"] != EMITTED:
         raise ValueError(f"refusing to emit: {verdict['verdict']} {verdict['problems']}")
 
     fam = spec["family"]
-    allowed = {"gear": {"module", "teeth", "thickness", "shaft_diam"},
-               "screw": {"spec", "length", "head", "drive"},
-               "nut": {"spec", "shape", "thread", "tolerance", "nutwidth", "thickness"}}[fam]
-    stray = sorted(set(spec) - allowed - {"spec_version", "family", "comment"})
+    stray = sorted(set(spec) - FAMILY_FIELDS[fam] - {"spec_version", "family", "comment"})
     if stray:
         return {"verdict": UNSUPPORTED,
                 "problems": [_problem("FIELD_NOT_IN_FAMILY_SCHEMA",
@@ -291,6 +321,14 @@ def emit(spec: dict) -> str:
                 f"thickness={fmt_num(spec['thickness'])}"]
         if "shaft_diam" in spec:
             args.append(f"shaft_diam={fmt_num(spec['shaft_diam'])}")
+        if "helical" in spec:
+            args.append(f"helical={fmt_num(spec['helical'])}")
+        if spec.get("herringbone"):
+            args.append("herringbone=true")
+        if "pressure_angle" in spec:
+            args.append(f"pressure_angle={fmt_num(spec['pressure_angle'])}")
+        if "slices" in spec:
+            args.append(f"slices={int(spec['slices'])}")
         body = f"spur_gear({', '.join(args)});"
         includes = ["<BOSL2/std.scad>", "<BOSL2/gears.scad>"]
     elif fam == "screw":
@@ -299,6 +337,16 @@ def emit(spec: dict) -> str:
             args.append(f'head="{spec["head"]}"')
         if spec.get("drive", "none") != "none":
             args.append(f'drive="{spec["drive"]}"')
+        if "thread" in spec:
+            thread = spec["thread"]
+            if isinstance(thread, bool):
+                args.append(f"thread={'true' if thread else 'false'}")
+            elif isinstance(thread, (int, float)):
+                args.append(f"thread={fmt_num(thread)}")
+            else:
+                args.append(f'thread="{thread}"')
+        if "thread_len" in spec:
+            args.append(f"thread_len={fmt_num(spec['thread_len'])}")
         body = f"screw({', '.join(args)});"
         includes = ["<BOSL2/std.scad>", "<BOSL2/screws.scad>"]
     else:
@@ -335,15 +383,28 @@ def expectations(spec: dict) -> dict:
             "root_diameter": quantise(m * (z - 2 * DEDENDUM_MODULES)),
             "thickness": quantise(spec["thickness"]),
             "shaft_diam": quantise(spec["shaft_diam"]) if "shaft_diam" in spec else None,
+            # a helix twists the profile but does not change the transverse extents: the tip
+            # diameter above stays the comparison; the twist is reported so a mismatch is readable
+            "helical_deg": quantise(spec.get("helical") or 0),
+            "twist_deg": quantise(360 * float(spec["thickness"]) * math.tan(math.radians(
+                float(spec.get("helical") or 0))) / (math.pi * m * z)) if (spec.get("helical")) else 0,
+            "herringbone": bool(spec.get("herringbone") or False),
             "precision_mm": 10 ** -EXPECT_DECIMALS,
         }
     if fam == "screw":
         d = parse_spec(spec["spec"])
-        pitch = t.pitch(spec["spec"], spec.get("thread", "coarse") or "coarse")
+        thread = spec.get("thread", "coarse")
+        if isinstance(thread, bool):
+            thread = "coarse" if thread else "none"
+        if isinstance(thread, (int, float)) and not isinstance(thread, bool):
+            pitch = quantise(float(thread))          # a pitch in mm, as BOSL2 documents
+        else:
+            pitch = t.pitch(spec["spec"], thread) if thread in Tables.THREAD_COL else None
         return {
             "major_diameter": quantise(d),
             "pitch": quantise(pitch) if pitch else None,
             "length": quantise(spec["length"]),
+            "thread_len": quantise(spec["thread_len"]) if "thread_len" in spec else None,
             "bbox_z_band": [quantise(0.95 * float(spec["length"])),
                             quantise(2.0 * float(spec["length"]))],
             "precision_mm": 10 ** -EXPECT_DECIMALS,
@@ -360,14 +421,16 @@ def expectations(spec: dict) -> dict:
     }
 
 
-def assemble(spec: dict) -> dict:
-    """spec -> {'verdict', 'code'|None, 'expectations'|None, 'problems'}"""
-    check = validate(spec)
+def assemble(spec: dict, policy: str = POLICY_STRICT) -> dict:
+    """spec -> {'verdict', 'code'|None, 'expectations'|None, 'problems', 'notes'}"""
+    check = validate(spec, policy=policy)
     if check["verdict"] != EMITTED:
         return {"verdict": check["verdict"], "code": None, "expectations": None,
-                "problems": check["problems"], "spec_version": SPEC_VERSION}
-    return {"verdict": EMITTED, "code": emit(spec), "expectations": expectations(spec),
-            "problems": [], "spec_version": SPEC_VERSION}
+                "problems": check["problems"], "notes": check.get("notes", []),
+                "spec_version": SPEC_VERSION, "policy": policy}
+    return {"verdict": EMITTED, "code": emit(spec, policy=policy),
+            "expectations": expectations(spec), "problems": [], "notes": check.get("notes", []),
+            "spec_version": SPEC_VERSION, "policy": policy}
 
 
 # ---------------------------------------------------------------------------------------------

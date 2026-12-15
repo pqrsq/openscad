@@ -62,15 +62,29 @@ class TestDerivedManifest(unittest.TestCase):
         self.assertEqual({s["path"] for s in staged}, set(V.MANIFEST_INPUTS))
         for s in staged:
             self.assertTrue((d / s["path"]).exists())
-            self.assertIn("v2.0.0/", s["source"])        # the published copy that owns those bytes
+            # the published copy that owns those bytes -- not necessarily the direct parent: an input
+            # can enter the corpus at any published version (native_results.jsonl arrived in v2.0.1)
+            self.assertRegex(s["source"], r"^data/v\d+\.\d+\.\d+/")
+            self.assertTrue((REPO / s["source"]).exists(), s["source"])
             self.assertEqual(hashlib.sha256((d / s["path"]).read_bytes()).hexdigest(), s["sha256"])
 
-    def test_staged_bytes_are_the_lf_ones_not_a_crlf_image(self):
+    def test_staged_bytes_are_byte_identical_to_the_published_source(self):
+        """A staged input is a *copy*, not a conversion: the manifest must hash the bytes that exist.
+
+        The v2.0.1 defect was a cross-version read whose bytes were never committed; the cure is
+        byte-exact staging with provenance, so no transformation may happen on the way in -- not even
+        a newline normalisation.  Two of the three inputs are LF in the corpus; `native_results.jsonl`
+        is CRLF because it was committed from the Windows sweep, and it is staged CRLF for that
+        reason.  Normalising it is a data change, and belongs in a version that says so.
+        """
         d = make_version_dir(self.tmp)
-        V.stage_manifest_inputs(d)
-        for rel in V.MANIFEST_INPUTS:
-            raw = (d / rel).read_bytes()
-            self.assertNotIn(b"\r\n", raw, f"{rel} was staged with CRLF line endings")
+        staged = V.stage_manifest_inputs(d)
+        for s in staged:
+            src = REPO / s["source"]
+            self.assertEqual((d / s["path"]).read_bytes(), src.read_bytes(), s["path"])
+        crlf = {s["path"] for s in staged if b"\r\n" in (d / s["path"]).read_bytes()}
+        self.assertEqual(crlf, {"native_results.jsonl"},
+                         "only the native sweep file is CRLF in the corpus; say so if that changes")
 
     def test_an_input_with_no_published_source_fails_loudly(self):
         # no fallback: if nobody owns the bytes, the build stops instead of inventing a hash

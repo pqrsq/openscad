@@ -1,62 +1,76 @@
-# B3 — hybrid assembler and the architecture ceiling
+# B3 — hybrid assembler and the architecture ceiling (schema v2)
 
 A spec language for three families (spur gear, metric screw, hex nut), a deterministic emitter that
-turns a validated spec into OpenSCAD/BOSL2, and a ceiling test that asks the only question that
-matters for a hybrid: **if parameter extraction were perfect, how much of the corpus could this
-architecture reproduce?** No model runs here. The spec for each gold row is derived from that row's
-own `params` and `code`, so the result is an upper bound on any extractor reading the same row.
+turns a validated spec into OpenSCAD/BOSL2, and a ceiling test that asks the only question a hybrid
+has to answer: **if parameter extraction were perfect, how much of the corpus could this architecture
+reproduce?** No model runs here. Each gold row's spec is derived from that row's own `params` and
+`code`, so the result is an upper bound on any extractor reading the same row.
 
-Run it with `.venv/bin/python prototypes/assembler/ceiling.py --calibrate 4` (add `--resume` to
-reuse renders and re-measure; `--dry-run` to derive without rendering). Evidence lands in
-`prototypes/assembler/out/` and is copied to `reports/assembler/`.
+```
+python prototypes/assembler/ceiling.py --calibrate 4 --measure-refused     # full run, ~1 h
+python prototypes/assembler/ceiling.py --resume                            # reuse renders, re-measure
+python prototypes/assembler/invalid_report.py                              # the refusal report
+```
 
-## Result — v2.0.1, three families, 2,985 rows
+## Result — v2.0.1, three families, 2,985 rows, schema v2
 
-| family | rows | spec derived | multi-instance | emitted | rendered | matched | ceiling (all rows) | of derived | of rendered |
-|---|---|---|---|---|---|---|---|---|---|
-| Gear | 1,369 | 934 | 0 | 928 | 928 | **928** | 67.8 % | 99.4 % | 100 % |
-| Screw | 1,180 | 1,174 | 2 | 1,174 | 938 | **938** | 79.5 % | 79.9 % | 100 % |
-| Nut | 436 | 436 | 0 | 406 | 406 | **406** | 93.1 % | 93.1 % | 100 % |
-| **all** | **2,985** | **2,544** | **2** | **2,508** | **2,272** | **2,272** | **76.1 %** [74.6, 77.6] | 89.3 % | 100 % |
+| family | rows | spec derived | emitted | rendered | matched | ceiling (all rows) | of derived | of rendered |
+|---|---|---|---|---|---|---|---|---|
+| Gear | 1,369 | **1,369** | 1,363 | 1,363 | **1,363** | 99.56 % | 99.56 % | 100 % |
+| Screw | 1,180 | **1,178** | 1,178 | 942 | **942** | 79.83 % | 79.97 % | 100 % |
+| Nut | 436 | **436** | 406 | 406 | **406** | 93.12 % | 93.12 % | 100 % |
+| **all** | **2,985** | **2,983** | 2,947 | 2,711 | **2,711** | **90.82 %** [89.73, 91.80] | 90.90 % | **100 %** |
 
-**The ceiling is 76.1 %** of these families' rows reproduced end-to-end. The sharper number is the
-last column: of the 1,181 distinct programs the pinned toolchain actually produced, **every single one
-matched its gold row** inside 1 % bbox / 2 % volume. Nothing failed on geometry.
+Every program the toolchain could produce still matched gold inside 1 % bbox / 2 % volume — 2,711 of
+2,711. Calibration: 11 of 12 gold programs re-rendered from their own code reproduce the recorded
+geometry exactly (0.0 delta); the 12th is a torx screw whose *gold* crashes the WASM build.
 
-Calibration: 12 gold programs re-rendered from their own code; **11 reproduce the dataset's recorded
-geometry exactly** (0.0 relative delta on bbox and volume). The 12th is a torx screw whose gold code
-crashes the WASM build — see below.
+**Nothing is out of schema any more.** 2,983 of 2,985 rows now yield a spec. What is left is not
+coverage, it is four named things, each counted separately:
 
-## What the missing 713 rows are
-
-| cause | rows | detail |
+| what | rows | why it is not a match |
 |---|---|---|
-| outside the schema | 439 | 435 gears use `helical` / `herringbone` / `slices` / `pressure_angle`; 4 screws pass `thread_len` or `thread`. No spec is invented for these. |
-| physically invalid gold row | 36 | 30 nuts whose `nutwidth` contradicts the ISO 4032 table for their spec, 6 gears whose bore leaves no rim. Real findings about the data, reported as `INVALID`, not worked around. |
-| toolchain | 236 | every torx screw. The **gold** code crashes the same WASM backend (`WASM_CRASH`), and these are exactly the 236 `kernel_native` rows in v2.0.1 — a limit of the local renderer, not of the emitted code. |
-| arrangement | 2 | `main:2037`, `main:2999`: the gold program places the screw three times in a `for` loop. One spec, one solid, so the row is counted apart rather than as a mismatch. |
+| torx screws the local toolchain cannot render | 236 | the WASM build crashes on their **gold** code too (table overflow in both backends). For all 236 the emitted program is the gold program *argument for argument* (`same_program`), so the identity is reported as `unrendered_equivalent`, never as a match: **with them, 98.73 % [98.26, 99.07]** |
+| refused by *standards policy* | 36 | 30 hex nuts whose across-flats is larger than ISO 4032, 6 gears bored until <½ module of rim remains. Both are buildable, and measured under `policy="permissive"`: **36/36 match**. With them too, **99.93 % [99.76, 99.98]** |
+| gold programs that place the object N times | 2 | `main:2037`, `main:2999` put the screw in a `for` loop; one spec, one solid |
 
-So the 23.9 pp gap decomposes as 14.7 pp schema coverage, 7.9 pp a WASM crash, 1.2 pp refusals,
-0.07 pp instancing.
+So the architecture ceiling is **90.8 % measured, 98.7 % with the torx identity, 99.9 % if the
+standards policy is relaxed** — and the only hard residual is two arrangements. The 76.1 % of round 12
+was a coverage artefact, as claimed: schema v2 added `helical`, `herringbone`, `pressure_angle`,
+`slices` (gear) and `thread_len`, `thread` (screw), all verified against the pinned
+`third_party/BOSL2` signatures, and the gear family went 67.8 % → 99.6 %.
+
+## Schema v2 delta (assembler/1 → assembler/2)
+
+| field | family | type | source of truth |
+|---|---|---|---|
+| `helical` | gear | number, −90 < x < 90 | `spur_gear(helical=)`, BOSL2's own assert |
+| `herringbone` | gear | boolean | `spur_gear(herringbone=)` |
+| `pressure_angle` | gear | number, 0 < x < 90 | `spur_gear(pressure_angle=)` |
+| `slices` | gear | integer ≥ 1 | `spur_gear(slices=)` |
+| `thread_len` | screw | number ≥ 0, ≤ `length` | `screw(thread_len=)`; BOSL2 asserts `shank_len >= 0` |
+| `thread` | screw | class name \| pitch in mm \| boolean | `screw(thread=)`, as the library documents |
+
+Nothing was removed and no bound was loosened. A helical gear's transverse extents are unchanged by
+the twist, so the tip-diameter expectation still applies; the twist itself is reported as
+`twist_deg` and quantised to the documented 0.001. The 90 kernel-warrant gears in the corpus are all
+helical — so v2 also moves gear evidence from *mesh-to-mesh only* to **90 kernel-verified gear
+matches**, alongside 1,273 mesh-only ones.
 
 ## What this does not measure
 
-* **Tolerances are declared up front and are tighter than G4.** 1 % on every bbox axis and 2 % on
-  volume, applied identically to all rows. G4 allows 6 % (gear tip diameter) and 8 % (nut across
-  flats) on bbox, so a `MATCH` here is not a loose band: a 1 % agreement is a much stronger claim
-  than the gate requires.
-* **Gear comparisons are mesh-to-mesh.** All 1,279 in-schema spur-gear rows carry `mesh_only`
-  warrant; the 90 gear rows the corpus verified on the kernel are all helical, i.e. outside the
-  schema. Both sides of a gear match are therefore tessellation measurements, and the agreement
-  says the emitter tessellates like the gold program, not that a kernel confirmed a volume.
-* **WASM only.** The 236 torx rows were not re-rendered on a native OpenSCAD. That is the one
-  check that could turn 7.9 pp of the gap into matches, and it needs the owner's machine
-  G10-style native run.
-* **One spec, one solid.** Arrangements are excluded, not modelled. Extending the emitter to a
-  repeated-placement wrapper is a small change; it is not done here because only 2 rows need it.
-* **Deduplication.** 2,508 emitted rows share 1,181 distinct programs; each program is rendered
-  once and its measurement is reused. Row counts, not program counts, are reported.
-* **Measurement is separated from rendering.** The probe runs sequentially after all renders and
-  its result is cached beside the STL. On a 3 GB box a probe child starved by concurrent renders
-  dies; that is recorded as `PROBE_FAILED`, never as "no geometry" — the failure mode this project
-  has caught three times now, and the reason the first run of this test reported a ceiling of 0.
+* **Tolerances**: 1 % on every bbox axis, 2 % on volume, declared up front and applied to all rows.
+  G4 allows 6 % (gear tip) and 8 % (nut across-flats), so a match here is not a loose band.
+* **The torx 236 are an identity, not a measurement.** They are excluded from every measured rate and
+  reported only as the conditional. `--export-unrendered` + `scripts/native_retest.py` +
+  `--native-results` turns them into measurements on a machine with a native OpenSCAD
+  (`docs/WINDOWS.md` §6c); the sandbox has none, and the WASM build cannot render them in either
+  backend.
+* **The 36 refusals are policy.** They are emitted and measured under `policy="permissive"` and kept
+  out of the ceiling; the reason they matter is the dataset (see `reports/assembler/invalid_gold.json`
+  and `docs/DATASET_CHANGELOG.md`), not the assembler.
+* **One spec, one solid.** Arrangements are excluded, not modelled.
+* **Deduplication**: 2,947 emitted rows share 1,618 distinct programs; each program is rendered once
+  and measured once (cached beside the STL), row counts are reported.
+* **Measurement is separate from rendering**, and a probe that dies is `PROBE_FAILED`, never "no
+  geometry".

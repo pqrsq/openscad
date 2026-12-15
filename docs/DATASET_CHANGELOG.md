@@ -1,9 +1,9 @@
 # Dataset changelog
 
-## v2.0.2 — PENDING: the v2.0.1 manifest names two files that were never published
+## v2.0.2 — the manifest names what the build reads, and `native_results.jsonl` gains a hash
 
-**Status: fix implemented and verified in code; the published version is untouched. v2.0.2 is
-recommended, not published** (the owner publishes; a published manifest is immutable by policy).
+**Status: built here (Linux, `build_host` recorded in `build_summary.json`), all ten gates PASS,
+manifest audited against HEAD. v2.0.1 is untouched.**
 
 v2.0.1 carries nine manifest entries. Seven verify. Two —
 `cache/cgal_retest.jsonl` and `cache/spec_probe.json` — name files that are **not in the commit**, and
@@ -63,22 +63,54 @@ the fix belongs in a new version.
 | every published manifest is audited against **HEAD**, not the working tree | `v2_lib.audit_published_manifests()`, `scripts/v2/manifest_audit.py` |
 | 11 regression tests, including one that pins this defect and one that proves an untracked file cannot vouch for a published manifest | `scripts/v2/tests/test_manifest_integrity.py` |
 
-### Expected v2.0.2 (built on the same Windows machine that built v2.0.1)
+### A third input the manifest did not name: `native_results.jsonl`
+
+Found by building v2.0.2 without it. The build then reports `native_verdicts=0`, gate G10 goes
+`SKIP`, the 236 torx rows are never admitted, and the corpus comes out with **3,519 rows instead of
+3,755** — with no manifest entry, no gate failure, and no changelog line to explain the difference.
+That is the same defect as the two caches, one level more dangerous: not a wrong hash but a silently
+smaller dataset.
+
+It is CRLF in v2.0.1 (committed from the Windows sweep) and it is staged **CRLF**, not normalised: a
+silent transformation on the way into a manifest is the defect class this whole section is about, and
+`test_staged_bytes_are_byte_identical_to_the_published_source` now pins that the staged copy equals
+the source byte for byte. Normalising it is a data change, for a version that says so.
+
+So `native_results.jsonl` is now a declared **input**: staged byte-exact from the published version
+that owns it (provenance in `build_summary.json → cache_sources`), hashed in the manifest, and
+counted in the ten entries. Building with `--accept-native` while the version has no verdicts is a
+hard error, so the 236-row drop can no longer happen quietly.
+
+### What v2.0.2 actually contains (built here, Linux x86_64, glibc 2.36, Python 3.11.2)
+
+| file | sha256 | vs v2.0.1 |
+|---|---|---|
+| `split_train.jsonl` | `9f84ba7a…` | identical |
+| `split_val.jsonl` | `3b27bb48…` | identical |
+| `split_test_in_domain.jsonl` | `76bd829b…` | identical |
+| `split_test_ood.jsonl` | `892b8d58…` | identical |
+| `quarantine.jsonl` | `1dcbe854…` | identical |
+| `pending_native.jsonl` | `e3b0c442…` (empty) | identical |
+| `dataset.jsonl` | `3f64746b…` | **3 rows differ, 1 ULP each** |
+| `cache/cgal_retest.jsonl` | `9e693290…` | canonical LF bytes, now present |
+| `cache/spec_probe.json` | `1aeb0127…` | canonical LF bytes, now present |
+| `native_results.jsonl` | `31530536…` | staged from v2.0.1, newly hashed |
+
+The three rows are `main:0992`, `main:1189`, `main:1932`, all `Prim-Cylinder` with `$fn` below 24, all
+in `validation.param_checks[*].expected` of `volume_prism`:
 
 ```
-9f84ba7a…  split_train.jsonl          3b27bb48…  split_val.jsonl
-76bd829b…  split_test_in_domain.jsonl 892b8d58…  split_test_ood.jsonl
-03b25ca1…  dataset.jsonl              ← unchanged: same platform, so not even the 1-ULP rows move
-1dcbe854…  quarantine.jsonl           e3b0c442…  pending_native.jsonl
-9e693290…  cache/cgal_retest.jsonl    ← the canonical LF bytes, now actually present
-1aeb0127…  cache/spec_probe.json      ← the same
+0.5 * n * r^2 * sin(2*pi/n)          n=8   -> glibc 4419.417382415922   MSVCRT 4419.4173824159225
 ```
 
-Verified here by a scratch rebuild from v2.0.1's inputs: every split, `quarantine.jsonl` and
-`pending_native.jsonl` came out byte-identical, both caches were staged as LF, and the manifest had
-nine entries of which all nine exist. On Linux the dataset differed from v2.0.1 in exactly **3 rows ×
-1 field** (`volume_prism`, 1 ULP each — the documented cross-platform class of `EVALUATION.md §2.1`),
-which is why the same-platform rebuild is the recommended one.
+One ULP in `sin`, relative 1.1e-16, against a check tolerance of 3 %. This is exactly the class
+v2.0.1 documented (see its own section below) — it is not new, it is the *same* three values seen from
+the other side, because v2.0.1 was built on Windows and this build is on Linux. Every rate, every
+split, every verdict is unaffected.
+
+**If the owner wants byte-identity**, rebuild on the machine that built v2.0.1 and the dataset hash
+returns to `03b25ca1…`; the command is in `docs/WINDOWS.md`. Both outcomes are recorded here because
+the difference is a property of the platform, not of the fix.
 
 **Does not require v2.0.2:** nothing in v2.0.0. Its manifest is complete and correct (audited against
 HEAD) and its reproduction still reports nine of nine `SAME`.

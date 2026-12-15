@@ -1,0 +1,2775 @@
+{
+ "dataset": "v2.0.1",
+ "families": [
+  "Gear",
+  "Nut"
+ ],
+ "rows": 36,
+ "by_problem": {
+  "NUTWIDTH_CONTRADICTS_ISO4032": 30,
+  "SHAFT_LEAVES_NO_RIM": 6
+ },
+ "g4_checks_that_should_have_caught_them": {
+  "nut": "none — G4's `across_flats_iso4032` bails when `nutwidth` is present and falls through to `no_analytic_expectation` (SKIP). A missing branch, not a missing tolerance.",
+  "gear": "none — G4 checks tip diameter (lower/upper bound), the pitch-diameter identity and volume > 0. Nothing compares `shaft_diam` with the root radius, so a bore that eats the teeth passes every check."
+ },
+ "are_they_broken_solids": false,
+ "quarantine_proposal": {
+  "recommend": "no",
+  "why": "Both are buildable parts: BOSL2 renders them and the assembler can emit them under policy='permissive'. What is wrong is the corpus's own claim that these are standard fasteners (nut) or a gear with a rim (gear). Quarantining would delete valid programs to protect a label; the label is the thing to fix.",
+  "instead": [
+   "add the two checks to G4 in the next version: across-flats within 8 % of ISO 4032 when a `spec` is given, and rim >= 0.5*module for a gear with a bore",
+   "then either (a) keep the rows and mark them `standard=false`, or (b) reclassify them as `NONCONFORMING` evidence with their own count — both are visible; deletion is not",
+   "do not change v2.0.1 or v2.0.2 bytes: this is a change for a version that says so"
+  ],
+  "note": "BOSL2 will refuse a nut whose across-flats is smaller than its thread if it is unbuildable; every row here is a *larger* nut, i.e. physically fine."
+ },
+ "evidence": {
+  "cases": "prototypes/assembler/out/cases.jsonl",
+  "refused_measurements": "prototypes/assembler/out/refused.json"
+ },
+ "detail": {
+  "SHAFT_LEAVES_NO_RIM": [
+   {
+    "id": "main:0071",
+    "family": "Gear",
+    "split": "train",
+    "language": "EN",
+    "problem": "SHAFT_LEAVES_NO_RIM",
+    "detail": "shaft_diam=19.9 -> r=9.950 mm; root radius 11.362 mm leaves 1.412 mm of rim, minimum 1.515 mm (half a module)",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "gear",
+     "module": 3.03,
+     "teeth": 10,
+     "thickness": 12.0,
+     "shaft_diam": 19.9
+    },
+    "params": {
+     "thickness": 12,
+     "teeth": 10,
+     "module": 3.03,
+     "pitch_diameter": 30.3
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3.03, teeth=10, thickness=12.0, shaft_diam=19.9);",
+    "gold_geometry": {
+     "extents": [
+      37.2219,
+      38.8666,
+      12.0
+     ]
+    },
+    "warrant": "mesh_only",
+    "g4_param_checks": [
+     {
+      "check": "tip_not_below_pitch_plus_2mod",
+      "status": "PASS"
+     },
+     {
+      "check": "tip_upper_sanity",
+      "status": "PASS"
+     },
+     {
+      "check": "pitch_diameter",
+      "status": "PASS"
+     },
+     {
+      "check": "volume_positive",
+      "status": "PASS"
+     }
+    ],
+    "g4_verdict": "PASS: no G4 check relates the bore to the root circle",
+    "clause": {
+     "clause": "BOSL2 spur gear geometry: root radius = m*(z/2 - 1.25), and a rim must remain between the bore and the root circle",
+     "module_mm": 3.03,
+     "teeth": 10,
+     "root_radius_mm": 11.362,
+     "bore_radius_mm": 9.95,
+     "rim_left_mm": 1.412,
+     "minimum_rim_mm": 1.515
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        37.2219,
+        38.8666,
+        12.0
+       ],
+       "gold": [
+        37.2219,
+        38.8666,
+        12.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 5957.8813,
+       "gold": 5957.8813,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0607",
+    "family": "Gear",
+    "split": "train",
+    "language": "EN",
+    "problem": "SHAFT_LEAVES_NO_RIM",
+    "detail": "shaft_diam=6.5 -> r=3.250 mm; root radius 3.335 mm leaves 0.085 mm of rim, minimum 0.500 mm (half a module)",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "gear",
+     "module": 0.58,
+     "teeth": 14,
+     "thickness": 44.8,
+     "shaft_diam": 6.5
+    },
+    "params": {
+     "thickness": 44.8,
+     "teeth": 14,
+     "module": 0.58,
+     "pitch_diameter": 8.12
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.58, teeth=14, thickness=44.8, shaft_diam=6.5);",
+    "gold_geometry": {
+     "extents": [
+      9.318,
+      9.4848,
+      44.8
+     ]
+    },
+    "warrant": "mesh_only",
+    "g4_param_checks": [
+     {
+      "check": "tip_not_below_pitch_plus_2mod",
+      "status": "PASS"
+     },
+     {
+      "check": "tip_upper_sanity",
+      "status": "PASS"
+     },
+     {
+      "check": "pitch_diameter",
+      "status": "PASS"
+     },
+     {
+      "check": "volume_positive",
+      "status": "PASS"
+     }
+    ],
+    "g4_verdict": "PASS: no G4 check relates the bore to the root circle",
+    "clause": {
+     "clause": "BOSL2 spur gear geometry: root radius = m*(z/2 - 1.25), and a rim must remain between the bore and the root circle",
+     "module_mm": 0.58,
+     "teeth": 14,
+     "root_radius_mm": 3.335,
+     "bore_radius_mm": 3.25,
+     "rim_left_mm": 0.085,
+     "minimum_rim_mm": 0.5
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        9.318,
+        9.4848,
+        44.8
+       ],
+       "gold": [
+        9.318,
+        9.4848,
+        44.8
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 917.8477,
+       "gold": 917.8477,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:1739",
+    "family": "Gear",
+    "split": "train",
+    "language": "FA",
+    "problem": "SHAFT_LEAVES_NO_RIM",
+    "detail": "shaft_diam=19.9 -> r=9.950 mm; root radius 11.362 mm leaves 1.412 mm of rim, minimum 1.515 mm (half a module)",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "gear",
+     "module": 3.03,
+     "teeth": 10,
+     "thickness": 12.0,
+     "shaft_diam": 19.9
+    },
+    "params": {
+     "thickness": 12,
+     "teeth": 10,
+     "module": 3.03,
+     "pitch_diameter": 30.3
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3.03, teeth=10, thickness=12.0, shaft_diam=19.9);",
+    "gold_geometry": {
+     "extents": [
+      37.2219,
+      38.8666,
+      12.0
+     ]
+    },
+    "warrant": "mesh_only",
+    "g4_param_checks": [
+     {
+      "check": "tip_not_below_pitch_plus_2mod",
+      "status": "PASS"
+     },
+     {
+      "check": "tip_upper_sanity",
+      "status": "PASS"
+     },
+     {
+      "check": "pitch_diameter",
+      "status": "PASS"
+     },
+     {
+      "check": "volume_positive",
+      "status": "PASS"
+     }
+    ],
+    "g4_verdict": "PASS: no G4 check relates the bore to the root circle",
+    "clause": {
+     "clause": "BOSL2 spur gear geometry: root radius = m*(z/2 - 1.25), and a rim must remain between the bore and the root circle",
+     "module_mm": 3.03,
+     "teeth": 10,
+     "root_radius_mm": 11.362,
+     "bore_radius_mm": 9.95,
+     "rim_left_mm": 1.412,
+     "minimum_rim_mm": 1.515
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        37.2219,
+        38.8666,
+        12.0
+       ],
+       "gold": [
+        37.2219,
+        38.8666,
+        12.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 5957.8813,
+       "gold": 5957.8813,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:1784",
+    "family": "Gear",
+    "split": "train",
+    "language": "FA",
+    "problem": "SHAFT_LEAVES_NO_RIM",
+    "detail": "shaft_diam=12.0 -> r=6.000 mm; root radius 6.875 mm leaves 0.875 mm of rim, minimum 1.250 mm (half a module)",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "gear",
+     "module": 2.5,
+     "teeth": 8,
+     "thickness": 12.0,
+     "shaft_diam": 12.0
+    },
+    "params": {
+     "thickness": 12,
+     "teeth": 8,
+     "module": 2.5,
+     "pitch_diameter": 20.0
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=8, thickness=12, shaft_diam=12);",
+    "gold_geometry": {
+     "extents": [
+      27.2444,
+      27.2444,
+      12.0
+     ]
+    },
+    "warrant": "mesh_only",
+    "g4_param_checks": [
+     {
+      "check": "tip_not_below_pitch_plus_2mod",
+      "status": "PASS"
+     },
+     {
+      "check": "tip_upper_sanity",
+      "status": "PASS"
+     },
+     {
+      "check": "pitch_diameter",
+      "status": "PASS"
+     },
+     {
+      "check": "volume_positive",
+      "status": "PASS"
+     }
+    ],
+    "g4_verdict": "PASS: no G4 check relates the bore to the root circle",
+    "clause": {
+     "clause": "BOSL2 spur gear geometry: root radius = m*(z/2 - 1.25), and a rim must remain between the bore and the root circle",
+     "module_mm": 2.5,
+     "teeth": 8,
+     "root_radius_mm": 6.875,
+     "bore_radius_mm": 6.0,
+     "rim_left_mm": 0.875,
+     "minimum_rim_mm": 1.25
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        27.2444,
+        27.2444,
+        12.0
+       ],
+       "gold": [
+        27.2444,
+        27.2444,
+        12.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 3163.1699,
+       "gold": 3163.1699,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:1873",
+    "family": "Gear",
+    "split": "train",
+    "language": "FA",
+    "problem": "SHAFT_LEAVES_NO_RIM",
+    "detail": "shaft_diam=6.5 -> r=3.250 mm; root radius 3.335 mm leaves 0.085 mm of rim, minimum 0.500 mm (half a module)",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "gear",
+     "module": 0.58,
+     "teeth": 14,
+     "thickness": 44.8,
+     "shaft_diam": 6.5
+    },
+    "params": {
+     "thickness": 44.8,
+     "teeth": 14,
+     "module": 0.58,
+     "pitch_diameter": 8.12
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.58, teeth=14, thickness=44.8, shaft_diam=6.5);",
+    "gold_geometry": {
+     "extents": [
+      9.318,
+      9.4848,
+      44.8
+     ]
+    },
+    "warrant": "mesh_only",
+    "g4_param_checks": [
+     {
+      "check": "tip_not_below_pitch_plus_2mod",
+      "status": "PASS"
+     },
+     {
+      "check": "tip_upper_sanity",
+      "status": "PASS"
+     },
+     {
+      "check": "pitch_diameter",
+      "status": "PASS"
+     },
+     {
+      "check": "volume_positive",
+      "status": "PASS"
+     }
+    ],
+    "g4_verdict": "PASS: no G4 check relates the bore to the root circle",
+    "clause": {
+     "clause": "BOSL2 spur gear geometry: root radius = m*(z/2 - 1.25), and a rim must remain between the bore and the root circle",
+     "module_mm": 0.58,
+     "teeth": 14,
+     "root_radius_mm": 3.335,
+     "bore_radius_mm": 3.25,
+     "rim_left_mm": 0.085,
+     "minimum_rim_mm": 0.5
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        9.318,
+        9.4848,
+        44.8
+       ],
+       "gold": [
+        9.318,
+        9.4848,
+        44.8
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 917.8477,
+       "gold": 917.8477,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:3317",
+    "family": "Gear",
+    "split": "train",
+    "language": "EN",
+    "problem": "SHAFT_LEAVES_NO_RIM",
+    "detail": "shaft_diam=12.0 -> r=6.000 mm; root radius 6.875 mm leaves 0.875 mm of rim, minimum 1.250 mm (half a module)",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "gear",
+     "module": 2.5,
+     "teeth": 8,
+     "thickness": 12.0,
+     "shaft_diam": 12.0
+    },
+    "params": {
+     "thickness": 12,
+     "teeth": 8,
+     "module": 2.5,
+     "pitch_diameter": 20.0
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=8, thickness=12, shaft_diam=12);",
+    "gold_geometry": {
+     "extents": [
+      27.2444,
+      27.2444,
+      12.0
+     ]
+    },
+    "warrant": "mesh_only",
+    "g4_param_checks": [
+     {
+      "check": "tip_not_below_pitch_plus_2mod",
+      "status": "PASS"
+     },
+     {
+      "check": "tip_upper_sanity",
+      "status": "PASS"
+     },
+     {
+      "check": "pitch_diameter",
+      "status": "PASS"
+     },
+     {
+      "check": "volume_positive",
+      "status": "PASS"
+     }
+    ],
+    "g4_verdict": "PASS: no G4 check relates the bore to the root circle",
+    "clause": {
+     "clause": "BOSL2 spur gear geometry: root radius = m*(z/2 - 1.25), and a rim must remain between the bore and the root circle",
+     "module_mm": 2.5,
+     "teeth": 8,
+     "root_radius_mm": 6.875,
+     "bore_radius_mm": 6.0,
+     "rim_left_mm": 0.875,
+     "minimum_rim_mm": 1.25
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        27.2444,
+        27.2444,
+        12.0
+       ],
+       "gold": [
+        27.2444,
+        27.2444,
+        12.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 3163.1699,
+       "gold": 3163.1699,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   }
+  ],
+  "NUTWIDTH_CONTRADICTS_ISO4032": [
+   {
+    "id": "main:0156",
+    "family": "Nut",
+    "split": "test_ood",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=16.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6H",
+     "nutwidth": 16.0,
+     "thickness": "thin"
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6H",
+     "nutwidth": 16
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"fine\",\n    tolerance=\"6H\",\n    nutwidth=16\n);",
+    "gold_geometry": {
+     "extents": [
+      16.0,
+      18.3912,
+      3.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 16.0,
+     "deviation_mm": 6.0,
+     "deviation_pct": 60.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        16.0,
+        18.3912,
+        3.2
+       ],
+       "gold": [
+        16.0,
+        18.3912,
+        3.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 613.1151,
+       "gold": 613.1151,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0163",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=12.0 vs ISO 4032 7.0 for M4 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M4",
+     "shape": "hex",
+     "nutwidth": 12.0
+    },
+    "params": {
+     "spec": "M4",
+     "shape": "hex",
+     "nutwidth": 12
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    nutwidth=12\n);",
+    "gold_geometry": {
+     "extents": [
+      12.0,
+      13.7178,
+      3.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 7.0,
+     "specified_across_flats_mm": 12.0,
+     "deviation_mm": 5.0,
+     "deviation_pct": 71.4
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        12.0,
+        13.7178,
+        3.2
+       ],
+       "gold": [
+        12.0,
+        13.7178,
+        3.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 355.2553,
+       "gold": 355.2553,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0398",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=14.0 vs ISO 4032 8.0 for M5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 14.0
+    },
+    "params": {
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 14
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=14\n);",
+    "gold_geometry": {
+     "extents": [
+      14.0,
+      16.0042,
+      4.7
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 8.0,
+     "specified_across_flats_mm": 14.0,
+     "deviation_mm": 6.0,
+     "deviation_pct": 75.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        14.0,
+        16.0042,
+        4.7
+       ],
+       "gold": [
+        14.0,
+        16.0042,
+        4.7
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 704.5495,
+       "gold": 704.5495,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0496",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=20.0 vs ISO 4032 13.0 for M8 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M8",
+     "shape": "hex",
+     "nutwidth": 20.0
+    },
+    "params": {
+     "spec": "M8",
+     "shape": "hex",
+     "nutwidth": 20
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    nutwidth=20\n);",
+    "gold_geometry": {
+     "extents": [
+      20.0,
+      22.989,
+      6.8
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 13.0,
+     "specified_across_flats_mm": 20.0,
+     "deviation_mm": 7.0,
+     "deviation_pct": 53.8
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        20.0,
+        22.989,
+        6.8
+       ],
+       "gold": [
+        20.0,
+        22.989,
+        6.8
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 2022.5153,
+       "gold": 2022.5153,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0539",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=12.0 vs ISO 4032 7.0 for M4 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M4",
+     "shape": "hex",
+     "nutwidth": 12.0
+    },
+    "params": {
+     "spec": "M4",
+     "shape": "hex",
+     "nutwidth": 12
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    nutwidth=12\n);",
+    "gold_geometry": {
+     "extents": [
+      12.0,
+      13.7178,
+      3.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 7.0,
+     "specified_across_flats_mm": 12.0,
+     "deviation_mm": 5.0,
+     "deviation_pct": 71.4
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        12.0,
+        13.7178,
+        3.2
+       ],
+       "gold": [
+        12.0,
+        13.7178,
+        3.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 355.2553,
+       "gold": 355.2553,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0706",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=14.0 vs ISO 4032 8.0 for M5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 14.0
+    },
+    "params": {
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 14
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=14\n);",
+    "gold_geometry": {
+     "extents": [
+      14.0,
+      16.0042,
+      4.7
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 8.0,
+     "specified_across_flats_mm": 14.0,
+     "deviation_mm": 6.0,
+     "deviation_pct": 75.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        14.0,
+        16.0042,
+        4.7
+       ],
+       "gold": [
+        14.0,
+        16.0042,
+        4.7
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 704.5495,
+       "gold": 704.5495,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0710",
+    "family": "Nut",
+    "split": "test_ood",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=16.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6H",
+     "nutwidth": 16.0,
+     "thickness": "thin"
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6H",
+     "nutwidth": 16
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"fine\",\n    tolerance=\"6H\",\n    nutwidth=16\n);",
+    "gold_geometry": {
+     "extents": [
+      16.0,
+      18.3912,
+      3.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 16.0,
+     "deviation_mm": 6.0,
+     "deviation_pct": 60.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        16.0,
+        18.3912,
+        3.2
+       ],
+       "gold": [
+        16.0,
+        18.3912,
+        3.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 613.1151,
+       "gold": 613.1151,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0975",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=16.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 16.0
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 16
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=16\n);",
+    "gold_geometry": {
+     "extents": [
+      16.0,
+      18.3912,
+      5.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 16.0,
+     "deviation_mm": 6.0,
+     "deviation_pct": 60.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        16.0,
+        18.3912,
+        5.2
+       ],
+       "gold": [
+        16.0,
+        18.3912,
+        5.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 1005.4715,
+       "gold": 1005.4715,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:0993",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=12.0 vs ISO 4032 7.0 for M4 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M4",
+     "shape": "hex",
+     "thread": "fine",
+     "nutwidth": 12.0
+    },
+    "params": {
+     "spec": "M4",
+     "shape": "hex",
+     "thread": "fine",
+     "nutwidth": 12
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thread=\"fine\",\n    nutwidth=12\n);",
+    "gold_geometry": {
+     "extents": [
+      12.0,
+      13.7178,
+      3.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 7.0,
+     "specified_across_flats_mm": 12.0,
+     "deviation_mm": 5.0,
+     "deviation_pct": 71.4
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        12.0,
+        13.7178,
+        3.2
+       ],
+       "gold": [
+        12.0,
+        13.7178,
+        3.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 355.3392,
+       "gold": 355.3392,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:2274",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=16.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 16.0
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 16
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=16\n);",
+    "gold_geometry": {
+     "extents": [
+      16.0,
+      18.3912,
+      5.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 16.0,
+     "deviation_mm": 6.0,
+     "deviation_pct": 60.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        16.0,
+        18.3912,
+        5.2
+       ],
+       "gold": [
+        16.0,
+        18.3912,
+        5.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 1005.4715,
+       "gold": 1005.4715,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "main:2388",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=20.0 vs ISO 4032 13.0 for M8 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M8",
+     "shape": "hex",
+     "nutwidth": 20.0
+    },
+    "params": {
+     "spec": "M8",
+     "shape": "hex",
+     "nutwidth": 20
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    nutwidth=20\n);",
+    "gold_geometry": {
+     "extents": [
+      20.0,
+      22.989,
+      6.8
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 13.0,
+     "specified_across_flats_mm": 20.0,
+     "deviation_mm": 7.0,
+     "deviation_pct": 53.8
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        20.0,
+        22.989,
+        6.8
+       ],
+       "gold": [
+        20.0,
+        22.989,
+        6.8
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 2022.5153,
+       "gold": 2022.5153,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0114",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=19.0 vs ISO 4032 18.0 for M12 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M12",
+     "shape": "hex",
+     "nutwidth": 19.0,
+     "thickness": "thin"
+    },
+    "params": {
+     "spec": "M12",
+     "shape": "hex",
+     "nutwidth": 19
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    nutwidth=19\n);",
+    "gold_geometry": {
+     "extents": [
+      19.0,
+      21.8396,
+      6.0
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 18.0,
+     "specified_across_flats_mm": 19.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 5.6
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        19.0,
+        21.8396,
+        6.0
+       ],
+       "gold": [
+        19.0,
+        21.8396,
+        6.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 1212.1091,
+       "gold": 1212.1091,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0120",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=6.0 vs ISO 4032 5.0 for M2.5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M2.5",
+     "shape": "hex",
+     "nutwidth": 6.0
+    },
+    "params": {
+     "spec": "M2.5",
+     "shape": "hex",
+     "nutwidth": 6
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    nutwidth=6\n);",
+    "gold_geometry": {
+     "extents": [
+      6.0,
+      6.8589,
+      2.0
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 5.0,
+     "specified_across_flats_mm": 6.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 20.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        6.0,
+        6.8589,
+        2.0
+       ],
+       "gold": [
+        6.0,
+        6.8589,
+        2.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 51.0892,
+       "gold": 51.0892,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0122",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=20.4 vs ISO 4032 16.0 for M10 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M10",
+     "shape": "hex",
+     "nutwidth": 20.4
+    },
+    "params": {
+     "spec": "M10",
+     "shape": "hex",
+     "nutwidth": 20.4
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    nutwidth=20.4\n);",
+    "gold_geometry": {
+     "extents": [
+      20.4,
+      23.4488,
+      8.4
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 16.0,
+     "specified_across_flats_mm": 20.4,
+     "deviation_mm": 4.4,
+     "deviation_pct": 27.5
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        20.4,
+        23.4488,
+        8.4
+       ],
+       "gold": [
+        20.4,
+        23.4488,
+        8.4
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 2402.5146,
+       "gold": 2402.5146,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0123",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=17.0 vs ISO 4032 16.0 for M10 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M10",
+     "shape": "hex",
+     "nutwidth": 17.0,
+     "thickness": "normal"
+    },
+    "params": {
+     "spec": "M10",
+     "shape": "hex",
+     "nutwidth": 17
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=17\n);",
+    "gold_geometry": {
+     "extents": [
+      17.0,
+      19.5407,
+      8.4
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 16.0,
+     "specified_across_flats_mm": 17.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 6.2
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        17.0,
+        19.5407,
+        8.4
+       ],
+       "gold": [
+        17.0,
+        19.5407,
+        8.4
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 1483.6121,
+       "gold": 1483.6121,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0124",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=9.6 vs ISO 4032 8.0 for M5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 9.6
+    },
+    "params": {
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 9.6
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=9.6\n);",
+    "gold_geometry": {
+     "extents": [
+      9.6,
+      11.0851,
+      4.7
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 8.0,
+     "specified_across_flats_mm": 9.6,
+     "deviation_mm": 1.6,
+     "deviation_pct": 20.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        9.6,
+        11.0851,
+        4.7
+       ],
+       "gold": [
+        9.6,
+        11.0851,
+        4.7
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 285.291,
+       "gold": 285.291,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0127",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=12.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 12.0
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 12
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=12\n);",
+    "gold_geometry": {
+     "extents": [
+      12.0,
+      13.7178,
+      5.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 12.0,
+     "deviation_mm": 2.0,
+     "deviation_pct": 20.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        12.0,
+        13.7178,
+        5.2
+       ],
+       "gold": [
+        12.0,
+        13.7178,
+        5.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 504.9899,
+       "gold": 504.9899,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0129",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=14.0 vs ISO 4032 13.0 for M8 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M8",
+     "shape": "hex",
+     "nutwidth": 14.0,
+     "thickness": "din"
+    },
+    "params": {
+     "spec": "M8",
+     "shape": "hex",
+     "nutwidth": 14
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=\"din\",\n    nutwidth=14\n);",
+    "gold_geometry": {
+     "extents": [
+      14.0,
+      16.0042,
+      6.5
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 13.0,
+     "specified_across_flats_mm": 14.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 7.7
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        14.0,
+        16.0042,
+        6.5
+       ],
+       "gold": [
+        14.0,
+        16.0042,
+        6.5
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 792.2079,
+       "gold": 792.2079,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0133",
+    "family": "Nut",
+    "split": "test_ood",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=9.0 vs ISO 4032 7.0 for M4 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M4",
+     "shape": "hex",
+     "nutwidth": 9.0,
+     "thickness": "normal"
+    },
+    "params": {
+     "spec": "M4",
+     "shape": "hex",
+     "nutwidth": 9
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=9\n);",
+    "gold_geometry": {
+     "extents": [
+      9.0,
+      10.3923,
+      3.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 7.0,
+     "specified_across_flats_mm": 9.0,
+     "deviation_mm": 2.0,
+     "deviation_pct": 28.6
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        9.0,
+        10.3923,
+        3.2
+       ],
+       "gold": [
+        9.0,
+        10.3923,
+        3.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 182.4902,
+       "gold": 182.4902,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0140",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=18.0 vs ISO 4032 16.0 for M10 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M10",
+     "shape": "hex",
+     "nutwidth": 18.0,
+     "thickness": "undersized"
+    },
+    "params": {
+     "spec": "M10",
+     "shape": "hex",
+     "nutwidth": 18
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    nutwidth=18\n);",
+    "gold_geometry": {
+     "extents": [
+      18.0,
+      20.6901,
+      8.0
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 16.0,
+     "specified_across_flats_mm": 18.0,
+     "deviation_mm": 2.0,
+     "deviation_pct": 12.5
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        18.0,
+        20.6901,
+        8.0
+       ],
+       "gold": [
+        18.0,
+        20.6901,
+        8.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 1652.2207,
+       "gold": 1652.2207,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0142",
+    "family": "Nut",
+    "split": "test_ood",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=11.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 11.0,
+     "thickness": "normal"
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "nutwidth": 11
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=11\n);",
+    "gold_geometry": {
+     "extents": [
+      11.0,
+      12.7017,
+      5.2
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 11.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 10.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        11.0,
+        12.7017,
+        5.2
+       ],
+       "gold": [
+        11.0,
+        12.7017,
+        5.2
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 402.409,
+       "gold": 402.409,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0144",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=9.6 vs ISO 4032 8.0 for M5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 9.6,
+     "thickness": "undersized"
+    },
+    "params": {
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 9.6
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    nutwidth=9.6\n);",
+    "gold_geometry": {
+     "extents": [
+      9.6,
+      11.0851,
+      4.0
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 8.0,
+     "specified_across_flats_mm": 9.6,
+     "deviation_mm": 1.6,
+     "deviation_pct": 20.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        9.6,
+        11.0851,
+        4.0
+       ],
+       "gold": [
+        9.6,
+        11.0851,
+        4.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 241.6701,
+       "gold": 241.6701,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0146",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=7.0 vs ISO 4032 5.0 for M2.5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M2.5",
+     "shape": "hex",
+     "nutwidth": 7.0
+    },
+    "params": {
+     "spec": "M2.5",
+     "shape": "hex",
+     "nutwidth": 7
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    nutwidth=7\n);",
+    "gold_geometry": {
+     "extents": [
+      7.0,
+      8.0021,
+      2.0
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 5.0,
+     "specified_across_flats_mm": 7.0,
+     "deviation_mm": 2.0,
+     "deviation_pct": 40.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        7.0,
+        8.0021,
+        2.0
+       ],
+       "gold": [
+        7.0,
+        8.0021,
+        2.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 73.4203,
+       "gold": 73.4203,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0149",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=9.0 vs ISO 4032 8.0 for M5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 9.0,
+     "thickness": "thin"
+    },
+    "params": {
+     "spec": "M5",
+     "shape": "hex",
+     "nutwidth": 9
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    nutwidth=9\n);",
+    "gold_geometry": {
+     "extents": [
+      9.0,
+      10.3923,
+      2.7
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 8.0,
+     "specified_across_flats_mm": 9.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 12.5
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        9.0,
+        10.3923,
+        2.7
+       ],
+       "gold": [
+        9.0,
+        10.3923,
+        2.7
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 134.7546,
+       "gold": 134.7546,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0152",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=6.5 vs ISO 4032 5.5 for M3 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M3",
+     "shape": "hex",
+     "thread": "none",
+     "tolerance": "7H",
+     "nutwidth": 6.5,
+     "thickness": "thin"
+    },
+    "params": {
+     "spec": "M3",
+     "shape": "hex",
+     "thread": "none",
+     "tolerance": "7H",
+     "nutwidth": 6.5
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"none\",\n    tolerance=\"7H\",\n    nutwidth=6.5\n);",
+    "gold_geometry": {
+     "extents": [
+      6.5,
+      7.4305,
+      1.8
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 5.5,
+     "specified_across_flats_mm": 6.5,
+     "deviation_mm": 1.0,
+     "deviation_pct": 18.2
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        6.5,
+        7.4305,
+        1.8
+       ],
+       "gold": [
+        6.5,
+        7.4305,
+        1.8
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 54.7757,
+       "gold": 54.7757,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0153",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=7.5 vs ISO 4032 5.5 for M3 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M3",
+     "shape": "hex",
+     "thread": "none",
+     "tolerance": "6G",
+     "nutwidth": 7.5,
+     "thickness": "normal"
+    },
+    "params": {
+     "spec": "M3",
+     "shape": "hex",
+     "thread": "none",
+     "tolerance": "6G",
+     "nutwidth": 7.5
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"none\",\n    tolerance=\"6G\",\n    nutwidth=7.5\n);",
+    "gold_geometry": {
+     "extents": [
+      7.5,
+      8.5737,
+      2.4
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 5.5,
+     "specified_across_flats_mm": 7.5,
+     "deviation_mm": 2.0,
+     "deviation_pct": 36.4
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        7.5,
+        8.5737,
+        2.4
+       ],
+       "gold": [
+        7.5,
+        8.5737,
+        2.4
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 102.0943,
+       "gold": 102.0943,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0155",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=18.0 vs ISO 4032 16.0 for M10 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M10",
+     "shape": "hex",
+     "thread": "coarse",
+     "tolerance": "6H",
+     "nutwidth": 18.0,
+     "thickness": "normal"
+    },
+    "params": {
+     "spec": "M10",
+     "shape": "hex",
+     "thread": "coarse",
+     "tolerance": "6H",
+     "nutwidth": 18
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"6H\",\n    nutwidth=18\n);",
+    "gold_geometry": {
+     "extents": [
+      18.0,
+      20.6901,
+      8.4
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 16.0,
+     "specified_across_flats_mm": 18.0,
+     "deviation_mm": 2.0,
+     "deviation_pct": 12.5
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        18.0,
+        20.6901,
+        8.4
+       ],
+       "gold": [
+        18.0,
+        20.6901,
+        8.4
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 1736.6477,
+       "gold": 1736.6477,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0179",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=12.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6H",
+     "nutwidth": 12.0,
+     "thickness": "din"
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6H",
+     "nutwidth": 12
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    thread=\"fine\",\n    tolerance=\"6H\",\n    nutwidth=12\n);",
+    "gold_geometry": {
+     "extents": [
+      12.0,
+      13.7178,
+      5.0
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 12.0,
+     "deviation_mm": 2.0,
+     "deviation_pct": 20.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        12.0,
+        13.7178,
+        5.0
+       ],
+       "gold": [
+        12.0,
+        13.7178,
+        5.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 484.3545,
+       "gold": 484.3545,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0183",
+    "family": "Nut",
+    "split": "train",
+    "language": "EN",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=9.0 vs ISO 4032 8.0 for M5 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M5",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6G",
+     "nutwidth": 9.0,
+     "thickness": "normal"
+    },
+    "params": {
+     "spec": "M5",
+     "shape": "hex",
+     "thread": "fine",
+     "tolerance": "6G",
+     "nutwidth": 9
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"fine\",\n    tolerance=\"6G\",\n    nutwidth=9\n);",
+    "gold_geometry": {
+     "extents": [
+      9.0,
+      10.3923,
+      4.7
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 8.0,
+     "specified_across_flats_mm": 9.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 12.5
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        9.0,
+        10.3923,
+        4.7
+       ],
+       "gold": [
+        9.0,
+        10.3923,
+        4.7
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 237.6315,
+       "gold": 237.6315,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   },
+   {
+    "id": "newnut:0184",
+    "family": "Nut",
+    "split": "train",
+    "language": "FA",
+    "problem": "NUTWIDTH_CONTRADICTS_ISO4032",
+    "detail": "nutwidth=11.0 vs ISO 4032 10.0 for M6 (tolerance 0.05 mm): a hex nut's across-flats is not a free parameter",
+    "spec": {
+     "spec_version": "assembler/2",
+     "family": "nut",
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "coarse",
+     "tolerance": "6G",
+     "nutwidth": 11.0,
+     "thickness": "din"
+    },
+    "params": {
+     "spec": "M6",
+     "shape": "hex",
+     "thread": "coarse",
+     "tolerance": "6G",
+     "nutwidth": 11
+    },
+    "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    thread=\"coarse\",\n    tolerance=\"6G\",\n    nutwidth=11\n);",
+    "gold_geometry": {
+     "extents": [
+      11.0,
+      12.7017,
+      5.0
+     ]
+    },
+    "warrant": "kernel",
+    "g4_param_checks": [
+     {
+      "check": "no_analytic_expectation",
+      "status": "SKIP"
+     }
+    ],
+    "g4_verdict": "SKIP: the across-flats check is only applied when no `nutwidth` is given",
+    "clause": {
+     "clause": "ISO 4032 (hex nut, width across flats), as pinned in third_party/BOSL2/screws.scad",
+     "iso4032_across_flats_mm": 10.0,
+     "specified_across_flats_mm": 11.0,
+     "deviation_mm": 1.0,
+     "deviation_pct": 10.0
+    },
+    "permissive_policy": {
+     "outcome": "MATCH",
+     "comparison": {
+      "match": true,
+      "kind": "MATCH",
+      "bbox": {
+       "assembler": [
+        11.0,
+        12.7017,
+        5.0
+       ],
+       "gold": [
+        11.0,
+        12.7017,
+        5.0
+       ],
+       "rel_delta_max": 0.0
+      },
+      "volume": {
+       "assembler": 385.1916,
+       "gold": 385.1916,
+       "rel_delta": 0.0
+      },
+      "geometry_verdict": null,
+      "open_edges": 0,
+      "watertight": true,
+      "nonmanifold_edges": 0
+     }
+    }
+   }
+  ]
+ }
+}

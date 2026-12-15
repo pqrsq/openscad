@@ -164,6 +164,43 @@ What the gates should say, and what to do if they do not:
 | G4 param checks | PASS | **first thing to look at**: the analytic checks disagree with the rendered part. Report the ids; do not paper over them |
 | G10 native coverage | PASS, `covered` = `pending_rows` = 236, `native_verdicts` = 1399. **FAIL/BLOCKED** means verdicts exist on disk but were never ingested — run `native-ingest` | a partial sweeps must not be published (`--allow-partial` exists for a deliberate exception) |
 
+## 6b. Build v2.0.2 (the manifest fix) and, if you want byte-identity, do it here
+
+```powershell
+python scripts/tasks.py v2 --version 2.0.2 --accept-native
+python scripts/v2/manifest_audit.py            # expect: v2.0.2 PASS — 10 entries
+```
+
+v2.0.2 is a *publication-structure* fix: the manifest now names every file the build reads, including
+`native_results.jsonl` (without it the build silently drops the 236 torx rows and produces 3,519 rows
+instead of 3,755). Ten entries, all present.
+
+Built on Linux, everything matches v2.0.1 byte for byte **except** three rows' `volume_prism`
+expectation, 1 ULP each (`sin` differs between glibc and MSVCRT — the same class v2.0.1 documents).
+Building on this machine instead restores `dataset.jsonl` to `03b25ca1…`; on Linux it is `3f64746b…`.
+Both are correct on every gate; the difference is the platform, and `build_summary.json → build_host`
+records which one produced the bytes.
+
+## 6c. Measure the torx rows natively in the hybrid ceiling
+
+The assembler's own torx programs crash the local WASM build exactly as their gold code does, so the
+ceiling test measures every other family locally and leaves those 236 rows as `RENDER_FAIL` *plus* an
+`unrendered_equivalent` count (the emitted program is the gold program, argument for argument).
+
+To turn that identity argument into a measurement, run the export on the machine that has a native
+OpenSCAD:
+
+```powershell
+$osc = "C:\Program Files\OpenSCAD (Nightly)\openscad.com"
+python prototypes/assembler/ceiling.py --export-unrendered build\assembler\unrendered.jsonl
+python scripts/native_retest.py --programs build\assembler\unrendered.jsonl --jobs 4 --openscad $osc --out build\native\ceiling_programs.jsonl
+python prototypes/assembler/ceiling.py --resume --native-results build\native\ceiling_programs.jsonl
+```
+
+The last command re-judges those rows from the native geometry (`.stl` measurement, not the WASM
+renderer), marks their `render.toolchain` as `native`, and rewrites `summary.json`. Every other row is
+unchanged: `--resume` reuses the renders and the cached measurements.
+
 ## 7. Prove v2.0.0 is untouched
 
 ```powershell

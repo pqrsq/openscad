@@ -70,6 +70,15 @@ def _version_key(path: Path) -> tuple[int, ...]:
     return tuple(int(x) for x in path.name.lstrip("v").split(".") if x.isdigit())
 
 
+def _published_versions() -> list[Path]:
+    """Every published version directory, newest first.  `manifest_status` decides: committed == published."""
+    data = REPO / "data"
+    if not data.exists():
+        return []
+    pubs = [p.parent for p in data.glob("v*/manifest.sha256") if manifest_status(p) == "published"]
+    return sorted(pubs, key=_version_key, reverse=True)
+
+
 def _published_dir() -> Path:
     """The version this one inherits from.
 
@@ -212,7 +221,11 @@ def guard_frozen() -> None:
 MANIFEST_WRITTEN = ("split_train.jsonl", "split_val.jsonl", "split_test_in_domain.jsonl",
                     "split_test_ood.jsonl", "dataset.jsonl", "quarantine.jsonl",
                     "pending_native.jsonl")
-MANIFEST_INPUTS = ("cache/cgal_retest.jsonl", "cache/spec_probe.json")
+# Files this version *reads* and does not generate: they are content of the version, so they are
+# staged byte-for-byte from the published version that owns them and hashed in the manifest.
+# `native_results.jsonl` belongs here because without it gate G10 finds no verdicts, the 236 torx
+# rows silently fall out of the corpus, and nothing in the manifest explains the 236-row difference.
+MANIFEST_INPUTS = ("cache/cgal_retest.jsonl", "cache/spec_probe.json", "native_results.jsonl")
 MANIFEST_ENTRIES = MANIFEST_WRITTEN + MANIFEST_INPUTS
 
 
@@ -248,7 +261,11 @@ def stage_manifest_inputs(data: Path | None = None) -> list[dict]:
             continue
         # CACHE_FALLBACK holds *cache* directories; PUBLISHED is a version directory.  Normalise to
         # version directories so `rel` ("cache/x") resolves once, not twice.
-        candidates = [PUBLISHED, *[d.parent for d in CACHE_FALLBACK]]
+        # PUBLISHED first, then any other published version newest-first (an input may have entered
+        # the corpus at a version that is not this one's direct parent -- `native_results.jsonl`
+        # arrived in v2.0.1), then the cache directories.  Only *published* bytes are ever borrowed,
+        # they are always copied into the version, and the source path is recorded.
+        candidates = [PUBLISHED, *_published_versions(), *[d.parent for d in CACHE_FALLBACK]]
         for src_dir in candidates:
             src = src_dir / rel
             if src.exists() and src.resolve() != dst.resolve():
