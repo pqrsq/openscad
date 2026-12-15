@@ -379,22 +379,19 @@ def main() -> None:
     }
 
     # ---- G7 frozen test sets ---------------------------------------------------------------
-    import hashlib
-    man = []
-    for name in ("split_train.jsonl", "split_val.jsonl", "split_test_in_domain.jsonl",
-                 "split_test_ood.jsonl", "dataset.jsonl", "quarantine.jsonl", "pending_native.jsonl",
-                 "cache/cgal_retest.jsonl", "cache/spec_probe.json"):
-        p = DATA / name
-        if not p.exists():
-            # a reproduction build reuses the published cache as *input*; hash the same bytes
-            p = V.cache_file(name.split("/")[-1])
-        h = hashlib.sha256(p.read_bytes()).hexdigest()
-        man.append(f"{h}  {name}")
-    V.write_text_exact(DATA / "manifest.sha256", "\n".join(man) + "\n")
+    # The manifest is DERIVED: one entry per file this version owns, each verified present.  The
+    # hand-written list that used to live here is what let v2.0.1 publish entries for files it did
+    # not contain -- a missing file fell back to another version's copy (and, on Windows, to its
+    # CRLF image) instead of failing.
+    man_info = V.write_manifest(DATA)
+    man = [f"{e['sha256']}  {e['name']}" for e in V.manifest_entries(DATA, stage=False)]
     frozen = [l for l in man if "test_" in l]
     gates["G7_test_frozen"] = {
-        "status": "PASS" if len(frozen) == 2 else "FAIL",
-        "manifest": str((DATA / "manifest.sha256").relative_to(V.REPO)), "entries": len(man),
+        "status": "PASS" if len(frozen) == 2 and all(
+            (DATA / n).exists() for n in V.MANIFEST_ENTRIES) else "FAIL",
+        "manifest": man_info["manifest"], "entries": man_info["entries"],
+        "files": man_info["files"],
+        "inputs_staged": [s for s in V.stage_manifest_inputs(DATA)],
         "test_set_hashes": {l.split("  ")[1]: l.split("  ")[0] for l in frozen},
     }
 

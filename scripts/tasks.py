@@ -190,6 +190,11 @@ def cmd_test(args, dry_run: bool) -> int:
     rc = run([PY, "-m", "unittest", "discover", "-s", str(REPO / "scripts/eval/tests")], env, dry_run)
     if rc == 0:
         rc = run([PY, "-m", "unittest", "discover", "-s", str(REPO / "scripts/v2/tests")], env, dry_run)
+    if rc == 0:
+        # the prototype's tests run with everything else: a prototype that is allowed to rot is a
+        # prototype nobody can cite
+        rc = run([PY, "-m", "unittest", "discover", "-s", str(REPO / "prototypes/assembler/tests")],
+                 env, dry_run)
     return rc
 
 

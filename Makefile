@@ -110,6 +110,7 @@ eval:
 test:
 	$(PY) -m unittest discover -s scripts/eval/tests -v
 	$(PY) -m unittest discover -s scripts/v2/tests -v
+	$(PY) -m unittest discover -s prototypes/assembler/tests -v
 
 # full recompile from scratch (2 CPU-hours) -- not required for G9
 audit-full:

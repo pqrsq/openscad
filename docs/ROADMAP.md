@@ -5,10 +5,16 @@
    (`scripts/eval/baseline.py`, `reports/baseline/BASELINE_REPORT.md`); what is missing is a machine
    with a native OpenSCAD and a 7B model. Scope options A–E are priced in the report; the default
    recommendation is the 150-case stratified run (~1.5 h) before the full 351.
-5. **Prototype B3 (NL → JSON spec → deterministic BOSL2 assembler) for gear/nut/screw.** It needs no
-   GPU and no fine-tuning, and it is the only cheap way to test the project's actual architecture
-   claim. Capture coverage (how many prompts map to a spec) and correctness (how many specs compile
-   and pass the same analytic checks) separately.
+5. ~~Prototype B3 (NL → JSON spec → deterministic BOSL2 assembler) for gear/nut/screw.~~
+   **Built and measured** in `prototypes/assembler/` (A2 + A3, the ceiling test). On v2.0.1 the
+   architecture reproduces **2,272 of 2,985 rows (76.1 %, 95 % CI 74.6–77.6)** across the three
+   families end-to-end, and **every one of the 1,181 distinct programs the toolchain produced
+   matched its gold row** inside 1 % bbox / 2 % volume. The gap is 439 rows outside the spec schema
+   (435 helical gears), 236 torx screws the WASM backend crashes on (the same crash as their gold
+   code — these are the `kernel_native` rows), 36 physically invalid gold rows and 2 arrangements.
+   The remaining work is the *extraction* half — NL → spec — now bounded by a measured envelope
+   rather than by hope. Next: extend the schema to helices only if the corpus warrants it (435
+   rows, and they are the only kernel-verified gears), and re-render the torx rows natively.
 6. **Improve B1 retrieval.** BM25 over documentation blocks is a first pass: for `Prim-Cylinder` it
    can rank `isosurface.scad` above `shapes3d.scad`. Ranking by module ownership (query family →
    the file that defines the family's modules) would be a small, measurable improvement, and it

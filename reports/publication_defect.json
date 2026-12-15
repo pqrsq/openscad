@@ -1,0 +1,77 @@
+{
+ "generated": "2026-12-12",
+ "what": "v2.0.1 manifest defect: two entries name files the version does not contain",
+ "verdict": "publication defect, not a dataset defect; fixed by the next published version",
+ "evidence": {
+  "v2.0.1_manifest_entries": 9,
+  "present_in_commit": 7,
+  "absent_from_commit": [
+   "cache/cgal_retest.jsonl",
+   "cache/spec_probe.json"
+  ],
+  "mechanism": "validate.py built the manifest from a hand-written list and, when a file was missing from the version directory, hashed another version's copy instead of failing. On Windows that copy was a CRLF image (text-mode write), so the published hash matches neither the LF bytes nor any committed file.",
+  "crlf_proof": {
+   "cache/cgal_retest.jsonl": {
+    "kind": "crlf_image_of_committed_file",
+    "source": "v2.0.0/cache/cgal_retest.jsonl",
+    "lf_sha256": "9e6932905263cb0ec688e543796f4480607bed5c047cfba113a6cf57a8510cd9",
+    "crlf_sha256": "faaf970d36c75321fa3bba4b6bbe0590ea6cb13b3c8742bc07a6b4380e79165b",
+    "bytes_added": 78
+   },
+   "cache/spec_probe.json": {
+    "kind": "crlf_image_of_committed_file",
+    "source": "v2.0.0/cache/spec_probe.json",
+    "lf_sha256": "1aeb012704e11a7611c08eb77277fa480b8b2e0bd53c552249399cb08bde6a70",
+    "crlf_sha256": "1a4a348e183b39dc3827e6b8bbeab5f0ab909f50a3a9c630fa87f59d4b7f70a3",
+    "bytes_added": 145
+   }
+  },
+  "dataset_bytes_affected": false,
+  "test_split_hashes_still_verified": true
+ },
+ "classification": {
+  "cache/cgal_retest.jsonl": {
+   "produced_by": "scripts/v2/cgal_retest.py (CGAL re-render of 176 non-watertight programs)",
+   "read_by": [
+    "scripts/v2/validate.py::G3_geometry (backend assignment)",
+    "scripts/v2/backfill_cgal.py",
+    "scripts/v2/recheck_geometry.py",
+    "scripts/v2/v2_lib.py::_published_caches/_seed"
+   ],
+   "essential": true,
+   "why": "a derived artefact that the build consumes and does not recompute: without it the version cannot re-derive its own cgal backend rows"
+  },
+  "cache/spec_probe.json": {
+   "produced_by": "scripts/v2/spec_probe.py (compiles a fastener probe per spec)",
+   "read_by": [
+    "scripts/eval/harness.py::supported_specs (eval domain lint)"
+   ],
+   "essential": true,
+   "why": "an input to evaluation, not to the dataset; committed since v2.0.0 so that a lint verdict is reproducible without a renderer"
+  }
+ },
+ "why_not_simply_commit_it_into_v2.0.1": "the manifest entries name CRLF images (+78 and +145 bytes, one per line). Committing the canonical LF files would leave the hashes wrong; committing the CRLF copies would make the hash pass by baking a mangled text file into a frozen corpus and contradicting .gitattributes (data/** -text). Either way the manifest itself must change.",
+ "fix_shipped_in_code": {
+  "manifest_is_derived": "v2_lib.manifest_entries(): one entry per file the version owns, each verified to exist; no cross-directory fallback",
+  "inputs_are_staged": "v2_lib.stage_manifest_inputs(): the two caches are copied into each new version with provenance, refusing to write into a published version",
+  "audit": "v2_lib.audit_published_manifests(): every published manifest entry is checked against HEAD (git cat-file), not the working tree",
+  "tests": "scripts/v2/tests/test_manifest_integrity.py (11 tests)"
+ },
+ "recommended_next_version": {
+  "version": "2.0.2",
+  "reason": "a published manifest is immutable by policy; the entries are wrong, not merely incomplete",
+  "build_host": "the same Windows/MSVCRT machine that built v2.0.1, so dataset.jsonl stays byte-identical (03b25ca1...) and the only changes are the staged caches and the manifest",
+  "expected_manifest": {
+   "split_train.jsonl": "9f84ba7a99c7a4ab",
+   "split_val.jsonl": "3b27bb48b88eefd7",
+   "split_test_in_domain.jsonl": "76bd829b0c60de0b",
+   "split_test_ood.jsonl": "892b8d583d0b9d24",
+   "dataset.jsonl": "03b25ca188f01b9a (unchanged on the same platform)",
+   "quarantine.jsonl": "1dcbe854df00a867",
+   "pending_native.jsonl": "e3b0c44298fc1c14",
+   "cache/cgal_retest.jsonl": "9e6932905263cb0e",
+   "cache/spec_probe.json": "1aeb012704e11a76"
+  },
+  "verified_here": "a scratch rebuild of 2.0.2 from v2.0.1's inputs reproduced every split, quarantine and pending file byte-for-byte, staged both caches (LF), and wrote a 9-entry manifest in which every entry exists; on Linux the dataset differs from v2.0.1 in exactly 3 rows x 1 field (volume_prism, 1 ULP each), which is the documented cross-platform class, not this defect"
+ }
+}

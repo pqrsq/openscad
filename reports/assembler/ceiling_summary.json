@@ -1,0 +1,225 @@
+{
+  "dataset": "v2.0.1",
+  "families": {
+    "Gear": {
+      "n": 1369,
+      "spec_derivable": 934,
+      "multi_instance": 0,
+      "derivable_rate": {
+        "p": 0.6822,
+        "lo": 0.6571,
+        "hi": 0.7064,
+        "k": 934,
+        "n": 1369
+      },
+      "not_derivable": 435,
+      "assembler": {
+        "EMITTED": 928,
+        "INVALID": 6,
+        "n/a": 435
+      },
+      "render_attempted": 928,
+      "render_ok": 928,
+      "geometry_match": 928,
+      "match_of_rendered": {
+        "p": 1.0,
+        "lo": 0.9959,
+        "hi": 1.0,
+        "k": 928,
+        "n": 928
+      },
+      "match_of_attempted": {
+        "p": 1.0,
+        "lo": 0.9959,
+        "hi": 1.0,
+        "k": 928,
+        "n": 928
+      },
+      "ceiling": {
+        "p": 0.6779,
+        "lo": 0.6526,
+        "hi": 0.7021,
+        "k": 928,
+        "n": 1369
+      },
+      "ceiling_of_derivable": {
+        "p": 0.9936,
+        "lo": 0.9861,
+        "hi": 0.9971,
+        "k": 928,
+        "n": 934
+      },
+      "render_ok_of_derivable": {
+        "p": 0.9936,
+        "lo": 0.9861,
+        "hi": 0.9971,
+        "k": 928,
+        "n": 934
+      },
+      "outcomes": {
+        "MATCH": 928,
+        "INVALID": 6,
+        "NOT_DERIVABLE": 435
+      },
+      "not_derivable_reasons": {
+        "gear argument(s) outside schema v1: ['helical']": 210,
+        "gear argument(s) outside schema v1: ['helical', 'slices']": 115,
+        "gear argument(s) outside schema v1: ['helical', 'herringbone']": 56,
+        "gear argument(s) outside schema v1: ['helical', 'herringbone', 'slices']": 34,
+        "gear argument(s) outside schema v1: ['helical', 'pressure_angle']": 20
+      },
+      "invalid_reasons": {
+        "SHAFT_LEAVES_NO_RIM": 6
+      }
+    },
+    "Nut": {
+      "n": 436,
+      "spec_derivable": 436,
+      "multi_instance": 0,
+      "derivable_rate": {
+        "p": 1.0,
+        "lo": 0.9913,
+        "hi": 1.0,
+        "k": 436,
+        "n": 436
+      },
+      "not_derivable": 0,
+      "assembler": {
+        "EMITTED": 406,
+        "INVALID": 30
+      },
+      "render_attempted": 406,
+      "render_ok": 406,
+      "geometry_match": 406,
+      "match_of_rendered": {
+        "p": 1.0,
+        "lo": 0.9906,
+        "hi": 1.0,
+        "k": 406,
+        "n": 406
+      },
+      "match_of_attempted": {
+        "p": 1.0,
+        "lo": 0.9906,
+        "hi": 1.0,
+        "k": 406,
+        "n": 406
+      },
+      "ceiling": {
+        "p": 0.9312,
+        "lo": 0.9035,
+        "hi": 0.9514,
+        "k": 406,
+        "n": 436
+      },
+      "ceiling_of_derivable": {
+        "p": 0.9312,
+        "lo": 0.9035,
+        "hi": 0.9514,
+        "k": 406,
+        "n": 436
+      },
+      "render_ok_of_derivable": {
+        "p": 0.9312,
+        "lo": 0.9035,
+        "hi": 0.9514,
+        "k": 406,
+        "n": 436
+      },
+      "outcomes": {
+        "MATCH": 406,
+        "INVALID": 30
+      },
+      "not_derivable_reasons": {},
+      "invalid_reasons": {
+        "NUTWIDTH_CONTRADICTS_ISO4032": 30
+      }
+    },
+    "Screw": {
+      "n": 1180,
+      "spec_derivable": 1174,
+      "multi_instance": 2,
+      "derivable_rate": {
+        "p": 0.9949,
+        "lo": 0.989,
+        "hi": 0.9977,
+        "k": 1174,
+        "n": 1180
+      },
+      "not_derivable": 4,
+      "assembler": {
+        "EMITTED": 1174,
+        "n/a": 6
+      },
+      "render_attempted": 1174,
+      "render_ok": 938,
+      "geometry_match": 938,
+      "match_of_rendered": {
+        "p": 1.0,
+        "lo": 0.9959,
+        "hi": 1.0,
+        "k": 938,
+        "n": 938
+      },
+      "match_of_attempted": {
+        "p": 0.799,
+        "lo": 0.7751,
+        "hi": 0.8209,
+        "k": 938,
+        "n": 1174
+      },
+      "ceiling": {
+        "p": 0.7949,
+        "lo": 0.7709,
+        "hi": 0.817,
+        "k": 938,
+        "n": 1180
+      },
+      "ceiling_of_derivable": {
+        "p": 0.799,
+        "lo": 0.7751,
+        "hi": 0.8209,
+        "k": 938,
+        "n": 1174
+      },
+      "render_ok_of_derivable": {
+        "p": 0.799,
+        "lo": 0.7751,
+        "hi": 0.8209,
+        "k": 938,
+        "n": 1174
+      },
+      "outcomes": {
+        "MATCH": 938,
+        "RENDER_FAIL": 236,
+        "NOT_DERIVABLE": 4,
+        "MULTI_INSTANCE": 2
+      },
+      "not_derivable_reasons": {
+        "screw argument(s) outside schema v1: ['thread_len']": 2,
+        "screw argument(s) outside schema v1: ['thread']": 2
+      },
+      "invalid_reasons": {}
+    }
+  },
+  "tolerances": {
+    "bbox_rel": 0.01,
+    "volume_rel": 0.02
+  },
+  "assembler": {
+    "spec_version": "assembler/1",
+    "emit_decimals": 6,
+    "expect_decimals": 3
+  },
+  "total": {
+    "n": 2985,
+    "matched": 2272,
+    "ceiling": {
+      "p": 0.7611,
+      "lo": 0.7455,
+      "hi": 0.7761,
+      "k": 2272,
+      "n": 2985
+    }
+  }
+}

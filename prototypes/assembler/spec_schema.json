@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openscad-bilingual/spec/assembler/1",
+  "title": "BOSL2 assembler spec, version 1",
+  "description": "A closed, versioned description of a mechanical part the deterministic assembler can build. Anything not expressible here gets UNSUPPORTED, never a guess. Version 1 covers exactly three families: spur gear, metric screw, hex nut.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "family"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {
+      "const": "assembler/1"
+    },
+    "family": {
+      "enum": [
+        "gear",
+        "screw",
+        "nut"
+      ]
+    },
+    "comment": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "module": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 50,
+      "description": "gear module m in mm; pitch diameter = m*z"
+    },
+    "teeth": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 400,
+      "description": "BOSL2 undercut compensation below ~15 teeth changes the tip, which is why the tip check is a lower bound"
+    },
+    "thickness": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 200
+        },
+        {
+          "enum": [
+            "normal",
+            "thin",
+            "thick",
+            "DIN",
+            "din",
+            "undersized"
+          ]
+        }
+      ],
+      "description": "gear: face width in mm (a number). nut: mm, or a standard class from the pinned BOSL2 docs -- normal (ISO 4032), thin (ISO 4035), thick (ISO 4033), DIN, undersized"
+    },
+    "shaft_diam": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200,
+      "description": "optional central bore; must leave a rim: shaft_diam/2 < root radius"
+    },
+    "spec": {
+      "type": "string",
+      "pattern": "^M[0-9]+(\\.[0-9])?$",
+      "description": "ISO metric designation, e.g. M6. Must exist in the pinned BOSL2 tables."
+    },
+    "length": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 500
+    },
+    "head": {
+      "enum": [
+        "none",
+        "hex",
+        "socket",
+        "pan",
+        "button",
+        "cheese",
+        "flat"
+      ]
+    },
+    "drive": {
+      "enum": [
+        "none",
+        "hex",
+        "slot",
+        "phillips",
+        "torx"
+      ]
+    },
+    "shape": {
+      "enum": [
+        "hex",
+        "square"
+      ],
+      "description": "family v1 is the hex nut; square is carried because the corpus contains it"
+    },
+    "thread": {
+      "enum": [
+        "coarse",
+        "fine",
+        "extra fine",
+        "super fine",
+        "none"
+      ],
+      "description": "BOSL2 thread class; 'none' is the unthreaded hole the library documents, and the corpus uses it"
+    },
+    "tolerance": {
+      "type": "string",
+      "pattern": "^[3-9][GH]$",
+      "description": "ISO 965 internal thread class, e.g. 6H"
+    },
+    "nutwidth": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200,
+      "description": "across-flats override; if given for a hex nut it must agree with ISO 4032"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "family": {
+          "const": "gear"
+        }
+      },
+      "required": [
+        "module",
+        "teeth",
+        "thickness"
+      ]
+    },
+    {
+      "properties": {
+        "family": {
+          "const": "screw"
+        }
+      },
+      "required": [
+        "spec",
+        "length"
+      ]
+    },
+    {
+      "properties": {
+        "family": {
+          "const": "nut"
+        }
+      },
+      "required": [
+        "spec"
+      ]
+    }
+  ]
+}

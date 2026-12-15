@@ -196,6 +196,150 @@ def guard_frozen() -> None:
         )
 
 
+# ==============================================================================================
+# manifest -- the list of files a version *owns*, derived from the files that exist
+# ==============================================================================================
+# v2.0.1 shipped a manifest with two entries (`cache/cgal_retest.jsonl`, `cache/spec_probe.json`)
+# whose files were never committed.  The cause was structural: the manifest was a hand-written list
+# in validate.py, and when a file was missing it hashed *another version's* copy instead of failing --
+# so the manifest could name a file the version did not contain, and did.  Worse, on Windows those
+# copies were hashed as CRLF images, which is why v2.0.1's two entries match neither the LF bytes
+# nor any committed file at all.
+#
+# The rule now: a manifest entry exists if and only if a file exists in *this* directory.  Inputs the
+# build reads but does not produce (the two caches) are staged into the version first, with their
+# provenance recorded, so the version is self-contained and its manifest describes it.
+MANIFEST_WRITTEN = ("split_train.jsonl", "split_val.jsonl", "split_test_in_domain.jsonl",
+                    "split_test_ood.jsonl", "dataset.jsonl", "quarantine.jsonl",
+                    "pending_native.jsonl")
+MANIFEST_INPUTS = ("cache/cgal_retest.jsonl", "cache/spec_probe.json")
+MANIFEST_ENTRIES = MANIFEST_WRITTEN + MANIFEST_INPUTS
+
+
+class ManifestError(RuntimeError):
+    pass
+
+
+def _sha256_path(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def stage_manifest_inputs(data: Path | None = None) -> list[dict]:
+    """Copy every declared *input* into the version, byte for byte, and say where it came from.
+
+    Resolution order: already in this directory -> newest **published** version that owns it ->
+    error.  Never a scratch build, never a half-written sibling, and never a silent fallback to
+    another directory's bytes (that fallback is what produced v2.0.1's phantom entries).
+    """
+    target_dir = data or DATA
+    if manifest_status(target_dir / "manifest.sha256") == "published" and not SCRATCH:
+        # a published version is immutable: staging into it would be a write to frozen content, and
+        # an unpublished manifest entry is exactly the defect this function exists to prevent
+        raise ManifestError(
+            f"{target_dir} is published; its manifest cannot gain files.\n"
+            f"  A manifest that names files the version does not contain is a *publication defect*:\n"
+            f"  fix the generator and publish the next version, do not edit the frozen one.")
+    staged: list[dict] = []
+    for rel in MANIFEST_INPUTS:
+        dst = target_dir / rel
+        if dst.exists():
+            staged.append({"path": rel, "source": "already in this version",
+                           "sha256": _sha256_path(dst)})
+            continue
+        # CACHE_FALLBACK holds *cache* directories; PUBLISHED is a version directory.  Normalise to
+        # version directories so `rel` ("cache/x") resolves once, not twice.
+        candidates = [PUBLISHED, *[d.parent for d in CACHE_FALLBACK]]
+        for src_dir in candidates:
+            src = src_dir / rel
+            if src.exists() and src.resolve() != dst.resolve():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(src.read_bytes())          # bytes, never text mode: CRLF was the bug
+                staged.append({"path": rel,
+                               "source": str(src.relative_to(REPO)).replace("\\", "/"),
+                               "sha256": _sha256_path(dst)})
+                break
+        else:
+            raise ManifestError(
+                f"{rel} is an input this version must own, and no published version has it.\n"
+                f"  looked in: {[str(d.relative_to(REPO)) for d in candidates]}\n"
+                f"  Regenerate it (scripts/v2/cgal_retest.py / scripts/v2/spec_probe.py) and stage it,\n"
+                f"  or drop it from MANIFEST_INPUTS *and* from whatever reads it.")
+    return staged
+
+
+def manifest_entries(data: Path | None = None, stage: bool = True) -> list[dict]:
+    """The manifest, derived: one entry per file this version owns, each verified to exist."""
+    target = data or DATA
+    staged = stage_manifest_inputs(target) if stage else []
+    missing = [rel for rel in MANIFEST_ENTRIES if not (target / rel).exists()]
+    if missing:
+        raise ManifestError(f"manifest would name files that do not exist in {target}: {missing}")
+    return [{"name": rel, "sha256": _sha256_path(target / rel)} for rel in MANIFEST_ENTRIES]
+
+
+def write_manifest(data: Path | None = None) -> dict:
+    target = data or DATA
+    entries = manifest_entries(target)
+    text = "\n".join(f"{e['sha256']}  {e['name']}" for e in entries) + "\n"
+    write_text_exact(target / "manifest.sha256", text)
+    return {"entries": len(entries), "files": [e["name"] for e in entries],
+            "manifest": str(target / "manifest.sha256"), "dir": str(target)}
+
+
+def committed(rel_path: str) -> bool:
+    """Is this repository-relative path in HEAD?  Bytes on disk are not evidence; the commit is."""
+    return subprocess.run(["git", "cat-file", "-e", f"HEAD:{rel_path}"], cwd=REPO,
+                          capture_output=True).returncode == 0
+
+
+def audit_published_manifests(data_root: Path | None = None) -> dict:
+    """Every entry of every *published* manifest must exist in the commit.
+
+    This is the check that v2.0.1 would have failed and its build could not have known: it looks at
+    git, not at the working tree, so an uncommitted file cannot vouch for a published manifest.
+    """
+    root = data_root or (REPO / "data")
+    report = {"versions": {}, "problems": []}
+    for manifest in sorted(root.glob("v*/manifest.sha256")):
+        version_dir = manifest.parent
+        rel_dir = version_dir.relative_to(REPO).as_posix()
+        entries = [line.split(None, 1) for line in
+                   manifest.read_text(encoding="utf-8").splitlines() if line.strip()]
+        status = manifest_status(manifest)
+        info = {"status": status, "entries": len(entries), "absent_from_commit": [],
+                "hash_mismatch": [], "explained": {}}
+        if status == "published":
+            for digest, name in entries:
+                rel = f"{rel_dir}/{name}"
+                if not committed(rel):
+                    info["absent_from_commit"].append(name)
+                    for other in sorted(root.glob("v*/")):
+                        if other == version_dir or not (other / name).exists():
+                            continue
+                        raw = (other / name).read_bytes()
+                        as_crlf = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+                        if hashlib.sha256(as_crlf).hexdigest() == digest:
+                            info["explained"][name] = {
+                                "kind": "crlf_image_of_committed_file",
+                                "source": f"{other.name}/{name}",
+                                "lf_sha256": hashlib.sha256(raw).hexdigest(),
+                                "crlf_sha256": digest,
+                                "bytes_added": len(as_crlf) - len(raw)}
+                            break
+                    continue
+                blob = subprocess.run(["git", "cat-file", "blob", f"HEAD:{rel}"], cwd=REPO,
+                                      capture_output=True).stdout
+                if hashlib.sha256(blob).hexdigest() != digest:
+                    info["hash_mismatch"].append(
+                        {"name": name, "manifest": digest,
+                         "committed": hashlib.sha256(blob).hexdigest()})
+        if info["absent_from_commit"] or info["hash_mismatch"]:
+            report["problems"].append({"version": version_dir.name, **info})
+        report["versions"][version_dir.name] = info
+    report["ok"] = not report["problems"]
+    return report
+
+
 def cache_parts(backend: str, build: str | None = None) -> dict:
     return {"normalization": NORM_VERSION, "bosl2_commit": BOSL2_COMMIT,
             "openscad_build": build or OPENSCAD_BUILD, "backend": backend, "render_flags": RENDER_FLAGS}

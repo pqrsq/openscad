@@ -437,6 +437,9 @@ def bootstrap_version(has_native: bool = False) -> None:
 
 def main() -> None:
     V.guard_frozen()
+    # the two cache inputs are *content of this version*, not a private shortcut: stage them now,
+    # with provenance, so the manifest can describe files the version actually owns
+    staged_inputs = V.stage_manifest_inputs(V.DATA)
     seeded = V.seed_cache_from_published()
     if seeded:
         print("reproduction cache re-seeded from the published version:")
@@ -665,6 +668,7 @@ def main() -> None:
         # libm, and glibc and MSVCRT can disagree by one ULP on sin/cos/sqrt; a corpus is therefore
         # reproducible to the bit *on the platform that built it*, and to within ~1 ULP across
         # platforms.  Recording the platform makes that a fact about the version instead of folklore.
+        "cache_sources": staged_inputs,
         "build_host": {"system": platform.system(), "release": platform.release(),
                        "machine": platform.machine(), "python": platform.python_version(),
                        "libc": platform.libc_ver()[0] + " " + platform.libc_ver()[1]

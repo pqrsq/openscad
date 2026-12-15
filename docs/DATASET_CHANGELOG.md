@@ -1,5 +1,89 @@
 # Dataset changelog
 
+## v2.0.2 — PENDING: the v2.0.1 manifest names two files that were never published
+
+**Status: fix implemented and verified in code; the published version is untouched. v2.0.2 is
+recommended, not published** (the owner publishes; a published manifest is immutable by policy).
+
+v2.0.1 carries nine manifest entries. Seven verify. Two —
+`cache/cgal_retest.jsonl` and `cache/spec_probe.json` — name files that are **not in the commit**, and
+whose recorded hashes are not the hashes of the canonical files either:
+
+| entry | v2.0.1 manifest | committed v2.0.0 bytes (LF) | v2.0.0 bytes as CRLF |
+|---|---|---|---|
+| `cache/cgal_retest.jsonl` | `faaf970d…` | `9e693290…` | **`faaf970d…`** (+78 B) |
+| `cache/spec_probe.json` | `1a4a348e…` | `1aeb0127…` | **`1a4a348e…`** (+145 B) |
+
+One added byte per line: the published hashes are **CRLF images** of the committed v2.0.0 files. So
+the entries are not merely missing content — they attest to a Windows text-mode artefact that was
+never committed anywhere.
+
+### Why it happened (structural, not carelessness)
+
+`scripts/v2/validate.py` built the manifest from a **hand-written list** of nine names, and when a
+name was missing from the version directory it hashed **another version's copy** instead of failing:
+
+```python
+p = DATA / name
+if not p.exists():
+    p = V.cache_file(name.split("/")[-1])   # ← another version's bytes, hashed as if owned
+```
+
+On the owner's Windows run that fallback resolved to a working-tree copy with CRLF line endings, so
+the hash was of the wrong bytes *and* named a file the version did not contain. Neither mistake can
+be caught by reading the version directory — only by reading the commit.
+
+### Is each file an essential input or a derived cache?
+
+**Both are derived artefacts that the pipeline consumes and does not recompute**, i.e. essential
+reproducibility inputs:
+
+* `cache/cgal_retest.jsonl` — produced by `cgal_retest.py` (re-renders 176 non-watertight programs);
+  read by `validate.py` (G3 backend assignment), `v2_lib._published_caches` (seeding),
+  `backfill_cgal.py`, `recheck_geometry.py`. Without it a version cannot re-derive its own
+  `backend=cgal` rows.
+* `cache/spec_probe.json` — produced by `spec_probe.py` (compiles a fastener probe per spec); read by
+  `harness.supported_specs()` for the eval domain lint. It is an input to *evaluation*, committed
+  since v2.0.0 so a lint verdict is reproducible without a renderer.
+
+### Why not simply commit them into v2.0.1
+
+Because the manifest would still be wrong. Committing the canonical LF files leaves the recorded
+hashes mismatched; committing the CRLF copies makes the hash pass by baking a mangled text file into
+a frozen corpus, against `.gitattributes` (`data/** -text`). The **manifest itself must change**, so
+the fix belongs in a new version.
+
+### The fix (implemented, tested)
+
+| change | where |
+|---|---|
+| the manifest is **derived** — one entry per file the version owns, each verified to exist | `v2_lib.manifest_entries()` |
+| the two cache inputs are **staged into each new version**, byte-exact, with provenance; staging refuses a published version | `v2_lib.stage_manifest_inputs()` |
+| no cross-directory fallback: a missing input raises instead of borrowing bytes | `ManifestError` |
+| every published manifest is audited against **HEAD**, not the working tree | `v2_lib.audit_published_manifests()`, `scripts/v2/manifest_audit.py` |
+| 11 regression tests, including one that pins this defect and one that proves an untracked file cannot vouch for a published manifest | `scripts/v2/tests/test_manifest_integrity.py` |
+
+### Expected v2.0.2 (built on the same Windows machine that built v2.0.1)
+
+```
+9f84ba7a…  split_train.jsonl          3b27bb48…  split_val.jsonl
+76bd829b…  split_test_in_domain.jsonl 892b8d58…  split_test_ood.jsonl
+03b25ca1…  dataset.jsonl              ← unchanged: same platform, so not even the 1-ULP rows move
+1dcbe854…  quarantine.jsonl           e3b0c442…  pending_native.jsonl
+9e693290…  cache/cgal_retest.jsonl    ← the canonical LF bytes, now actually present
+1aeb0127…  cache/spec_probe.json      ← the same
+```
+
+Verified here by a scratch rebuild from v2.0.1's inputs: every split, `quarantine.jsonl` and
+`pending_native.jsonl` came out byte-identical, both caches were staged as LF, and the manifest had
+nine entries of which all nine exist. On Linux the dataset differed from v2.0.1 in exactly **3 rows ×
+1 field** (`volume_prism`, 1 ULP each — the documented cross-platform class of `EVALUATION.md §2.1`),
+which is why the same-platform rebuild is the recommended one.
+
+**Does not require v2.0.2:** nothing in v2.0.0. Its manifest is complete and correct (audited against
+HEAD) and its reproduction still reports nine of nine `SAME`.
+
+
 ## v2.0.1 — cross-platform determinism: a 1-ULP difference in a computed expectation (documented, not fixed)
 
 **Status: v2.0.1 is published (owner commit `29fd742`) and contains this difference in its bytes. It is
