@@ -40,6 +40,20 @@ def make_version_dir(root: Path, version: str = "v9.9.9", with_cache: bool = Fal
     return d
 
 
+class TestInputSetIsAVersionProperty(unittest.TestCase):
+    """v2.0.2 added an input; older versions must keep reproducing their own manifest."""
+
+    def test_the_native_results_input_exists_only_from_v2_0_2(self):
+        self.assertNotIn("native_results.jsonl", V.manifest_inputs_for("2.0.0"))
+        self.assertNotIn("native_results.jsonl", V.manifest_inputs_for("2.0.1"))
+        self.assertIn("native_results.jsonl", V.manifest_inputs_for("2.0.2"))
+        self.assertIn("native_results.jsonl", V.manifest_inputs_for("2.1.0"))
+
+    def test_the_two_caches_are_inputs_in_every_version(self):
+        for v in ("2.0.0", "2.0.2", "9.9.9"):
+            self.assertIn("cache/cgal_retest.jsonl", V.manifest_inputs_for(v))
+
+
 class TestDerivedManifest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="manifest-"))
@@ -78,6 +92,9 @@ class TestDerivedManifest(unittest.TestCase):
         reason.  Normalising it is a data change, and belongs in a version that says so.
         """
         d = make_version_dir(self.tmp)
+        old = V.MANIFEST_INPUTS
+        V.MANIFEST_INPUTS = V.MANIFEST_INPUTS_V2        # the v2.0.2 input set, which has the CRLF file
+        self.addCleanup(setattr, V, "MANIFEST_INPUTS", old)
         staged = V.stage_manifest_inputs(d)
         for s in staged:
             src = REPO / s["source"]

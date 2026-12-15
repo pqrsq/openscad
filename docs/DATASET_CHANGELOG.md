@@ -76,6 +76,11 @@ silent transformation on the way into a manifest is the defect class this whole 
 `test_staged_bytes_are_byte_identical_to_the_published_source` now pins that the staged copy equals
 the source byte for byte. Normalising it is a data change, for a version that says so.
 
+The input set is scoped by version (`manifest_inputs_for`), because a published manifest is a promise
+about its own bytes: v2.0.0 must still reproduce its nine entries, and staging a newer release's
+verdicts into an older reproduction is the very defect that once made a v2.0.0 reproduction inherit
+v2.0.1's evidence. `make v2-reproduce` (v2.0.0) still reports **PASS (9 files)**.
+
 So `native_results.jsonl` is now a declared **input**: staged byte-exact from the published version
 that owns it (provenance in `build_summary.json → cache_sources`), hashed in the manifest, and
 counted in the ten entries. Building with `--accept-native` while the version has no verdicts is a
@@ -107,6 +112,10 @@ One ULP in `sin`, relative 1.1e-16, against a check tolerance of 3 %. This is ex
 v2.0.1 documented (see its own section below) — it is not new, it is the *same* three values seen from
 the other side, because v2.0.1 was built on Windows and this build is on Linux. Every rate, every
 split, every verdict is unaffected.
+
+A reproduction of v2.0.2 must pass `--accept-native` (the same sign-off the build needed): without it
+the 236 torx rows stay `PENDING_NATIVE` and the reproduction has 3,519 rows. With it, a clean clone
+reproduces **10 of 10** manifest entries byte-identical.
 
 **If the owner wants byte-identity**, rebuild on the machine that built v2.0.1 and the dataset hash
 returns to `03b25ca1…`; the command is in `docs/WINDOWS.md`. Both outcomes are recorded here because

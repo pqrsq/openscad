@@ -167,7 +167,12 @@ class TestParentVersion(unittest.TestCase):
         self.assertEqual(self._parent("2.0.0"), "v2.0.0")
 
     def test_a_future_version_inherits_the_newest_older_published_one(self):
-        self.assertEqual(self._parent("9.9.9"), "v2.0.1")
+        # computed, not hard-coded: publishing v2.0.2 must move the parent without editing this test
+        published = sorted((p.parent for p in (REPO / "data").glob("v*/manifest.sha256")
+                            if V.manifest_status(p) == "published"),
+                           key=V._version_key)
+        self.assertTrue(published, "no published versions in this checkout")
+        self.assertEqual(self._parent("9.9.9"), published[-1].name)
 
     def test_version_order_is_numeric_not_lexicographic(self):
         self.assertGreater(v_key("v2.0.10"), v_key("v2.0.9"))

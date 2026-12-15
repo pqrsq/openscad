@@ -210,6 +210,18 @@ python scripts/tasks.py reproduce --version 2.0.0
 Rebuilds v2.0.0 into `build\v2.0.0-repro\` and diffs the manifest. Expect
 `G9(i) reproduction: PASS (9 files)` and `git status` still clean under `data\`.
 
+**Reproducing v2.0.1 or v2.0.2 needs `--accept-native`**, because those versions adopted the 236 torx
+rows and adoption is an explicit sign-off, never automatic:
+
+```powershell
+python scripts/tasks.py reproduce --version 2.0.2 --accept-native
+```
+
+Without it the reproduction comes out with 3,519 rows instead of 3,755 — the 236 torx rows are held
+back as `PENDING_NATIVE` and the manifest will not match. That is the switch doing its job, but it
+makes "reproduce" mean "reproduce, having accepted the same evidence". With it, v2.0.2 reproduces
+10 of 10 files byte-identical (verified from a clean clone on Linux).
+
 ## 8. Tests, then commit
 
 ```powershell

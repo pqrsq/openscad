@@ -223,9 +223,28 @@ MANIFEST_WRITTEN = ("split_train.jsonl", "split_val.jsonl", "split_test_in_domai
                     "pending_native.jsonl")
 # Files this version *reads* and does not generate: they are content of the version, so they are
 # staged byte-for-byte from the published version that owns them and hashed in the manifest.
-# `native_results.jsonl` belongs here because without it gate G10 finds no verdicts, the 236 torx
-# rows silently fall out of the corpus, and nothing in the manifest explains the 236-row difference.
-MANIFEST_INPUTS = ("cache/cgal_retest.jsonl", "cache/spec_probe.json", "native_results.jsonl")
+#
+# The input set is a property of the *version*, not of the tool, because a published manifest is a
+# promise about its own bytes: v2.0.2 added `native_results.jsonl` (without it gate G10 finds no
+# verdicts, the 236 torx rows silently fall out of the corpus, and nothing explains the difference),
+# and a reproduction of v2.0.0 must still produce v2.0.0's nine entries.  Staging it into an older
+# version would also hand that version another release's evidence -- the exact defect that made a
+# v2.0.0 reproduction inherit v2.0.1's verdicts.
+MANIFEST_INPUTS_V1 = ("cache/cgal_retest.jsonl", "cache/spec_probe.json")
+MANIFEST_INPUTS_V2 = MANIFEST_INPUTS_V1 + ("native_results.jsonl",)
+NATIVE_INPUT_SINCE = (2, 0, 2)
+
+
+def _version_tuple(text: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in str(text).lstrip("v").split(".") if x.isdigit())
+
+
+def manifest_inputs_for(version: str | None = None) -> tuple[str, ...]:
+    return MANIFEST_INPUTS_V2 if _version_tuple(version or VERSION) >= NATIVE_INPUT_SINCE \
+        else MANIFEST_INPUTS_V1
+
+
+MANIFEST_INPUTS = manifest_inputs_for()
 MANIFEST_ENTRIES = MANIFEST_WRITTEN + MANIFEST_INPUTS
 
 
