@@ -53,15 +53,18 @@ The pipeline is `NL prompt → JSON spec (schema v2) → assembler → render �
 (temp 0, `top_p` 1, `top_k` 1, seed 0, one user turn, empty system) is asserted on every request.
 
 Two arms ran here, **neither with a model** (`--client oracle|stub`, every row `stub: true`):
-coverage **10/10 [0.72, 1.00]** and chain **10/10** — every gold spec the assembler was handed
-rendered to geometry matching gold (1 % bbox / 2 % volume), by split in-domain 5/5 [0.57, 1.00] and
-OOD 5/5 [0.57, 1.00], EN 6/6 [0.61, 1.00] and FA 4/4 [0.51, 1.00], Gear 4/4, Nut 4/4, Screw 2/2,
-kernel-verified 7/7 [0.65, 1.00] vs mesh-only 3/3 [0.44, 1.00]. Those are the denominator, not
-extraction quality: **`accuracy` is `null` here** because no model answered, and `prompt_eval`/`eval`
-timings are `null` for the same reason. Measured non-model cost per case: guard 46 ms, assemble
-12 ms, render 2,741 ms (WASM, mean of 10) — rendering, not extraction, will dominate a real run.
-For reference, full-corpus coverage is 2,711/2,985 = 90.8 % [89.7, 91.8], so a 10/10 smoke is
-consistent with it and estimates nothing.
+coverage **10/10 [0.72, 1.00]** and chain **9/10 [0.60, 0.98]** — nine of the ten gold specs the
+assembler was handed rendered to geometry matching gold (1 % bbox / 2 % volume), and the tenth is
+`main:0156`, whose across-flats contradicts ISO 4032 and is refused under strict policy: the very
+row the new `nutwidth_vs_iso4032` check catches. The cell-level strata (n = 1–3 each, flagged
+`descriptive_only`) are in `reports/extraction/smoke-oracle/summary.json`; they were regenerated
+under the A4 harness, so this paragraph reports that draw, not the first one. **`accuracy` is
+`null` here** because no model answered, and `prompt_eval`/`eval` are `null` for the same reason.
+Measured non-model cost per case: guard 99 ms, assemble 8 ms, render 8.6 s at 6 parallel renders on a
+3 GB sandbox — rendering, not extraction, dominates a real run (`docs/A4_STATUS.md` §3).
+For reference, full-corpus coverage is 2,711/2,985 = 90.8 % [89.7, 91.8], and the same oracle arm
+over A4's 150-case scope measures 139/150 = 92.67 % [87.35, 95.86] — a 10-case smoke estimates
+nothing on its own.
 
 **Proposed scope, then stop:** one model (`qwen2.5:7b-instruct-q4_K_M`, digest recorded), seed 0,
 up to 150 cases split in-domain/OOD, with family quotas and **per-language quotas to be fixed in the

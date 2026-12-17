@@ -147,38 +147,117 @@ class TestScoring(unittest.TestCase):
         self.assertTrue(s["exact"])
 
 
-class TestSummaryRefusesAnInventedAccuracy(unittest.TestCase):
-    def _row(self, oracle: bool, exact: bool, matched: bool):
-        return {"id": "x:1", "family": "Gear", "split": "test_ood", "language": "EN",
-                "track": "kernel", "oracle": oracle, "stub": True,
-                "gold_expressible": "DERIVABLE", "assembler_verdict": "EMITTED",
-                "render": {"rendered": True}, "geometry": {"match": matched},
-                "extraction": {"exact": exact, "n_match": 3, "n_fields": 3},
-                "timings_ms": {"total": 1, "prompt_eval": None, "eval": None}}
+class TestScope(unittest.TestCase):
+    """The owner's A4 scope, checked against the frozen splits before it is run."""
 
+    @classmethod
+    def setUpClass(cls):
+        cls.cases, cls.ledger = E.select_scope(scope=E.A4_SCOPE)
+
+    def test_a4_scope_is_150_cases(self):
+        self.assertEqual(len(self.cases), 150)
+
+    def test_split_and_language_quotas_are_achieved(self):
+        self.assertEqual(self.ledger["achieved"]["split=test_in_domain|language=EN"], 50)
+        self.assertEqual(self.ledger["achieved"]["split=test_in_domain|language=FA"], 50)
+        self.assertEqual(self.ledger["achieved"]["split=test_ood|language=EN"], 25)
+        self.assertEqual(self.ledger["achieved"]["split=test_ood|language=FA"], 25)
+        self.assertEqual(self.ledger["shortfall"], {})
+
+    def test_every_case_is_a_distinct_row_from_the_three_assembled_families(self):
+        ids = [r["id"] for r in self.cases]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual({r["family"] for r in self.cases}, set(E.FAMILIES))
+        self.assertFalse({r["splits"]["split"] for r in self.cases} & {"train", "val"})
+
+    def test_selection_is_deterministic(self):
+        again, _ = E.select_scope(scope=E.A4_SCOPE)
+        self.assertEqual([r["id"] for r in again], [r["id"] for r in self.cases])
+
+    def test_achieved_n_is_reported_per_family_not_just_intended(self):
+        per_family = {k: v for k, v in self.ledger["achieved"].items() if "|family=" in k}
+        self.assertTrue(per_family)
+        self.assertEqual(sum(per_family.values()), 150)
+
+
+class TestPolicyIsRecorded(unittest.TestCase):
+    def test_arms_carry_the_owner_decided_policy(self):
+        self.assertEqual(E.POLICY_FOR_ARM[E.ARM_ORACLE], "strict")
+        self.assertEqual(E.POLICY_FOR_ARM[E.ARM_MODEL], "permissive")
+
+    def test_a_permissive_spec_is_emitted_and_still_warns(self):
+        spec = {"spec_version": "assembler/2", "family": "nut", "spec": "M6", "nutwidth": 16}
+        strict = E.A.assemble(spec, policy=E.A.POLICY_STRICT)
+        loose = E.A.assemble(spec, policy=E.A.POLICY_PERMISSIVE)
+        self.assertEqual(strict["verdict"], "INVALID")
+        self.assertEqual(loose["verdict"], "EMITTED")
+        self.assertTrue(loose["standards_conflicts"])
+        self.assertTrue(loose["notes"])
+
+
+def _rec(arm, oracle=True, exact=True, matched=True, outcome=None, **kw):
+    fields = {"module": {"extracted": 2, "gold": 2, "match": True},
+              "thickness": {"extracted": kw.pop("thickness", 10), "gold": 10, "match": exact}}
+    rec = {"id": kw.pop("id", "x:1"), "arm": arm, "family": "Gear", "split": "test_ood",
+           "language": "EN", "track": "kernel", "policy": E.POLICY_FOR_ARM[arm],
+           "oracle": oracle, "stub": True, "gold_expressible": "DERIVABLE",
+           "assembler_verdict": "EMITTED", "render": {"rendered": True},
+           "geometry": {"match": matched, "kind": "MATCH" if matched else "GEOMETRY_DIFF"},
+           "assembler_problems": [], "examples": {"rejected_n": 0}, "leakage": {"ok": True},
+           "extraction": {"exact": exact, "n_match": 2 if exact else 1, "n_fields": 2,
+                          "fields": fields, "missing": [], "extra": []},
+           "tokens": {"prompt": None, "completion": None},
+           "outcome": outcome or ("MATCH" if matched else "GEOMETRY_DIFF"),
+           "wrong_fields": [] if exact else ["thickness"],
+           "timings_ms": {"decide_total": 1, "prompt_eval": None, "eval": None,
+                          "render": 10, "guard_ms": 1}}
+    rec.update(kw)
+    return rec
+
+
+class TestSummaryRefusesAnInventedAccuracy(unittest.TestCase):
     def _meta(self):
         return {"client": {"client": "oracle", "stub": True, "oracle": True}, "lock": {"ok": True},
-                "preflight": {"data_dir": "data/v2.0.2"}}
+                "preflight": {"data_dir": "data/v2.0.2"}, "ledger": {}, "seed": 0}
 
-    def test_no_model_means_no_accuracy(self):
-        s = E.summarise([self._row(True, True, True)], self._meta())
+    def test_no_model_arm_means_no_accuracy(self):
+        s = E.summarise([_rec(E.ARM_ORACLE)], self._meta())
         self.assertFalse(s["model_answered"])
-        self.assertIsNone(s["decomposition"]["accuracy"])
-        self.assertIsNone(s["decomposition"]["end_to_end"])
-        self.assertIsNone(s["extraction"]["field_accuracy"])
-        self.assertEqual(s["extraction"]["accuracy_by_construction"], 1.0)
-        self.assertIn("NOT A MODEL MEASUREMENT", s["extraction"]["note"])
+        b = s["arms_detail"][E.ARM_ORACLE]
+        self.assertIsNone(b["decomposition"]["accuracy_on_covered"])
+        self.assertIsNone(b["decomposition"]["end_to_end"])
+        self.assertIsNone(b["extraction"]["field_accuracy"])
+        self.assertIsNone(b["extraction"]["field_errors"])
 
     def test_chain_is_measured_even_without_a_model(self):
-        s = E.summarise([self._row(True, True, True)], self._meta())
-        self.assertEqual(s["decomposition"]["chain_given_correct_spec"]["p"], 1.0)
+        s = E.summarise([_rec(E.ARM_ORACLE)], self._meta())
+        self.assertEqual(s["arms_detail"][E.ARM_ORACLE]["decomposition"]
+                         ["chain_given_correct_spec"]["p"], 1.0)
 
-    def test_all_rates_carry_n_and_an_interval(self):
-        s = E.summarise([self._row(True, True, False)], self._meta())
-        for cell in s["strata"].values():
-            for name in ("expressible", "spec_exact", "emitted", "rendered", "geometry_match"):
-                self.assertEqual(cell[name]["n"], cell["n"], name)
-                self.assertIn("wilson95", cell[name])
+    def test_model_arm_reports_accuracy_and_the_wrong_field(self):
+        rows = [_rec(E.ARM_MODEL, exact=False, matched=False, thickness=12)]
+        s = E.summarise(rows, self._meta())
+        b = s["arms_detail"][E.ARM_MODEL]
+        self.assertTrue(s["model_answered"])
+        self.assertEqual(b["extraction"]["field_errors"]["thickness"]["n_wrong"], 1)
+        self.assertEqual(b["taxonomy"]["worst"][0]["wrong_fields"], ["thickness"])
+        self.assertEqual(b["taxonomy"]["worst"][0]["first_wrong"]["thickness"],
+                         {"extracted": 12, "gold": 10})
+
+    def test_paired_block_measures_ceiling_and_achieved_on_the_same_cases(self):
+        rows = [_rec(E.ARM_ORACLE), _rec(E.ARM_MODEL, exact=False, matched=False)]
+        s = E.summarise(rows, self._meta())
+        self.assertEqual(s["paired"]["ceiling_on_subset"]["k"], 1)
+        self.assertEqual(s["paired"]["achieved"]["k"], 0)
+        self.assertEqual(len(s["paired"]["extraction_error"]
+                             ["rows_oracle_matches_model_does_not"]), 1)
+
+    def test_small_cells_are_flagged_descriptive_only(self):
+        s = E.summarise([_rec(E.ARM_ORACLE)], self._meta())
+        cell = s["strata"][E.ARM_ORACLE]["split=test_ood"]
+        self.assertTrue(cell["descriptive_only"])
+        self.assertEqual(cell["geometry_match"]["n"], 1)
+        self.assertIn("wilson95", cell["geometry_match"])
 
 
 if __name__ == "__main__":

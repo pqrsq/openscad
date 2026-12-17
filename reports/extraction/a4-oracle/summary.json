@@ -1,0 +1,2523 @@
+{
+ "what": "B3 extraction a4",
+ "data": "data/v2.0.2",
+ "arms": [
+  "oracle"
+ ],
+ "cases": 150,
+ "case_records": 150,
+ "model_answered": false,
+ "policies": {
+  "oracle": "strict"
+ },
+ "scope": {
+  "intended": {
+   "split=test_in_domain|language=FA": 50,
+   "split=test_in_domain|language=EN": 50,
+   "split=test_ood|language=FA": 25,
+   "split=test_ood|language=EN": 25
+  },
+  "achieved": {
+   "split=test_in_domain|language=FA": 50,
+   "split=test_in_domain|language=FA|family=Gear": 20,
+   "split=test_in_domain|language=FA|family=Nut": 10,
+   "split=test_in_domain|language=FA|family=Screw": 20,
+   "split=test_in_domain|language=EN": 50,
+   "split=test_in_domain|language=EN|family=Gear": 20,
+   "split=test_in_domain|language=EN|family=Nut": 10,
+   "split=test_in_domain|language=EN|family=Screw": 20,
+   "split=test_ood|language=FA": 25,
+   "split=test_ood|language=FA|family=Gear": 11,
+   "split=test_ood|language=FA|family=Nut": 6,
+   "split=test_ood|language=FA|family=Screw": 8,
+   "split=test_ood|language=EN": 25,
+   "split=test_ood|language=EN|family=Gear": 9,
+   "split=test_ood|language=EN|family=Nut": 8,
+   "split=test_ood|language=EN|family=Screw": 8
+  },
+  "available": {
+   "split=test_in_domain|language=FA": {
+    "Gear": 63,
+    "Nut": 10,
+    "Screw": 50
+   },
+   "split=test_in_domain|language=EN": {
+    "Gear": 63,
+    "Nut": 10,
+    "Screw": 50
+   },
+   "split=test_ood|language=FA": {
+    "Gear": 16,
+    "Nut": 6,
+    "Screw": 8
+   },
+   "split=test_ood|language=EN": {
+    "Gear": 27,
+    "Nut": 8,
+    "Screw": 8
+   }
+  },
+  "shortfall": {}
+ },
+ "seed": 0,
+ "arms_detail": {
+  "oracle": {
+   "cases": 150,
+   "model_measurement": false,
+   "policy": "strict",
+   "verdicts": {
+    "INVALID": 4,
+    "MATCH": 139,
+    "NOT_EXPRESSIBLE": 2,
+    "RENDER_FAIL": 5
+   },
+   "extraction": {
+    "spec_exact": {
+     "k": 148,
+     "n": 150,
+     "p": 0.9867,
+     "wilson95": {
+      "p": 0.9867,
+      "lo": 0.9527,
+      "hi": 0.9963,
+      "k": 148,
+      "n": 150
+     },
+     "descriptive_only": false
+    },
+    "field_accuracy": null,
+    "field_errors": null
+   },
+   "assembler": {
+    "emitted": {
+     "k": 144,
+     "n": 150,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.9155,
+      "hi": 0.9815,
+      "k": 144,
+      "n": 150
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 150,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.025,
+      "k": 0,
+      "n": 150
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 4,
+     "n": 150,
+     "p": 0.0267,
+     "wilson95": {
+      "p": 0.0267,
+      "lo": 0.0104,
+      "hi": 0.0666,
+      "k": 4,
+      "n": 150
+     },
+     "descriptive_only": false
+    },
+    "not_expressible": {
+     "k": 2,
+     "n": 150,
+     "p": 0.0133,
+     "wilson95": {
+      "p": 0.0133,
+      "lo": 0.0037,
+      "hi": 0.0473,
+      "k": 2,
+      "n": 150
+     },
+     "descriptive_only": false
+    },
+    "render_success": {
+     "k": 139,
+     "n": 150,
+     "p": 0.9267,
+     "wilson95": {
+      "p": 0.9267,
+      "lo": 0.8735,
+      "hi": 0.9586,
+      "k": 139,
+      "n": 150
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 139,
+     "n": 150,
+     "p": 0.9267,
+     "wilson95": {
+      "p": 0.9267,
+      "lo": 0.8735,
+      "hi": 0.9586,
+      "k": 139,
+      "n": 150
+     },
+     "descriptive_only": false
+    }
+   },
+   "decomposition": {
+    "coverage": {
+     "k": 148,
+     "n": 150,
+     "p": 0.9867,
+     "wilson95": {
+      "p": 0.9867,
+      "lo": 0.9527,
+      "hi": 0.9963,
+      "k": 148,
+      "n": 150
+     },
+     "descriptive_only": false
+    },
+    "accuracy_on_covered": null,
+    "chain_given_correct_spec": {
+     "k": 139,
+     "n": 148,
+     "p": 0.9392,
+     "wilson95": {
+      "p": 0.9392,
+      "lo": 0.8885,
+      "hi": 0.9677,
+      "k": 139,
+      "n": 148
+     }
+    },
+    "end_to_end": null,
+    "identity": "end_to_end = coverage x accuracy_on_covered x chain; every factor carries its own n.  Without a model only coverage (and, in the oracle arm, chain) exist, so end_to_end stays null rather than being filled with coverage."
+   },
+   "timings_ms": {
+    "assemble_ms": {
+     "n": 150,
+     "mean": 3.6,
+     "max": 71,
+     "sum": 533
+    },
+    "decide_total": {
+     "n": 150,
+     "mean": 222.0,
+     "max": 336,
+     "sum": 33293
+    },
+    "example_pick_ms": {
+     "n": 150,
+     "mean": 32.9,
+     "max": 60,
+     "sum": 4934
+    },
+    "guard_ms": {
+     "n": 150,
+     "mean": 92.8,
+     "max": 108,
+     "sum": 13925
+    },
+    "render": {
+     "n": 144,
+     "mean": 8442.0,
+     "max": 15524,
+     "sum": 1215653
+    },
+    "request_ms": {
+     "n": 150,
+     "mean": 0.0,
+     "max": 0,
+     "sum": 0
+    }
+   },
+   "taxonomy": {
+    "failing": 11,
+    "of": 150,
+    "worst": [
+     {
+      "id": "main:0833",
+      "family": "Screw",
+      "split": "test_in_domain",
+      "language": "FA",
+      "track": "kernel_native",
+      "outcome": "RENDER_FAIL",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "main:2842",
+      "family": "Screw",
+      "split": "test_in_domain",
+      "language": "FA",
+      "track": "kernel_native",
+      "outcome": "RENDER_FAIL",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "main:3057",
+      "family": "Screw",
+      "split": "test_in_domain",
+      "language": "EN",
+      "track": "kernel_native",
+      "outcome": "RENDER_FAIL",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "main:3453",
+      "family": "Screw",
+      "split": "test_in_domain",
+      "language": "EN",
+      "track": "kernel_native",
+      "outcome": "RENDER_FAIL",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "main:2691",
+      "family": "Screw",
+      "split": "test_in_domain",
+      "language": "EN",
+      "track": "kernel_native",
+      "outcome": "RENDER_FAIL",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "main:0156",
+      "family": "Nut",
+      "split": "test_ood",
+      "language": "FA",
+      "track": "kernel",
+      "outcome": "INVALID",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [
+       "NUTWIDTH_CONTRADICTS_ISO4032"
+      ],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "newnut:0142",
+      "family": "Nut",
+      "split": "test_ood",
+      "language": "FA",
+      "track": "kernel",
+      "outcome": "INVALID",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [
+       "NUTWIDTH_CONTRADICTS_ISO4032"
+      ],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "main:0710",
+      "family": "Nut",
+      "split": "test_ood",
+      "language": "EN",
+      "track": "kernel",
+      "outcome": "INVALID",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [
+       "NUTWIDTH_CONTRADICTS_ISO4032"
+      ],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "newnut:0133",
+      "family": "Nut",
+      "split": "test_ood",
+      "language": "EN",
+      "track": "kernel",
+      "outcome": "INVALID",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [
+       "NUTWIDTH_CONTRADICTS_ISO4032"
+      ],
+      "gold_expressible": "DERIVABLE"
+     },
+     {
+      "id": "main:2037",
+      "family": "Screw",
+      "split": "test_ood",
+      "language": "FA",
+      "track": "kernel",
+      "outcome": "NOT_EXPRESSIBLE",
+      "wrong_fields": [],
+      "missing_fields": [],
+      "extra_fields": [],
+      "first_wrong": {},
+      "assembler_problems": [],
+      "gold_expressible": "MULTI_INSTANCE"
+     }
+    ],
+    "counting": "ranked by (number of wrong fields, pipeline stage reached, geometry delta)"
+   }
+  }
+ },
+ "paired": null,
+ "model_timing": {
+  "prompt_eval": {
+   "n": 0,
+   "mean_ms": null,
+   "sum_ms": null,
+   "tokens": null,
+   "tok_per_s": null
+  },
+  "eval": {
+   "n": 0,
+   "mean_ms": null,
+   "sum_ms": null,
+   "tokens": null,
+   "tok_per_s": null
+  },
+  "note": "prompt_eval and eval are Ollama's own phase counters and durations, reported separately with their own token counts and tok/s.  They are null when no model answered: request wall-clock is not a substitute and is not used in their place."
+ },
+ "offload": null,
+ "runtime_lock": {
+  "ok": true,
+  "sha256_16": "3b76cb7ed90c1634",
+  "lock": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "top_k": 1,
+   "repeat_penalty": 1.0,
+   "seed": 0,
+   "num_predict": 1024,
+   "num_ctx": 8192,
+   "turns": 1,
+   "system": ""
+  },
+  "requests_checked": 150,
+  "problems": []
+ },
+ "leakage": {
+  "guard": "scripts/eval/baseline.py::assert_no_leakage",
+  "case_records_checked": 150,
+  "problems": [],
+  "examples_rejected": {
+   "oracle/main:1424": 1,
+   "oracle/newnut:0047": 1,
+   "oracle/newnut:0133": 1
+  },
+  "contained_test_rows": {
+   "oracle/newnut:0071": [
+    "main:1930"
+   ]
+  },
+  "scaffolding_checked_verbatim": true
+ },
+ "strata": {
+  "oracle": {
+   "family=Gear": {
+    "n": 60,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9398,
+      "hi": 1.0,
+      "k": 60,
+      "n": 60
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9398,
+      "hi": 1.0,
+      "k": 60,
+      "n": 60
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9398,
+      "hi": 1.0,
+      "k": 60,
+      "n": 60
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 60,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0602,
+      "k": 0,
+      "n": 60
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 60,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0602,
+      "k": 0,
+      "n": 60
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9398,
+      "hi": 1.0,
+      "k": 60,
+      "n": 60
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9398,
+      "hi": 1.0,
+      "k": 60,
+      "n": 60
+     },
+     "descriptive_only": false
+    }
+   },
+   "family=Nut": {
+    "n": 34,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 34,
+     "n": 34,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8985,
+      "hi": 1.0,
+      "k": 34,
+      "n": 34
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 34,
+     "n": 34,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8985,
+      "hi": 1.0,
+      "k": 34,
+      "n": 34
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 30,
+     "n": 34,
+     "p": 0.8824,
+     "wilson95": {
+      "p": 0.8824,
+      "lo": 0.7338,
+      "hi": 0.9533,
+      "k": 30,
+      "n": 34
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 34,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1015,
+      "k": 0,
+      "n": 34
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 4,
+     "n": 34,
+     "p": 0.1176,
+     "wilson95": {
+      "p": 0.1176,
+      "lo": 0.0467,
+      "hi": 0.2662,
+      "k": 4,
+      "n": 34
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 30,
+     "n": 34,
+     "p": 0.8824,
+     "wilson95": {
+      "p": 0.8824,
+      "lo": 0.7338,
+      "hi": 0.9533,
+      "k": 30,
+      "n": 34
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 30,
+     "n": 34,
+     "p": 0.8824,
+     "wilson95": {
+      "p": 0.8824,
+      "lo": 0.7338,
+      "hi": 0.9533,
+      "k": 30,
+      "n": 34
+     },
+     "descriptive_only": false
+    }
+   },
+   "family=Screw": {
+    "n": 56,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 54,
+     "n": 56,
+     "p": 0.9643,
+     "wilson95": {
+      "p": 0.9643,
+      "lo": 0.8788,
+      "hi": 0.9902,
+      "k": 54,
+      "n": 56
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 54,
+     "n": 56,
+     "p": 0.9643,
+     "wilson95": {
+      "p": 0.9643,
+      "lo": 0.8788,
+      "hi": 0.9902,
+      "k": 54,
+      "n": 56
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 54,
+     "n": 56,
+     "p": 0.9643,
+     "wilson95": {
+      "p": 0.9643,
+      "lo": 0.8788,
+      "hi": 0.9902,
+      "k": 54,
+      "n": 56
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 56,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0642,
+      "k": 0,
+      "n": 56
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 56,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0642,
+      "k": 0,
+      "n": 56
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 49,
+     "n": 56,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.7637,
+      "hi": 0.9381,
+      "k": 49,
+      "n": 56
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 49,
+     "n": 56,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.7637,
+      "hi": 0.9381,
+      "k": 49,
+      "n": 56
+     },
+     "descriptive_only": false
+    }
+   },
+   "language=EN": {
+    "n": 75,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 74,
+     "n": 75,
+     "p": 0.9867,
+     "wilson95": {
+      "p": 0.9867,
+      "lo": 0.9283,
+      "hi": 0.9976,
+      "k": 74,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 74,
+     "n": 75,
+     "p": 0.9867,
+     "wilson95": {
+      "p": 0.9867,
+      "lo": 0.9283,
+      "hi": 0.9976,
+      "k": 74,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 72,
+     "n": 75,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8889,
+      "hi": 0.9863,
+      "k": 72,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 75,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0487,
+      "k": 0,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 2,
+     "n": 75,
+     "p": 0.0267,
+     "wilson95": {
+      "p": 0.0267,
+      "lo": 0.0073,
+      "hi": 0.0921,
+      "k": 2,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 69,
+     "n": 75,
+     "p": 0.92,
+     "wilson95": {
+      "p": 0.92,
+      "lo": 0.8363,
+      "hi": 0.9628,
+      "k": 69,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 69,
+     "n": 75,
+     "p": 0.92,
+     "wilson95": {
+      "p": 0.92,
+      "lo": 0.8363,
+      "hi": 0.9628,
+      "k": 69,
+      "n": 75
+     },
+     "descriptive_only": false
+    }
+   },
+   "language=FA": {
+    "n": 75,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 74,
+     "n": 75,
+     "p": 0.9867,
+     "wilson95": {
+      "p": 0.9867,
+      "lo": 0.9283,
+      "hi": 0.9976,
+      "k": 74,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 74,
+     "n": 75,
+     "p": 0.9867,
+     "wilson95": {
+      "p": 0.9867,
+      "lo": 0.9283,
+      "hi": 0.9976,
+      "k": 74,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 72,
+     "n": 75,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8889,
+      "hi": 0.9863,
+      "k": 72,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 75,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0487,
+      "k": 0,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 2,
+     "n": 75,
+     "p": 0.0267,
+     "wilson95": {
+      "p": 0.0267,
+      "lo": 0.0073,
+      "hi": 0.0921,
+      "k": 2,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 70,
+     "n": 75,
+     "p": 0.9333,
+     "wilson95": {
+      "p": 0.9333,
+      "lo": 0.8532,
+      "hi": 0.9712,
+      "k": 70,
+      "n": 75
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 70,
+     "n": 75,
+     "p": 0.9333,
+     "wilson95": {
+      "p": 0.9333,
+      "lo": 0.8532,
+      "hi": 0.9712,
+      "k": 70,
+      "n": 75
+     },
+     "descriptive_only": false
+    }
+   },
+   "split=test_in_domain": {
+    "n": 100,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.963,
+      "hi": 1.0,
+      "k": 100,
+      "n": 100
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.963,
+      "hi": 1.0,
+      "k": 100,
+      "n": 100
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 100,
+     "n": 100,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.963,
+      "hi": 1.0,
+      "k": 100,
+      "n": 100
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 100,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.037,
+      "k": 0,
+      "n": 100
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 100,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.037,
+      "k": 0,
+      "n": 100
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 95,
+     "n": 100,
+     "p": 0.95,
+     "wilson95": {
+      "p": 0.95,
+      "lo": 0.8882,
+      "hi": 0.9785,
+      "k": 95,
+      "n": 100
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 95,
+     "n": 100,
+     "p": 0.95,
+     "wilson95": {
+      "p": 0.95,
+      "lo": 0.8882,
+      "hi": 0.9785,
+      "k": 95,
+      "n": 100
+     },
+     "descriptive_only": false
+    }
+   },
+   "split=test_in_domain|family=Gear": {
+    "n": 40,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 40,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0876,
+      "k": 0,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 40,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0876,
+      "k": 0,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    }
+   },
+   "split=test_in_domain|family=Nut": {
+    "n": 20,
+    "descriptive_only": true,
+    "expressible": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "spec_exact": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "emitted": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 20,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1611,
+      "k": 0,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "invalid": {
+     "k": 0,
+     "n": 20,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1611,
+      "k": 0,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "rendered": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "geometry_match": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    }
+   },
+   "split=test_in_domain|family=Screw": {
+    "n": 40,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 40,
+     "n": 40,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9124,
+      "hi": 1.0,
+      "k": 40,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 40,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0876,
+      "k": 0,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 40,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0876,
+      "k": 0,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 35,
+     "n": 40,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.7389,
+      "hi": 0.9454,
+      "k": 35,
+      "n": 40
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 35,
+     "n": 40,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.7389,
+      "hi": 0.9454,
+      "k": 35,
+      "n": 40
+     },
+     "descriptive_only": false
+    }
+   },
+   "split=test_in_domain|language=EN": {
+    "n": 50,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 50,
+     "n": 50,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9286,
+      "hi": 1.0,
+      "k": 50,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 50,
+     "n": 50,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9286,
+      "hi": 1.0,
+      "k": 50,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 50,
+     "n": 50,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9286,
+      "hi": 1.0,
+      "k": 50,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 50,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0714,
+      "k": 0,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 50,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0714,
+      "k": 0,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 47,
+     "n": 50,
+     "p": 0.94,
+     "wilson95": {
+      "p": 0.94,
+      "lo": 0.8378,
+      "hi": 0.9794,
+      "k": 47,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 47,
+     "n": 50,
+     "p": 0.94,
+     "wilson95": {
+      "p": 0.94,
+      "lo": 0.8378,
+      "hi": 0.9794,
+      "k": 47,
+      "n": 50
+     },
+     "descriptive_only": false
+    }
+   },
+   "split=test_in_domain|language=FA": {
+    "n": 50,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 50,
+     "n": 50,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9286,
+      "hi": 1.0,
+      "k": 50,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 50,
+     "n": 50,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9286,
+      "hi": 1.0,
+      "k": 50,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 50,
+     "n": 50,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9286,
+      "hi": 1.0,
+      "k": 50,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 50,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0714,
+      "k": 0,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 50,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0714,
+      "k": 0,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 48,
+     "n": 50,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8654,
+      "hi": 0.989,
+      "k": 48,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 48,
+     "n": 50,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8654,
+      "hi": 0.989,
+      "k": 48,
+      "n": 50
+     },
+     "descriptive_only": false
+    }
+   },
+   "split=test_ood": {
+    "n": 50,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 48,
+     "n": 50,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8654,
+      "hi": 0.989,
+      "k": 48,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 48,
+     "n": 50,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8654,
+      "hi": 0.989,
+      "k": 48,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 44,
+     "n": 50,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7619,
+      "hi": 0.9438,
+      "k": 44,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 50,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0714,
+      "k": 0,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 4,
+     "n": 50,
+     "p": 0.08,
+     "wilson95": {
+      "p": 0.08,
+      "lo": 0.0315,
+      "hi": 0.1884,
+      "k": 4,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 44,
+     "n": 50,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7619,
+      "hi": 0.9438,
+      "k": 44,
+      "n": 50
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 44,
+     "n": 50,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7619,
+      "hi": 0.9438,
+      "k": 44,
+      "n": 50
+     },
+     "descriptive_only": false
+    }
+   },
+   "split=test_ood|family=Gear": {
+    "n": 20,
+    "descriptive_only": true,
+    "expressible": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "spec_exact": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "emitted": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 20,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1611,
+      "k": 0,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "invalid": {
+     "k": 0,
+     "n": 20,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1611,
+      "k": 0,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "rendered": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    },
+    "geometry_match": {
+     "k": 20,
+     "n": 20,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.8389,
+      "hi": 1.0,
+      "k": 20,
+      "n": 20
+     },
+     "descriptive_only": true
+    }
+   },
+   "split=test_ood|family=Nut": {
+    "n": 14,
+    "descriptive_only": true,
+    "expressible": {
+     "k": 14,
+     "n": 14,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.7847,
+      "hi": 1.0,
+      "k": 14,
+      "n": 14
+     },
+     "descriptive_only": true
+    },
+    "spec_exact": {
+     "k": 14,
+     "n": 14,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.7847,
+      "hi": 1.0,
+      "k": 14,
+      "n": 14
+     },
+     "descriptive_only": true
+    },
+    "emitted": {
+     "k": 10,
+     "n": 14,
+     "p": 0.7143,
+     "wilson95": {
+      "p": 0.7143,
+      "lo": 0.4535,
+      "hi": 0.8828,
+      "k": 10,
+      "n": 14
+     },
+     "descriptive_only": true
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 14,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.2153,
+      "k": 0,
+      "n": 14
+     },
+     "descriptive_only": true
+    },
+    "invalid": {
+     "k": 4,
+     "n": 14,
+     "p": 0.2857,
+     "wilson95": {
+      "p": 0.2857,
+      "lo": 0.1172,
+      "hi": 0.5465,
+      "k": 4,
+      "n": 14
+     },
+     "descriptive_only": true
+    },
+    "rendered": {
+     "k": 10,
+     "n": 14,
+     "p": 0.7143,
+     "wilson95": {
+      "p": 0.7143,
+      "lo": 0.4535,
+      "hi": 0.8828,
+      "k": 10,
+      "n": 14
+     },
+     "descriptive_only": true
+    },
+    "geometry_match": {
+     "k": 10,
+     "n": 14,
+     "p": 0.7143,
+     "wilson95": {
+      "p": 0.7143,
+      "lo": 0.4535,
+      "hi": 0.8828,
+      "k": 10,
+      "n": 14
+     },
+     "descriptive_only": true
+    }
+   },
+   "split=test_ood|family=Screw": {
+    "n": 16,
+    "descriptive_only": true,
+    "expressible": {
+     "k": 14,
+     "n": 16,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.6398,
+      "hi": 0.965,
+      "k": 14,
+      "n": 16
+     },
+     "descriptive_only": true
+    },
+    "spec_exact": {
+     "k": 14,
+     "n": 16,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.6398,
+      "hi": 0.965,
+      "k": 14,
+      "n": 16
+     },
+     "descriptive_only": true
+    },
+    "emitted": {
+     "k": 14,
+     "n": 16,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.6398,
+      "hi": 0.965,
+      "k": 14,
+      "n": 16
+     },
+     "descriptive_only": true
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 16,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1936,
+      "k": 0,
+      "n": 16
+     },
+     "descriptive_only": true
+    },
+    "invalid": {
+     "k": 0,
+     "n": 16,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1936,
+      "k": 0,
+      "n": 16
+     },
+     "descriptive_only": true
+    },
+    "rendered": {
+     "k": 14,
+     "n": 16,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.6398,
+      "hi": 0.965,
+      "k": 14,
+      "n": 16
+     },
+     "descriptive_only": true
+    },
+    "geometry_match": {
+     "k": 14,
+     "n": 16,
+     "p": 0.875,
+     "wilson95": {
+      "p": 0.875,
+      "lo": 0.6398,
+      "hi": 0.965,
+      "k": 14,
+      "n": 16
+     },
+     "descriptive_only": true
+    }
+   },
+   "split=test_ood|language=EN": {
+    "n": 25,
+    "descriptive_only": true,
+    "expressible": {
+     "k": 24,
+     "n": 25,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8046,
+      "hi": 0.9929,
+      "k": 24,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "spec_exact": {
+     "k": 24,
+     "n": 25,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8046,
+      "hi": 0.9929,
+      "k": 24,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "emitted": {
+     "k": 22,
+     "n": 25,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7004,
+      "hi": 0.9583,
+      "k": 22,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 25,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1332,
+      "k": 0,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "invalid": {
+     "k": 2,
+     "n": 25,
+     "p": 0.08,
+     "wilson95": {
+      "p": 0.08,
+      "lo": 0.0222,
+      "hi": 0.2497,
+      "k": 2,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "rendered": {
+     "k": 22,
+     "n": 25,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7004,
+      "hi": 0.9583,
+      "k": 22,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "geometry_match": {
+     "k": 22,
+     "n": 25,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7004,
+      "hi": 0.9583,
+      "k": 22,
+      "n": 25
+     },
+     "descriptive_only": true
+    }
+   },
+   "split=test_ood|language=FA": {
+    "n": 25,
+    "descriptive_only": true,
+    "expressible": {
+     "k": 24,
+     "n": 25,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8046,
+      "hi": 0.9929,
+      "k": 24,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "spec_exact": {
+     "k": 24,
+     "n": 25,
+     "p": 0.96,
+     "wilson95": {
+      "p": 0.96,
+      "lo": 0.8046,
+      "hi": 0.9929,
+      "k": 24,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "emitted": {
+     "k": 22,
+     "n": 25,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7004,
+      "hi": 0.9583,
+      "k": 22,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 25,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.1332,
+      "k": 0,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "invalid": {
+     "k": 2,
+     "n": 25,
+     "p": 0.08,
+     "wilson95": {
+      "p": 0.08,
+      "lo": 0.0222,
+      "hi": 0.2497,
+      "k": 2,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "rendered": {
+     "k": 22,
+     "n": 25,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7004,
+      "hi": 0.9583,
+      "k": 22,
+      "n": 25
+     },
+     "descriptive_only": true
+    },
+    "geometry_match": {
+     "k": 22,
+     "n": 25,
+     "p": 0.88,
+     "wilson95": {
+      "p": 0.88,
+      "lo": 0.7004,
+      "hi": 0.9583,
+      "k": 22,
+      "n": 25
+     },
+     "descriptive_only": true
+    }
+   },
+   "track=kernel": {
+    "n": 87,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 85,
+     "n": 87,
+     "p": 0.977,
+     "wilson95": {
+      "p": 0.977,
+      "lo": 0.92,
+      "hi": 0.9937,
+      "k": 85,
+      "n": 87
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 85,
+     "n": 87,
+     "p": 0.977,
+     "wilson95": {
+      "p": 0.977,
+      "lo": 0.92,
+      "hi": 0.9937,
+      "k": 85,
+      "n": 87
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 81,
+     "n": 87,
+     "p": 0.931,
+     "wilson95": {
+      "p": 0.931,
+      "lo": 0.8576,
+      "hi": 0.968,
+      "k": 81,
+      "n": 87
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 87,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0423,
+      "k": 0,
+      "n": 87
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 4,
+     "n": 87,
+     "p": 0.046,
+     "wilson95": {
+      "p": 0.046,
+      "lo": 0.018,
+      "hi": 0.1123,
+      "k": 4,
+      "n": 87
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 81,
+     "n": 87,
+     "p": 0.931,
+     "wilson95": {
+      "p": 0.931,
+      "lo": 0.8576,
+      "hi": 0.968,
+      "k": 81,
+      "n": 87
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 81,
+     "n": 87,
+     "p": 0.931,
+     "wilson95": {
+      "p": 0.931,
+      "lo": 0.8576,
+      "hi": 0.968,
+      "k": 81,
+      "n": 87
+     },
+     "descriptive_only": false
+    }
+   },
+   "track=kernel_native": {
+    "n": 5,
+    "descriptive_only": true,
+    "expressible": {
+     "k": 5,
+     "n": 5,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.5655,
+      "hi": 1.0,
+      "k": 5,
+      "n": 5
+     },
+     "descriptive_only": true
+    },
+    "spec_exact": {
+     "k": 5,
+     "n": 5,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.5655,
+      "hi": 1.0,
+      "k": 5,
+      "n": 5
+     },
+     "descriptive_only": true
+    },
+    "emitted": {
+     "k": 5,
+     "n": 5,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.5655,
+      "hi": 1.0,
+      "k": 5,
+      "n": 5
+     },
+     "descriptive_only": true
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 5,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.4345,
+      "k": 0,
+      "n": 5
+     },
+     "descriptive_only": true
+    },
+    "invalid": {
+     "k": 0,
+     "n": 5,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.4345,
+      "k": 0,
+      "n": 5
+     },
+     "descriptive_only": true
+    },
+    "rendered": {
+     "k": 0,
+     "n": 5,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.4345,
+      "k": 0,
+      "n": 5
+     },
+     "descriptive_only": true
+    },
+    "geometry_match": {
+     "k": 0,
+     "n": 5,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.4345,
+      "k": 0,
+      "n": 5
+     },
+     "descriptive_only": true
+    }
+   },
+   "track=mesh_only": {
+    "n": 58,
+    "descriptive_only": false,
+    "expressible": {
+     "k": 58,
+     "n": 58,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9379,
+      "hi": 1.0,
+      "k": 58,
+      "n": 58
+     },
+     "descriptive_only": false
+    },
+    "spec_exact": {
+     "k": 58,
+     "n": 58,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9379,
+      "hi": 1.0,
+      "k": 58,
+      "n": 58
+     },
+     "descriptive_only": false
+    },
+    "emitted": {
+     "k": 58,
+     "n": 58,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9379,
+      "hi": 1.0,
+      "k": 58,
+      "n": 58
+     },
+     "descriptive_only": false
+    },
+    "unsupported": {
+     "k": 0,
+     "n": 58,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0621,
+      "k": 0,
+      "n": 58
+     },
+     "descriptive_only": false
+    },
+    "invalid": {
+     "k": 0,
+     "n": 58,
+     "p": 0.0,
+     "wilson95": {
+      "p": 0.0,
+      "lo": 0.0,
+      "hi": 0.0621,
+      "k": 0,
+      "n": 58
+     },
+     "descriptive_only": false
+    },
+    "rendered": {
+     "k": 58,
+     "n": 58,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9379,
+      "hi": 1.0,
+      "k": 58,
+      "n": 58
+     },
+     "descriptive_only": false
+    },
+    "geometry_match": {
+     "k": 58,
+     "n": 58,
+     "p": 1.0,
+     "wilson95": {
+      "p": 1.0,
+      "lo": 0.9379,
+      "hi": 1.0,
+      "k": 58,
+      "n": 58
+     },
+     "descriptive_only": false
+    }
+   }
+  }
+ },
+ "timings_ms": {
+  "assemble_ms": {
+   "n": 150,
+   "mean": 3.6,
+   "max": 71,
+   "sum": 533
+  },
+  "decide_total": {
+   "n": 150,
+   "mean": 222.0,
+   "max": 336,
+   "sum": 33293
+  },
+  "example_pick_ms": {
+   "n": 150,
+   "mean": 32.9,
+   "max": 60,
+   "sum": 4934
+  },
+  "guard_ms": {
+   "n": 150,
+   "mean": 92.8,
+   "max": 108,
+   "sum": 13925
+  },
+  "render": {
+   "n": 144,
+   "mean": 8442.0,
+   "max": 15524,
+   "sum": 1215653
+  },
+  "request_ms": {
+   "n": 150,
+   "mean": 0.0,
+   "max": 0,
+   "sum": 0
+  }
+ },
+ "preflight": {
+  "ok": true,
+  "data_dir": "data/v2.0.2",
+  "entries": 10,
+  "manifest_ok": true,
+  "mismatched": [],
+  "missing": [],
+  "test_hashes": {
+   "split_test_in_domain.jsonl": "76bd829b0c60de0b9c261da0db3d8c0393e84681d8940aebe473e48200d9cd3d",
+   "split_test_ood.jsonl": "892b8d583d0b9d248db34465270de2c0dddc50eb71240c2303546613af0b2734"
+  },
+  "test_hash_problems": [],
+  "gates_g7_present": true
+ },
+ "scope_note": "cells with n < 30 are descriptive only and are flagged; no percentage in this file is averaged across splits, languages, families or tracks.",
+ "run": {
+  "what": "B3 extraction a4",
+  "client": {
+   "client": "oracle",
+   "tag": "derive_spec(gold code)",
+   "digest": "none",
+   "stub": true,
+   "oracle": true,
+   "model": null
+  },
+  "lock": {
+   "ok": true,
+   "sha256_16": "3b76cb7ed90c1634",
+   "lock": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 1,
+    "repeat_penalty": 1.0,
+    "seed": 0,
+    "num_predict": 1024,
+    "num_ctx": 8192,
+    "turns": 1,
+    "system": ""
+   },
+   "requests_checked": 150,
+   "problems": []
+  },
+  "locks": {
+   "oracle": {
+    "ok": true,
+    "sha256_16": "3b76cb7ed90c1634",
+    "lock": {
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "top_k": 1,
+     "repeat_penalty": 1.0,
+     "seed": 0,
+     "num_predict": 1024,
+     "num_ctx": 8192,
+     "turns": 1,
+     "system": ""
+    },
+    "requests_checked": 150,
+    "problems": []
+   }
+  },
+  "preflight": {
+   "ok": true,
+   "data_dir": "data/v2.0.2",
+   "entries": 10,
+   "manifest_ok": true,
+   "mismatched": [],
+   "missing": [],
+   "test_hashes": {
+    "split_test_in_domain.jsonl": "76bd829b0c60de0b9c261da0db3d8c0393e84681d8940aebe473e48200d9cd3d",
+    "split_test_ood.jsonl": "892b8d583d0b9d248db34465270de2c0dddc50eb71240c2303546613af0b2734"
+   },
+   "test_hash_problems": [],
+   "gates_g7_present": true
+  },
+  "seed": 0,
+  "fewshot_k": 3,
+  "ledger": {
+   "intended": {
+    "split=test_in_domain|language=FA": 50,
+    "split=test_in_domain|language=EN": 50,
+    "split=test_ood|language=FA": 25,
+    "split=test_ood|language=EN": 25
+   },
+   "achieved": {
+    "split=test_in_domain|language=FA": 50,
+    "split=test_in_domain|language=FA|family=Gear": 20,
+    "split=test_in_domain|language=FA|family=Nut": 10,
+    "split=test_in_domain|language=FA|family=Screw": 20,
+    "split=test_in_domain|language=EN": 50,
+    "split=test_in_domain|language=EN|family=Gear": 20,
+    "split=test_in_domain|language=EN|family=Nut": 10,
+    "split=test_in_domain|language=EN|family=Screw": 20,
+    "split=test_ood|language=FA": 25,
+    "split=test_ood|language=FA|family=Gear": 11,
+    "split=test_ood|language=FA|family=Nut": 6,
+    "split=test_ood|language=FA|family=Screw": 8,
+    "split=test_ood|language=EN": 25,
+    "split=test_ood|language=EN|family=Gear": 9,
+    "split=test_ood|language=EN|family=Nut": 8,
+    "split=test_ood|language=EN|family=Screw": 8
+   },
+   "available": {
+    "split=test_in_domain|language=FA": {
+     "Gear": 63,
+     "Nut": 10,
+     "Screw": 50
+    },
+    "split=test_in_domain|language=EN": {
+     "Gear": 63,
+     "Nut": 10,
+     "Screw": 50
+    },
+    "split=test_ood|language=FA": {
+     "Gear": 16,
+     "Nut": 6,
+     "Screw": 8
+    },
+    "split=test_ood|language=EN": {
+     "Gear": 27,
+     "Nut": 8,
+     "Screw": 8
+    }
+   },
+   "shortfall": {}
+  },
+  "offload": null,
+  "workers": 6,
+  "schema_sha256_16": "23f90ce5009e0a33",
+  "wall_s": 190.4,
+  "decide_s": 35.0,
+  "render_s": 918.5
+ }
+}

@@ -330,37 +330,44 @@ first shares prompt skeletons with train by design, the second shares none.
 ## 9.5 B3 extraction (NL → JSON spec → assembler), smoke first
 
 B3 does not ask the model for OpenSCAD. It asks for one JSON object against `spec_schema.json`
-(~50-100 tokens, no BOSL2 retrieval); the deterministic assembler turns that into a program, and the
-same geometry comparison judges it. It is cheaper than B0/B1 and splits the question in two:
+(~1,380 prompt tokens, no BOSL2 retrieval); the deterministic assembler turns it into a program, and
+the same geometry comparison judges it. Two arms run on the **same cases**:
 
-    end_to_end = coverage x accuracy x chain
+    end_to_end = coverage x accuracy_on_covered x chain
 
-*coverage* and *chain* are measured **without a model** (`--client oracle`), so run the oracle arm
-first — it is the denominator a model run is divided by, and it proves the pipeline on your machine
-before a token is spent.
+* **oracle arm** — spec derived from the gold program; measures coverage and chain. No model, ~3 min
+  for 150 cases at 6 render workers (measured: `docs/A4_STATUS.md` §3).
+* **model arm** — the model's spec; measures accuracy. Policy is per arm and recorded on every row:
+  **oracle strict, model permissive + mandatory warning.**
 
 ```powershell
-# 0. no model needed, ~2 min: frozen splits, leakage guard, lock, spec -> render -> geometry
+# 0. no model needed: frozen splits, leakage guard, lock, spec -> render -> geometry (~2 min for 10)
 python prototypes/assembler/extraction.py preflight
 python prototypes/assembler/extraction.py smoke --client oracle --outdir reports\extraction\smoke-oracle
 
-# 1. the 10-case smoke with a model. Then STOP and read it; a scope is proposed, not assumed.
+# 1. A4.1 — the 10-case smoke with the model, both arms. Then STOP and send summary.json.
 python prototypes/assembler/extraction.py smoke --client ollama --model qwen2.5:7b-instruct-q4_K_M `
-    --outdir reports\extraction\smoke-owner
+    --arms oracle,model --outdir reports\extraction\smoke-owner
 
-# 2. only after the smoke is read and a scope approved.  The selector alternates FA/EN and stops
-#    at the quota, so if a split runs out you get fewer than 150 -- the summary reports what it ran:
-python prototypes/assembler/extraction.py smoke --client ollama --model qwen2.5:7b-instruct-q4_K_M `
-    --per-family 25 --outdir reports\extraction\run1      # up to 150 cases (25 x 3 x 2); fewer
+# 2. A4.2 — after the smoke is read. The owner-approved scope: 100 in-domain (50 FA/50 EN)
+#    + 50 OOD (25 FA/25 EN), families as available. Achieved n per cell is what gets reported.
+python prototypes/assembler/extraction.py run --scope a4 --arms oracle,model --client ollama `
+    --model qwen2.5:7b-instruct-q4_K_M --workers 6 --outdir reports\extraction\a4-run1
 ```
 
-`summary.json` carries `extraction` (spec exact match, field-level accuracy, `model_measurement`),
-`assembler` (UNSUPPORTED rate, render success, geometry match), `decomposition`
-(coverage x accuracy x chain, each with its own `n`), `strata` (split, language, family, track — never
-averaged), and `timings_ms` with **`prompt_eval` and `eval` separately** (Ollama's own phase
-timings) beside the guard/assemble/render costs. Without a model those two are `null` and
-`accuracy` is `null`: a coverage number is not extraction accuracy, and the summary says so in
-`extraction.note` rather than leaving it to the reader.
+`summary.json` carries `arms_detail` (per arm: verdicts, extraction exact match **and** field-level
+accuracy with a per-field error attribution, assembler UNSUPPORTED / INVALID / render success,
+geometry match, the coverage × accuracy × chain decomposition), `paired` (ceiling and achieved on the
+identical cases, plus every case the oracle matches and the model does not, with the wrong fields),
+`strata` (split, language, family, track — each cell with its own n, Wilson interval and a
+`descriptive_only` flag when n < 30), `model_timing` (**prompt_eval and eval separately**, with their
+own counts and tok/s), `offload` (`ollama ps`: size, size_vram, gpu fraction) and `scope`
+(intended vs achieved n per cell). Without a model arm those fields are `null` and the summary says
+"NOT A MODEL MEASUREMENT" rather than filling the gap with coverage.
+
+`--workers` is a measured choice, not a default worth trusting: on the sandbox that produced
+`docs/A4_STATUS.md`, 6 workers won (155 s render) and 10 workers was flat (159 s) with 70 % more CPU
+time. Try two values on your machine.
 
 ## What a program that *still* has no kernel verdict looks like
 

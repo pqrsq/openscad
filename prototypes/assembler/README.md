@@ -15,7 +15,12 @@ python prototypes/assembler/extraction.py smoke --client ollama --model …   # 
 ```
 
 `extraction.py` is B3: the same assembler, but the spec comes from a prompt instead of the gold code
-(`docs/A3_REPORT.md` §3, `reports/extraction/`). The row-by-row standards conflicts that this
+(`docs/A3_REPORT.md` §3, `docs/A4_STATUS.md`, `reports/extraction/`).  It runs two arms on the same
+cases — `oracle` (gold-derived spec: coverage and chain, no model) and `model` (the model's spec:
+accuracy) — and reports `end_to_end = coverage x accuracy_on_covered x chain`, stratified by split,
+language, family and geometry track with n and a Wilson interval in every cell.  Policy is per arm
+and recorded on every row: **oracle strict, model permissive + mandatory warning**, so a permissive
+emission still carries its `standards_conflicts` annotation. The row-by-row standards conflicts that this
 assembler refuses are also positive fixtures for standards-awareness
 (`fixtures/standards_conflicts.json`), and the three-command native path in `docs/WINDOWS.md` §6c has
 its file contract asserted by `tests/test_ceiling_native_seam.py`.

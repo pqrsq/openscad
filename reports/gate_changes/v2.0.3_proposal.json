@@ -1,6 +1,6 @@
 {
  "version": "2.0.3",
- "status": "PROPOSED - not published.  v2.0.1 and v2.0.2 stay immutable; this file records what a v2.0.3 would change and what it would cost.",
+ "status": "APPROVED by the owner (2026-12-12): publish with the 36 rows annotated, not quarantined.  The publication itself has NOT been executed -- data/v2.0.3 does not exist.  Recommended option 1 is the approved one: G4 FAIL 36, G11 PASS, all_pass false.",
  "why": "v2.0.2's G4 gate is PASS with 8,191 PASS / 324 SKIP / 0 FAIL.  Two blind spots in that gate let 36 rows through: 30 hex nuts whose across-flats contradicts ISO 4032 (the check bailed whenever `nutwidth` was present, recording `no_analytic_expectation`), and 6 gears whose bore leaves less than half a module of rim (no check related shaft_diam to the root circle).  Both checks are now implemented against the pinned BOSL2 tables, so the same rows are re-judged and 36 of them FAIL.  A published gate result may not be edited in place, so the change is proposed as a new version.",
  "measured_here": {
   "built_from": "data/v2.0.2 inputs, scratch tree build/v2.0.3-repro (untracked)",
@@ -113,5 +113,22 @@
    "cost": "rejected: a gate that reports PASS on rows that FAIL its own declared clause is a measurement that lies, and v2.0.2's PASS would remain the published record."
   }
  ],
- "owner_decides": "publish v2.0.3 as proposed, or state a different disposition for the 36 rows.  Nothing was published; data/v2.0.3 does not exist in this tree."
+ "owner_decides": "publish v2.0.3 as proposed, or state a different disposition for the 36 rows.  Nothing was published; data/v2.0.3 does not exist in this tree.",
+ "owner_decision": {
+  "decision": "publish v2.0.3; annotate, do not quarantine",
+  "stated_reason": "the rows are prompt-faithful; the request itself is non-standard",
+  "policy": {
+   "corpus_and_ceiling": "strict",
+   "extraction_pipelines": "permissive + mandatory warning"
+  },
+  "headline": "all_pass: false is the honest headline and must appear plainly in the changelog and the dataset card"
+ },
+ "publication_checklist": [
+  "1. add G11_declared_conflicts to scripts/v2/validate.py: PASS iff the G4 failure id set == the id set in prototypes/assembler/fixtures/standards_conflicts.json, and every row carries clause/expected/requested/unit/source",
+  "2. VERSION=2.0.3 python scripts/v2/build.py   (writes data/v2.0.3 from v2.0.2 inputs; the fail-closed undeclared-input gate is hard here because 2.0.3 is not yet published)",
+  "3. VERSION=2.0.3 python scripts/v2/split.py && VERSION=2.0.3 python scripts/v2/validate.py   (writes gates.json with G4 FAIL 36, G11 PASS, all_pass false, and manifest.sha256)",
+  "4. docs/DATASET_CHANGELOG.md + docs/DATASET_CARD.md: state all_pass false and the 36 annotated rows plainly; the card is what a consumer reads first",
+  "5. make test (283+ tests) and re-check that data/v2.0.1 and data/v2.0.2 are byte-identical (git status must show no change under those directories)",
+  "6. commit data/v2.0.3 + the gate + the docs as one change, so the gate and the version it judges cannot drift apart"
+ ]
 }

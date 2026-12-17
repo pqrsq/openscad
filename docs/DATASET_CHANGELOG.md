@@ -1,9 +1,15 @@
 # Dataset changelog
 
 
-## v2.0.3 — PROPOSED, NOT PUBLISHED: G4 stops passing the 36 rows it never tested
+## v2.0.3 — APPROVED, NOT YET PUBLISHED: G4 stops passing the 36 rows it never tested
 
-**Status: proposal only.** `data/v2.0.3` does not exist in the tree; v2.0.1 and v2.0.2 are untouched.
+**Status: approved by the owner (2026-12-12) — annotate, do not quarantine — and not yet
+published.** `data/v2.0.3` does not exist in the tree; v2.0.1 and v2.0.2 are untouched.  The
+publication procedure is the six-step checklist in `reports/gate_changes/v2.0.3_proposal.json`.
+
+When it is published, the headline is `all_pass: false`: 36 rows violate a clause the gate now
+checks, the failure set is fully explained by the annotation, and that is stated plainly here and in
+`docs/DATASET_CARD.md` rather than hidden behind a green board.
 The numbers come from a scratch build over v2.0.2's inputs (`build/v2.0.3-repro`, untracked); the
 full record, options and costs are in `reports/gate_changes/v2.0.3_proposal.json`.
 
