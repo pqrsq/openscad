@@ -1,0 +1,117 @@
+{
+ "version": "2.0.3",
+ "status": "PROPOSED - not published.  v2.0.1 and v2.0.2 stay immutable; this file records what a v2.0.3 would change and what it would cost.",
+ "why": "v2.0.2's G4 gate is PASS with 8,191 PASS / 324 SKIP / 0 FAIL.  Two blind spots in that gate let 36 rows through: 30 hex nuts whose across-flats contradicts ISO 4032 (the check bailed whenever `nutwidth` was present, recording `no_analytic_expectation`), and 6 gears whose bore leaves less than half a module of rim (no check related shaft_diam to the root circle).  Both checks are now implemented against the pinned BOSL2 tables, so the same rows are re-judged and 36 of them FAIL.  A published gate result may not be edited in place, so the change is proposed as a new version.",
+ "measured_here": {
+  "built_from": "data/v2.0.2 inputs, scratch tree build/v2.0.3-repro (untracked)",
+  "rows": 3755,
+  "dataset_sha256": "30d536b2ca4595171cfb179d04c3fc7d3fb6e0c2638cd220dbfa77bb358956fe",
+  "gates": {
+   "G1_schema_validity": "PASS",
+   "G2_compile": "PASS",
+   "G3_geometry": "PASS",
+   "G4_param_checks": "FAIL",
+   "G5_no_duplicates": "PASS",
+   "G6_no_leakage": "PASS",
+   "G7_test_frozen": "PASS",
+   "G8_provenance": "PASS",
+   "G10_native_coverage": "PASS"
+  },
+  "all_pass": false,
+  "G4": {
+   "before": {
+    "SKIP": 324,
+    "PASS": 8191,
+    "FAIL": 0,
+    "checks_total": 8515
+   },
+   "after": {
+    "SKIP": 286,
+    "PASS": 9187,
+    "FAIL": 36,
+    "checks_total": 9509
+   },
+   "delta_explained": {
+    "gear_rim_after_bore_added": 956,
+    "nut_across_flats_requested_added": 38,
+    "nut_nutwidth_vs_iso4032_added": 38,
+    "nut_no_analytic_expectation_removed": 38,
+    "checks_added_total": 994,
+    "pass_added": 996,
+    "fail_added": 36,
+    "skip_removed": 38,
+    "rows_with_changed_param_checks": 994,
+    "note": "956 - 6 (rim FAILs) + (76 - 30) nut checks that now pass = 996; SKIP falls by exactly the 38 nut rows that no longer bail."
+   },
+   "failing_rows": [
+    "main:0071",
+    "main:0156",
+    "main:0163",
+    "main:0398",
+    "main:0496",
+    "main:0539",
+    "main:0607",
+    "main:0706",
+    "main:0710",
+    "main:0975",
+    "main:0993",
+    "main:1739",
+    "main:1784",
+    "main:1873",
+    "main:2274",
+    "main:2388",
+    "main:3317",
+    "newnut:0114",
+    "newnut:0120",
+    "newnut:0122",
+    "newnut:0123",
+    "newnut:0124",
+    "newnut:0127",
+    "newnut:0129",
+    "newnut:0133",
+    "newnut:0140",
+    "newnut:0142",
+    "newnut:0144",
+    "newnut:0146",
+    "newnut:0149",
+    "newnut:0152",
+    "newnut:0153",
+    "newnut:0155",
+    "newnut:0179",
+    "newnut:0183",
+    "newnut:0184"
+   ]
+  }
+ },
+ "cross_check_assembler": {
+  "assembler_invalid_or_refused": 36,
+  "symmetric_difference_with_G4": [],
+  "fixtures": "prototypes/assembler/fixtures/standards_conflicts.json",
+  "claim": "the analytic gate and the deterministic assembler now name the same 36 rows; neither is computed from the other."
+ },
+ "proposed_changes": [
+  "rows: byte-identical to v2.0.2 apart from validation.param_checks on the 994 rows above (no prompt, code, param, split or group changes)",
+  "G4_param_checks: status FAIL, rows_with_failure 36, the evidence this scratch build produced",
+  "new gate G11_declared_conflicts: PASS iff the G4 failure set equals the 36 ids in prototypes/assembler/fixtures/standards_conflicts.json (every failure explained by a named clause with magnitudes) and each annotation carries clause/expected/requested/unit/source",
+  "gates.all_pass: false - a version may not claim all-pass while a gate fails",
+  "DATASET_CHANGELOG: an entry that states the two blind spots, the 36 rows, and that the previous PASS was wrong rather than that the rows changed"
+ ],
+ "options_considered": [
+  {
+   "option": "publish v2.0.3 with G4 FAIL + G11 PASS (recommended)",
+   "effect": "the dataset tells the truth: 36 rows violate a declared clause, the failure set is fully explained and machine-checkable, and the geometry numbers already published for v2.0.2 remain valid as geometry measurements.",
+   "cost": "a version whose headline gate is red; consumers that require all_pass will refuse it, which is the intended signal."
+  },
+  {
+   "option": "quarantine the 36 rows",
+   "effect": "all gates green.",
+   "cost": "rejected: the rows are buildable OpenSCAD that renders to valid geometry and the gold code is correct - the label 'standard' is what is wrong.  Moving them hides a true finding."
+  },
+  {
+   "option": "leave G4 as it was and only document the blind spots",
+   "effect": "no new version needed.",
+   "cost": "rejected: a gate that reports PASS on rows that FAIL its own declared clause is a measurement that lies, and v2.0.2's PASS would remain the published record."
+  }
+ ],
+ "owner_decides": "publish v2.0.3 as proposed, or state a different disposition for the 36 rows.  Nothing was published; data/v2.0.3 does not exist in this tree."
+}

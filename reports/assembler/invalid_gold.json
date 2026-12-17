@@ -88,6 +88,17 @@
      "rim_left_mm": 1.412,
      "minimum_rim_mm": 1.515
     },
+    "standards_conflicts": [
+     {
+      "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+      "expected": 1.515,
+      "requested": 1.4125,
+      "unit": "mm",
+      "deviation": -0.1025,
+      "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+      "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -176,6 +187,17 @@
      "rim_left_mm": 0.085,
      "minimum_rim_mm": 0.5
     },
+    "standards_conflicts": [
+     {
+      "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+      "expected": 0.5,
+      "requested": 0.085,
+      "unit": "mm",
+      "deviation": -0.415,
+      "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+      "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -264,6 +286,17 @@
      "rim_left_mm": 1.412,
      "minimum_rim_mm": 1.515
     },
+    "standards_conflicts": [
+     {
+      "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+      "expected": 1.515,
+      "requested": 1.4125,
+      "unit": "mm",
+      "deviation": -0.1025,
+      "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+      "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -352,6 +385,17 @@
      "rim_left_mm": 0.875,
      "minimum_rim_mm": 1.25
     },
+    "standards_conflicts": [
+     {
+      "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+      "expected": 1.25,
+      "requested": 0.875,
+      "unit": "mm",
+      "deviation": -0.375,
+      "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+      "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -440,6 +484,17 @@
      "rim_left_mm": 0.085,
      "minimum_rim_mm": 0.5
     },
+    "standards_conflicts": [
+     {
+      "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+      "expected": 0.5,
+      "requested": 0.085,
+      "unit": "mm",
+      "deviation": -0.415,
+      "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+      "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -528,6 +583,17 @@
      "rim_left_mm": 0.875,
      "minimum_rim_mm": 1.25
     },
+    "standards_conflicts": [
+     {
+      "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+      "expected": 1.25,
+      "requested": 0.875,
+      "unit": "mm",
+      "deviation": -0.375,
+      "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+      "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -607,6 +673,17 @@
      "deviation_mm": 6.0,
      "deviation_pct": 60.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 16.0,
+      "unit": "mm",
+      "deviation": 6.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -679,6 +756,17 @@
      "deviation_mm": 5.0,
      "deviation_pct": 71.4
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 7.0,
+      "requested": 12.0,
+      "unit": "mm",
+      "deviation": 5.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -751,6 +839,17 @@
      "deviation_mm": 6.0,
      "deviation_pct": 75.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 8.0,
+      "requested": 14.0,
+      "unit": "mm",
+      "deviation": 6.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -823,6 +922,17 @@
      "deviation_mm": 7.0,
      "deviation_pct": 53.8
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 13.0,
+      "requested": 20.0,
+      "unit": "mm",
+      "deviation": 7.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -895,6 +1005,17 @@
      "deviation_mm": 5.0,
      "deviation_pct": 71.4
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 7.0,
+      "requested": 12.0,
+      "unit": "mm",
+      "deviation": 5.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -967,6 +1088,17 @@
      "deviation_mm": 6.0,
      "deviation_pct": 75.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 8.0,
+      "requested": 14.0,
+      "unit": "mm",
+      "deviation": 6.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1044,6 +1176,17 @@
      "deviation_mm": 6.0,
      "deviation_pct": 60.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 16.0,
+      "unit": "mm",
+      "deviation": 6.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1116,6 +1259,17 @@
      "deviation_mm": 6.0,
      "deviation_pct": 60.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 16.0,
+      "unit": "mm",
+      "deviation": 6.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1190,6 +1344,17 @@
      "deviation_mm": 5.0,
      "deviation_pct": 71.4
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 7.0,
+      "requested": 12.0,
+      "unit": "mm",
+      "deviation": 5.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1262,6 +1427,17 @@
      "deviation_mm": 6.0,
      "deviation_pct": 60.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 16.0,
+      "unit": "mm",
+      "deviation": 6.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1334,6 +1510,17 @@
      "deviation_mm": 7.0,
      "deviation_pct": 53.8
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 13.0,
+      "requested": 20.0,
+      "unit": "mm",
+      "deviation": 7.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1407,6 +1594,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 5.6
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 18.0,
+      "requested": 19.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1479,6 +1677,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 20.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 5.0,
+      "requested": 6.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1551,6 +1760,17 @@
      "deviation_mm": 4.4,
      "deviation_pct": 27.5
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 16.0,
+      "requested": 20.4,
+      "unit": "mm",
+      "deviation": 4.4,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1624,6 +1844,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 6.2
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 16.0,
+      "requested": 17.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1696,6 +1927,17 @@
      "deviation_mm": 1.6,
      "deviation_pct": 20.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 8.0,
+      "requested": 9.6,
+      "unit": "mm",
+      "deviation": 1.6,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1768,6 +2010,17 @@
      "deviation_mm": 2.0,
      "deviation_pct": 20.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 12.0,
+      "unit": "mm",
+      "deviation": 2.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1841,6 +2094,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 7.7
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 13.0,
+      "requested": 14.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1914,6 +2178,17 @@
      "deviation_mm": 2.0,
      "deviation_pct": 28.6
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 7.0,
+      "requested": 9.0,
+      "unit": "mm",
+      "deviation": 2.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -1987,6 +2262,17 @@
      "deviation_mm": 2.0,
      "deviation_pct": 12.5
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 16.0,
+      "requested": 18.0,
+      "unit": "mm",
+      "deviation": 2.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2060,6 +2346,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 10.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 11.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2133,6 +2430,17 @@
      "deviation_mm": 1.6,
      "deviation_pct": 20.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 8.0,
+      "requested": 9.6,
+      "unit": "mm",
+      "deviation": 1.6,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2205,6 +2513,17 @@
      "deviation_mm": 2.0,
      "deviation_pct": 40.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 5.0,
+      "requested": 7.0,
+      "unit": "mm",
+      "deviation": 2.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2278,6 +2597,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 12.5
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 8.0,
+      "requested": 9.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2355,6 +2685,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 18.2
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 5.5,
+      "requested": 6.5,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2432,6 +2773,17 @@
      "deviation_mm": 2.0,
      "deviation_pct": 36.4
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 5.5,
+      "requested": 7.5,
+      "unit": "mm",
+      "deviation": 2.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2509,6 +2861,17 @@
      "deviation_mm": 2.0,
      "deviation_pct": 12.5
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 16.0,
+      "requested": 18.0,
+      "unit": "mm",
+      "deviation": 2.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2586,6 +2949,17 @@
      "deviation_mm": 2.0,
      "deviation_pct": 20.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 12.0,
+      "unit": "mm",
+      "deviation": 2.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2663,6 +3037,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 12.5
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 8.0,
+      "requested": 9.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {
@@ -2740,6 +3125,17 @@
      "deviation_mm": 1.0,
      "deviation_pct": 10.0
     },
+    "standards_conflicts": [
+     {
+      "clause": "ISO 4032 — width across flats for metric hex nuts",
+      "expected": 10.0,
+      "requested": 11.0,
+      "unit": "mm",
+      "deviation": 1.0,
+      "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+      "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+     }
+    ],
     "permissive_policy": {
      "outcome": "MATCH",
      "comparison": {

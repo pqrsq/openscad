@@ -201,6 +201,21 @@ The last command re-judges those rows from the native geometry (`.stl` measureme
 renderer), marks their `render.toolchain` as `native`, and rewrites `summary.json`. Every other row is
 unchanged: `--resume` reuses the renders and the cached measurements.
 
+Two things to know before you spend your morning on it:
+
+* **The seam is tested; the numbers are not.** `prototypes/assembler/tests/test_ceiling_native_seam.py`
+  asserts the whole contract offline — that `--export-unrendered` writes
+  `{"id": "asm_<spec_key>", "id_kind": "uid", "code": …}`, that `native_retest.py --programs` keeps
+  that id and that inline code (so the sweep cannot pick up a different program), and that
+  `--native-results` keys by the same id and judges a native row with the *same* tolerances, dropping
+  `CRASHED`/`TIMEOUT`/geometry-less rows rather than counting them as matches. What is *not* tested
+  is that your binary produces those numbers.
+* **~98.7 % is arithmetic, not a measurement.** 2,711 matched + 236 equivalence = 2,947/2,985. It is
+  what the ceiling becomes **if** all 236 native renders reproduce gold; the reportable number is
+  whatever the third command prints. Do not paste the expected one.
+* Run the three commands unchanged in the same shell; `--export-unrendered` is written from the
+  render pass, so it must run *after* a `--resume` that has already tried the local renderer.
+
 ## 7. Prove v2.0.0 is untouched
 
 ```powershell
@@ -311,6 +326,41 @@ first shares prompt skeletons with train by design, the second shares none.
 | `model ... is not pulled` | wrong tag | `ollama list`, use the exact name shown |
 | `RUNTIME LOCK FAILED` | someone edited `RUNTIME_LOCK` | revert; a baseline at temperature 1.5 is not a baseline |
 | `leakage guard failed` | an example shares a test program/twin/instantiation | do not weaken the guard — fix the example pool |
+
+## 9.5 B3 extraction (NL → JSON spec → assembler), smoke first
+
+B3 does not ask the model for OpenSCAD. It asks for one JSON object against `spec_schema.json`
+(~50-100 tokens, no BOSL2 retrieval); the deterministic assembler turns that into a program, and the
+same geometry comparison judges it. It is cheaper than B0/B1 and splits the question in two:
+
+    end_to_end = coverage x accuracy x chain
+
+*coverage* and *chain* are measured **without a model** (`--client oracle`), so run the oracle arm
+first — it is the denominator a model run is divided by, and it proves the pipeline on your machine
+before a token is spent.
+
+```powershell
+# 0. no model needed, ~2 min: frozen splits, leakage guard, lock, spec -> render -> geometry
+python prototypes/assembler/extraction.py preflight
+python prototypes/assembler/extraction.py smoke --client oracle --outdir reports\extraction\smoke-oracle
+
+# 1. the 10-case smoke with a model. Then STOP and read it; a scope is proposed, not assumed.
+python prototypes/assembler/extraction.py smoke --client ollama --model qwen2.5:7b-instruct-q4_K_M `
+    --outdir reports\extraction\smoke-owner
+
+# 2. only after the smoke is read and a scope approved.  The selector alternates FA/EN and stops
+#    at the quota, so if a split runs out you get fewer than 150 -- the summary reports what it ran:
+python prototypes/assembler/extraction.py smoke --client ollama --model qwen2.5:7b-instruct-q4_K_M `
+    --per-family 25 --outdir reports\extraction\run1      # up to 150 cases (25 x 3 x 2); fewer
+```
+
+`summary.json` carries `extraction` (spec exact match, field-level accuracy, `model_measurement`),
+`assembler` (UNSUPPORTED rate, render success, geometry match), `decomposition`
+(coverage x accuracy x chain, each with its own `n`), `strata` (split, language, family, track — never
+averaged), and `timings_ms` with **`prompt_eval` and `eval` separately** (Ollama's own phase
+timings) beside the guard/assemble/render costs. Without a model those two are `null` and
+`accuracy` is `null`: a coverage number is not extraction accuracy, and the summary says so in
+`extraction.note` rather than leaving it to the reader.
 
 ## What a program that *still* has no kernel verdict looks like
 

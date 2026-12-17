@@ -117,9 +117,45 @@ def param_checks(row: dict) -> list[dict]:
             checks.append(_chk("pitch_diameter", abs(p["pitch_diameter"] - p["teeth"] * p["module"]) < 1e-9,
                                p["teeth"] * p["module"], p.get("pitch_diameter")))
         checks.append(_chk("volume_positive", vol > 0, None, vol))
-    elif fam == "Nut" and p.get("spec") in AF_ISO4032 and p.get("shape", "hex") == "hex" and not p.get("nutwidth"):
+        # A bore that reaches the root circle removes the teeth the program asked for, and until
+        # v2.0.3 nothing in G4 related `shaft_diam` to the root radius: six gold rows were bored to
+        # within a few tenths of a millimetre of the root circle and passed every check (round 13,
+        # `reports/assembler/invalid_gold.json`).  Root radius = m*(z/2 - 1.25), BOSL2's dedendum.
+        # The bore is often not in `params` at all -- only in the code (6 of the 930 gears that have
+        # one, including every row in the round-13 report), so the check reads the code too.
+        bore = p.get("shaft_diam")
+        if bore is None:
+            found = re.search(r"shaft_diam\s*=\s*([0-9]+(?:\.[0-9]+)?)", row["code"])
+            bore = float(found.group(1)) if found else None
+        if bore is not None:
+            m = float(p["module"])
+            root_r = m * (int(p["teeth"]) / 2 - 1.25)
+            rim = root_r - float(bore) / 2
+            min_rim = max(0.5, 0.5 * m)
+            checks.append(_chk("rim_after_bore", rim >= min_rim - 1e-9, f">={min_rim:.3f}", round(rim, 4),
+                               0.5 * m,
+                               "rim between the bore and BOSL2's root radius; half a module is the "
+                               "smallest rim that still carries a tooth root"))
+    elif fam == "Nut" and p.get("spec") in AF_ISO4032 and p.get("shape", "hex") == "hex":
         af = AF_ISO4032[p["spec"]]
-        checks.append(_chk("across_flats_iso4032", _rel(min(bbox[0], bbox[1]), af) <= 0.08, af, min(bbox[0], bbox[1]), 0.08))
+        got = min(bbox[0], bbox[1])
+        if p.get("nutwidth"):
+            # The across-flats check used to bail out whenever `nutwidth` was given, so a hex nut
+            # 60 % wider than ISO 4032 fell through to `no_analytic_expectation` (SKIP) -- a missing
+            # branch, not a missing tolerance.  Both halves are now checked: the render must match
+            # the width the code asked for, and the requested width must be the standard one.
+            nw = float(p["nutwidth"])
+            checks.append(_chk("across_flats_requested", _rel(got, nw) <= 0.08, nw, got, 0.08,
+                               "the rendered across-flats must match the width the code requested"))
+            # 0.05 mm, not the 8 % used for the rendered check: this compares two *documented*
+            # numbers, not a measurement, so a manufacturing band is the wrong tool. 0.05 mm is the
+            # same "is this the standard part?" rule the assembler applies (assembler.py), which
+            # keeps G4 and the assembler from disagreeing about the same 30 rows.
+            checks.append(_chk("nutwidth_vs_iso4032", abs(nw - af) <= 0.05, af, nw, 0.05,
+                               "ISO 4032 across-flats for this thread size: a wider nut is a buildable "
+                               "part, but it is not the standard part the family claims"))
+        else:
+            checks.append(_chk("across_flats_iso4032", _rel(got, af) <= 0.08, af, got, 0.08))
     elif fam == "Screw" and p.get("length"):
         ln = float(p["length"])
         checks.append(_chk("length_band", 0.95 * ln <= bbox[2] <= 2.0 * ln, f"[{0.95*ln:.2f},{2*ln:.2f}]", bbox[2],

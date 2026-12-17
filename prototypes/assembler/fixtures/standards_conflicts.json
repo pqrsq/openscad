@@ -1,0 +1,1054 @@
+{
+ "dataset": "v2.0.1",
+ "n": 36,
+ "note": "rows whose request contradicts a cited standard; kept as fixtures, not deleted",
+ "rows": [
+  {
+   "id": "main:0071",
+   "family": "Gear",
+   "split": "train",
+   "language": "EN",
+   "prompt": "gear teeth=10 mod=3.03 thickness=12.0 shaft=19.9",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3.03, teeth=10, thickness=12.0, shaft_diam=19.9);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "gear",
+    "module": 3.03,
+    "teeth": 10,
+    "thickness": 12.0,
+    "shaft_diam": 19.9
+   },
+   "standards_conflicts": [
+    {
+     "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+     "expected": 1.515,
+     "requested": 1.4125,
+     "unit": "mm",
+     "deviation": -0.1025,
+     "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+     "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0607",
+   "family": "Gear",
+   "split": "train",
+   "language": "EN",
+   "prompt": "gear teeth=14 mod=0.58 thickness=44.8 shaft=6.5",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.58, teeth=14, thickness=44.8, shaft_diam=6.5);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "gear",
+    "module": 0.58,
+    "teeth": 14,
+    "thickness": 44.8,
+    "shaft_diam": 6.5
+   },
+   "standards_conflicts": [
+    {
+     "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+     "expected": 0.5,
+     "requested": 0.085,
+     "unit": "mm",
+     "deviation": -0.415,
+     "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+     "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:1739",
+   "family": "Gear",
+   "split": "train",
+   "language": "FA",
+   "prompt": "چرخ دنده با 10 دندانه، مدول 3.03، ضخامت 12.0 و سوراخ شفت 19.9",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=3.03, teeth=10, thickness=12.0, shaft_diam=19.9);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "gear",
+    "module": 3.03,
+    "teeth": 10,
+    "thickness": 12.0,
+    "shaft_diam": 19.9
+   },
+   "standards_conflicts": [
+    {
+     "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+     "expected": 1.515,
+     "requested": 1.4125,
+     "unit": "mm",
+     "deviation": -0.1025,
+     "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+     "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:1784",
+   "family": "Gear",
+   "split": "train",
+   "language": "FA",
+   "prompt": "چرخ دنده با 8 دندانه، ماژول 2.5، ضخامت 12 میلیمتر و شفت 12 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=8, thickness=12, shaft_diam=12);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "gear",
+    "module": 2.5,
+    "teeth": 8,
+    "thickness": 12.0,
+    "shaft_diam": 12.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+     "expected": 1.25,
+     "requested": 0.875,
+     "unit": "mm",
+     "deviation": -0.375,
+     "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+     "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:1873",
+   "family": "Gear",
+   "split": "train",
+   "language": "FA",
+   "prompt": "چرخ دنده با 14 دندانه، مدول 0.58، ضخامت 44.8 و سوراخ شفت 6.5",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=0.58, teeth=14, thickness=44.8, shaft_diam=6.5);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "gear",
+    "module": 0.58,
+    "teeth": 14,
+    "thickness": 44.8,
+    "shaft_diam": 6.5
+   },
+   "standards_conflicts": [
+    {
+     "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+     "expected": 0.5,
+     "requested": 0.085,
+     "unit": "mm",
+     "deviation": -0.415,
+     "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+     "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:3317",
+   "family": "Gear",
+   "split": "train",
+   "language": "EN",
+   "prompt": "spur gear with 8 teeth, module 2.5, thickness 12mm and 12mm shaft",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/gears.scad>\nspur_gear(mod=2.5, teeth=8, thickness=12, shaft_diam=12);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "gear",
+    "module": 2.5,
+    "teeth": 8,
+    "thickness": 12.0,
+    "shaft_diam": 12.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the root circle (root radius = m·(z/2 − 1.25))",
+     "expected": 1.25,
+     "requested": 0.875,
+     "unit": "mm",
+     "deviation": -0.375,
+     "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+     "consequence": "the bore removes the teeth the program asked for: the part renders, but what it renders is a ring with stubs, not the gear described"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0156",
+   "family": "Nut",
+   "split": "test_ood",
+   "language": "FA",
+   "prompt": "مهره شش‌گوش M6، ضخامت نازک، رزوه ریز، تلرانس 6H با پهنای 16mm",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"fine\",\n    tolerance=\"6H\",\n    nutwidth=16\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "thread": "fine",
+    "tolerance": "6H",
+    "nutwidth": 16.0,
+    "thickness": "thin"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 16.0,
+     "unit": "mm",
+     "deviation": 6.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0163",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌گوش M4 با پهنای 12 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    nutwidth=12\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M4",
+    "shape": "hex",
+    "nutwidth": 12.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 7.0,
+     "requested": 12.0,
+     "unit": "mm",
+     "deviation": 5.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0398",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌گوش M5 با پهنای 14 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=14\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M5",
+    "shape": "hex",
+    "nutwidth": 14.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 8.0,
+     "requested": 14.0,
+     "unit": "mm",
+     "deviation": 6.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0496",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M8 hex nut with 20mm width override",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    nutwidth=20\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M8",
+    "shape": "hex",
+    "nutwidth": 20.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 13.0,
+     "requested": 20.0,
+     "unit": "mm",
+     "deviation": 7.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0539",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M4 hex nut with 12mm width override",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    nutwidth=12\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M4",
+    "shape": "hex",
+    "nutwidth": 12.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 7.0,
+     "requested": 12.0,
+     "unit": "mm",
+     "deviation": 5.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0706",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M5 hex nut with 14mm width override",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=14\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M5",
+    "shape": "hex",
+    "nutwidth": 14.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 8.0,
+     "requested": 14.0,
+     "unit": "mm",
+     "deviation": 6.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0710",
+   "family": "Nut",
+   "split": "test_ood",
+   "language": "EN",
+   "prompt": "M6 hex nut: thin, fine thread, tolerance 6H, nutwidth=16mm",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"fine\",\n    tolerance=\"6H\",\n    nutwidth=16\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "thread": "fine",
+    "tolerance": "6H",
+    "nutwidth": 16.0,
+    "thickness": "thin"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 16.0,
+     "unit": "mm",
+     "deviation": 6.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0975",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌گوش M6 با پهنای 16 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=16\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "nutwidth": 16.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 16.0,
+     "unit": "mm",
+     "deviation": 6.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:0993",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M4 hex nut, 12mm width, fine thread",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thread=\"fine\",\n    nutwidth=12\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M4",
+    "shape": "hex",
+    "thread": "fine",
+    "nutwidth": 12.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 7.0,
+     "requested": 12.0,
+     "unit": "mm",
+     "deviation": 5.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:2274",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M6 hex nut with 16mm width override",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=16\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "nutwidth": 16.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 16.0,
+     "unit": "mm",
+     "deviation": 6.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "main:2388",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌گوش M8 با پهنای 20 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    nutwidth=20\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M8",
+    "shape": "hex",
+    "nutwidth": 20.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 13.0,
+     "requested": 20.0,
+     "unit": "mm",
+     "deviation": 7.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0114",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌گوش M۱۲ با ضخامت نازک، عرض آچارخور ۱۹ میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M12\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    nutwidth=19\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M12",
+    "shape": "hex",
+    "nutwidth": 19.0,
+    "thickness": "thin"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 18.0,
+     "requested": 19.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0120",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش گوش M2.5 عرض آچارخور 6 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    nutwidth=6\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M2.5",
+    "shape": "hex",
+    "nutwidth": 6.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 5.0,
+     "requested": 6.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0122",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش ضلعی M10 عرض آچارخور 20.4 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    nutwidth=20.4\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M10",
+    "shape": "hex",
+    "nutwidth": 20.4
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 16.0,
+     "requested": 20.4,
+     "unit": "mm",
+     "deviation": 4.4,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0123",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M10 hexagonal nut with standard thickness, 17mm width",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=17\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M10",
+    "shape": "hex",
+    "nutwidth": 17.0,
+    "thickness": "normal"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 16.0,
+     "requested": 17.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0124",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش ضلعی M5 پهنای 9.6 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    nutwidth=9.6\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M5",
+    "shape": "hex",
+    "nutwidth": 9.6
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 8.0,
+     "requested": 9.6,
+     "unit": "mm",
+     "deviation": 1.6,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0127",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M6 hex nut with 12mm across flats",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    nutwidth=12\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "nutwidth": 12.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 12.0,
+     "unit": "mm",
+     "deviation": 2.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0129",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M8 hexagonal nut with DIN thickness, 14mm width",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M8\",\n    shape=\"hex\",\n    thickness=\"din\",\n    nutwidth=14\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M8",
+    "shape": "hex",
+    "nutwidth": 14.0,
+    "thickness": "din"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 13.0,
+     "requested": 14.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0133",
+   "family": "Nut",
+   "split": "test_ood",
+   "language": "EN",
+   "prompt": "M4 six sided nut with normal thickness, 9mm across flats",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M4\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=9\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M4",
+    "shape": "hex",
+    "nutwidth": 9.0,
+    "thickness": "normal"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 7.0,
+     "requested": 9.0,
+     "unit": "mm",
+     "deviation": 2.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0140",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش گوش M10 با ضخامت کمتر از استاندارد، عرض آچارخور 18 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    nutwidth=18\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M10",
+    "shape": "hex",
+    "nutwidth": 18.0,
+    "thickness": "undersized"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 16.0,
+     "requested": 18.0,
+     "unit": "mm",
+     "deviation": 2.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0142",
+   "family": "Nut",
+   "split": "test_ood",
+   "language": "FA",
+   "prompt": "مهره شش گوش M6 با ضخامت معمولی، با عرض 11 میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    nutwidth=11\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "nutwidth": 11.0,
+    "thickness": "normal"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 11.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0144",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌ضلعی M۵ زیراندازه، پهنای ۹.۶ میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"undersized\",\n    nutwidth=9.6\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M5",
+    "shape": "hex",
+    "nutwidth": 9.6,
+    "thickness": "undersized"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 8.0,
+     "requested": 9.6,
+     "unit": "mm",
+     "deviation": 1.6,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0146",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش ضلعی M۲.۵ پهنای ۷ میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M2.5\",\n    shape=\"hex\",\n    nutwidth=7\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M2.5",
+    "shape": "hex",
+    "nutwidth": 7.0
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 5.0,
+     "requested": 7.0,
+     "unit": "mm",
+     "deviation": 2.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0149",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M5 hex nut with thin profile, nut width 9mm",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    nutwidth=9\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M5",
+    "shape": "hex",
+    "nutwidth": 9.0,
+    "thickness": "thin"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 8.0,
+     "requested": 9.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0152",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌ضلعی M۳ باریک، بدون رزوه، با تلرانس ۷H، با عرض ۶.۵ میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"thin\",\n    thread=\"none\",\n    tolerance=\"7H\",\n    nutwidth=6.5\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M3",
+    "shape": "hex",
+    "thread": "none",
+    "tolerance": "7H",
+    "nutwidth": 6.5,
+    "thickness": "thin"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 5.5,
+     "requested": 6.5,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0153",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M3 hexagonal nut with standard thickness, plain hole, 6G tolerance, 7.5mm across flats",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M3\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"none\",\n    tolerance=\"6G\",\n    nutwidth=7.5\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M3",
+    "shape": "hex",
+    "thread": "none",
+    "tolerance": "6G",
+    "nutwidth": 7.5,
+    "thickness": "normal"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 5.5,
+     "requested": 7.5,
+     "unit": "mm",
+     "deviation": 2.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0155",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M10 hex nut with normal thickness, coarse threaded, 6H tolerance, nut width 18mm",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M10\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"coarse\",\n    tolerance=\"6H\",\n    nutwidth=18\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M10",
+    "shape": "hex",
+    "thread": "coarse",
+    "tolerance": "6H",
+    "nutwidth": 18.0,
+    "thickness": "normal"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 16.0,
+     "requested": 18.0,
+     "unit": "mm",
+     "deviation": 2.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0179",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M6 hex nut with DIN thickness, fine threaded, 6H tolerance, nut width 12mm",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    thread=\"fine\",\n    tolerance=\"6H\",\n    nutwidth=12\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "thread": "fine",
+    "tolerance": "6H",
+    "nutwidth": 12.0,
+    "thickness": "din"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 12.0,
+     "unit": "mm",
+     "deviation": 2.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0183",
+   "family": "Nut",
+   "split": "train",
+   "language": "EN",
+   "prompt": "M5 six sided nut with normal thickness, fine threaded, 6G tolerance, 9mm width",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M5\",\n    shape=\"hex\",\n    thickness=\"normal\",\n    thread=\"fine\",\n    tolerance=\"6G\",\n    nutwidth=9\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M5",
+    "shape": "hex",
+    "thread": "fine",
+    "tolerance": "6G",
+    "nutwidth": 9.0,
+    "thickness": "normal"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 8.0,
+     "requested": 9.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  },
+  {
+   "id": "newnut:0184",
+   "family": "Nut",
+   "split": "train",
+   "language": "FA",
+   "prompt": "مهره شش‌ضلعی M۶ با ضخامت استاندارد DIN، با رزوه درشت، با تلرانس ۶G، عرض آچارخور ۱۱ میلیمتر",
+   "code": "include <BOSL2/std.scad>\ninclude <BOSL2/screws.scad>\nnut(\n    spec=\"M6\",\n    shape=\"hex\",\n    thickness=\"din\",\n    thread=\"coarse\",\n    tolerance=\"6G\",\n    nutwidth=11\n);",
+   "spec": {
+    "spec_version": "assembler/2",
+    "family": "nut",
+    "spec": "M6",
+    "shape": "hex",
+    "thread": "coarse",
+    "tolerance": "6G",
+    "nutwidth": 11.0,
+    "thickness": "din"
+   },
+   "standards_conflicts": [
+    {
+     "clause": "ISO 4032 — width across flats for metric hex nuts",
+     "expected": 10.0,
+     "requested": 11.0,
+     "unit": "mm",
+     "deviation": 1.0,
+     "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+     "consequence": "the nut is buildable and prompt-faithful, but it is not the standard part the family claims; a 60 % wider across-flats changes what tool fits"
+    }
+   ],
+   "policy_default": "refused (strict)",
+   "why_not_a_silent_pass": "the code is prompt-faithful; the part contradicts its standard, and both facts are reported"
+  }
+ ]
+}

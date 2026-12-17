@@ -662,6 +662,24 @@ def main() -> None:
         "rows": triage,
     })
 
+    # Fail closed on any file this build read out of a version directory without the manifest naming
+    # it.  Five defects in this project were exactly that, the last one silently dropping 236 rows
+    # from a published corpus; a hand-kept list of inputs is a list that goes stale.
+    undeclared = V.undeclared_inputs(DATA)
+    if undeclared:
+        published = V.manifest_status(DATA / "manifest.sha256") == "published"
+        detail = "\n".join(f"  {u['path']}  (version-relative: {u['relative']})" for u in undeclared)
+        if published:
+            # a published version is immutable: its bytes cannot be fixed, so the finding is stated
+            # in the summary and on stdout rather than turned into a failure of a reproduction
+            print(f"UNDECLARED INPUTS in published {DATA.name} (cannot be fixed without a new version):\n{detail}")
+        else:
+            raise SystemExit(
+                f"UNDECLARED INPUT(S): this build read files that {DATA.name}/manifest.sha256 does not "
+                f"name, so their bytes are not pinned and the corpus could change under it:\n{detail}\n"
+                f"  Fix: add each to V.MANIFEST_INPUTS (version-scoped) so it is staged byte-exact and "
+                f"hashed, or stop reading it.")
+
     summary = {
         "version": V.VERSION,
         # Which machine produced these bytes.  Analytic expectations are computed with the platform's
@@ -695,6 +713,7 @@ def main() -> None:
         "included_by_backend": dict(Counter(r["validation"]["backend"] for r in included)),
         "unique_programs_included": len({r["groups"]["program_uid"] for r in included}),
         "fixes_applied": 0,
+        "undeclared_inputs": undeclared,
     }
     V.write_json(DATA / "build_summary.json", summary, indent=2)
     print(json.dumps(summary, indent=2, ensure_ascii=False))

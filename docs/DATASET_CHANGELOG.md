@@ -1,5 +1,38 @@
 # Dataset changelog
 
+
+## v2.0.3 — PROPOSED, NOT PUBLISHED: G4 stops passing the 36 rows it never tested
+
+**Status: proposal only.** `data/v2.0.3` does not exist in the tree; v2.0.1 and v2.0.2 are untouched.
+The numbers come from a scratch build over v2.0.2's inputs (`build/v2.0.3-repro`, untracked); the
+full record, options and costs are in `reports/gate_changes/v2.0.3_proposal.json`.
+
+v2.0.2 published `G4_param_checks: PASS` with 8,191 PASS, 324 SKIP and **0 FAIL**. Two blind spots
+made that statement wrong rather than conservative:
+
+* the nut branch returned `no_analytic_expectation` as soon as a `nutwidth` was present, so 38 nut
+  rows were never compared with ISO 4032's width across flats;
+* nothing related a gear's `shaft_diam` to its root circle, so a bore that removes the rim passed.
+
+Both checks now exist (`nutwidth_vs_iso4032`, `|Δ| ≤ 0.05 mm`; `rim_after_bore`, at least half a
+module of rim inside `m·(z/2 − 1.25)`), and the same rows re-judge as:
+
+| | SKIP | PASS | FAIL | checks |
+|---|---|---|---|---|
+| v2.0.2 | 324 | 8,191 | 0 | 8,515 |
+| proposed v2.0.3 | 286 | 9,187 | **36** | 9,509 |
+
+Nothing in the corpus changed: the 3,755 rows are byte-identical except `validation.param_checks`
+on 994 of them (956 gears gain the rim check; 38 nuts swap one SKIP for two real checks). The 36
+failures are exactly the 36 rows the deterministic assembler refuses and exactly the 36 rows named
+in `reports/assembler/invalid_gold.json`.
+
+What publishing would require: `G4_param_checks: FAIL` with the 36 ids, a new
+`G11_declared_conflicts` gate that passes only when that failure set equals the annotated fixtures
+(`prototypes/assembler/fixtures/standards_conflicts.json`), and `all_pass: false`. The alternative —
+quarantining 36 buildable, correctly-rendering programs to keep a green board — is rejected in the
+proposal. **Owner decides.**
+
 ## v2.0.2 — the manifest names what the build reads, and `native_results.jsonl` gains a hash
 
 **Status: built here (Linux, `build_host` recorded in `build_summary.json`), all ten gates PASS,

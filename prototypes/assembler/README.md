@@ -10,7 +10,15 @@ reproduce?** No model runs here. Each gold row's spec is derived from that row's
 python prototypes/assembler/ceiling.py --calibrate 4 --measure-refused     # full run, ~1 h
 python prototypes/assembler/ceiling.py --resume                            # reuse renders, re-measure
 python prototypes/assembler/invalid_report.py                              # the refusal report
+python prototypes/assembler/extraction.py smoke --client oracle            # B3: coverage, no model
+python prototypes/assembler/extraction.py smoke --client ollama --model …   # B3: accuracy, 10 cases
 ```
+
+`extraction.py` is B3: the same assembler, but the spec comes from a prompt instead of the gold code
+(`docs/A3_REPORT.md` §3, `reports/extraction/`). The row-by-row standards conflicts that this
+assembler refuses are also positive fixtures for standards-awareness
+(`fixtures/standards_conflicts.json`), and the three-command native path in `docs/WINDOWS.md` §6c has
+its file contract asserted by `tests/test_ceiling_native_seam.py`.
 
 ## Result — v2.0.1, three families, 2,985 rows, schema v2
 
@@ -66,9 +74,13 @@ matches**, alongside 1,273 mesh-only ones.
   `--native-results` turns them into measurements on a machine with a native OpenSCAD
   (`docs/WINDOWS.md` §6c); the sandbox has none, and the WASM build cannot render them in either
   backend.
-* **The 36 refusals are policy.** They are emitted and measured under `policy="permissive"` and kept
-  out of the ceiling; the reason they matter is the dataset (see `reports/assembler/invalid_gold.json`
-  and `docs/DATASET_CHANGELOG.md`), not the assembler.
+* **The 36 refusals are policy *and* physics.** They are emitted and measured under
+  `policy="permissive"` and kept out of the ceiling; the reason they matter is the dataset (see
+  `reports/assembler/invalid_gold.json`, `reports/gate_changes/v2.0.3_proposal.json` and
+  `docs/DATASET_CHANGELOG.md`), not the assembler. Since A3.1 the dataset's own G4 names the same 36
+  rows, so this is no longer a disagreement between two gates: `standards_conflicts()` annotates each
+  one with `{clause, expected, requested, unit, deviation, source}` on both the refusal and the
+  emission path, and the policy is a proposal for the owner (`docs/A3_REPORT.md` §2), not a default.
 * **One spec, one solid.** Arrangements are excluded, not modelled.
 * **Deduplication**: 2,947 emitted rows share 1,618 distinct programs; each program is rendered once
   and measured once (cached beside the STL), row counts are reported.

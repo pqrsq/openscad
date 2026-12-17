@@ -457,9 +457,17 @@ class OllamaClient:
                 payload = json.loads(r.read().decode())
         except urllib.error.URLError as exc:
             raise SystemExit(f"cannot reach Ollama at {self.host}: {exc}.  Is `ollama serve` running?")
+        # prompt_eval_* and eval_* are Ollama's own phase timings, in ns.  They are recorded
+        # separately because a prompt-side slowdown (long few-shot block) and a decode-side one
+        # (long answer) are different problems, and wall clock cannot tell them apart.
+        def _ms(key):
+            ns = payload.get(key)
+            return None if ns is None else int(ns / 1e6)
         return {"text": (payload.get("message") or {}).get("content", ""),
                 "prompt_tokens": payload.get("prompt_eval_count"),
                 "completion_tokens": payload.get("eval_count"),
+                "prompt_eval_ms": _ms("prompt_eval_duration"),
+                "eval_ms": _ms("eval_duration"),
                 "wall_ms": int((time.monotonic() - t0) * 1000),
                 "done_reason": payload.get("done_reason")}
 

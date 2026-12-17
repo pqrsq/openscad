@@ -301,6 +301,55 @@ def validate(spec: dict, policy: str = POLICY_STRICT) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------
+# standards conflicts -- what the request asks for that the standard does not allow
+# ---------------------------------------------------------------------------------------------
+def standards_conflicts(spec: dict) -> list[dict]:
+    """Every place where a *valid, prompt-faithful* request contradicts its cited standard.
+
+    This is deliberately separate from `problems`.  The corpus contains 30 hex nuts whose
+    across-flats is not ISO 4032 and 6 gears whose bore leaves almost no rim; the code asks for
+    exactly what the prompt says, so refusing the row and saying nothing else loses information the
+    user needs.  Each item names the clause, the standard value, the requested value and the
+    consequence, so a caller can follow the user *and* warn.  It is computed for every spec, and it
+    is always reported -- the policy decides only whether the refusal stands.
+    """
+    out: list[dict] = []
+    fam = spec.get("family")
+    if fam == "nut" and spec.get("shape", "hex") == "hex" and "nutwidth" in spec:
+        row = tables().nut(spec["spec"]) or {}
+        iso = row.get("width")
+        try:
+            requested = float(spec["nutwidth"])
+        except (TypeError, ValueError):
+            requested = None
+        if iso is not None and requested is not None and abs(requested - iso) > 0.05:
+            out.append({
+                "clause": "ISO 4032 — width across flats for metric hex nuts",
+                "expected": iso, "requested": requested, "unit": "mm",
+                "deviation": round(requested - iso, 4),
+                "source": "third_party/BOSL2/screws.scad ISO_table (pinned)",
+                "consequence": "the nut is buildable and prompt-faithful, but it is not the standard "
+                               "part the family claims; a 60 % wider across-flats changes what tool fits",
+            })
+    if fam == "gear" and "shaft_diam" in spec:
+        m, z = float(spec["module"]), int(spec["teeth"])
+        root_r = m * (z / 2 - DEDENDUM_MODULES)
+        rim = root_r - float(spec["shaft_diam"]) / 2
+        min_rim = max(0.5, 0.5 * m)
+        if rim < min_rim - 1e-9:
+            out.append({
+                "clause": "BOSL2 spur-gear geometry — a rim must remain between the bore and the "
+                          "root circle (root radius = m·(z/2 − 1.25))",
+                "expected": round(min_rim, 4), "requested": round(rim, 4), "unit": "mm",
+                "deviation": round(rim - min_rim, 4),
+                "source": "third_party/BOSL2/gears.scad spur_gear() (pinned)",
+                "consequence": "the bore removes the teeth the program asked for: the part renders, "
+                               "but what it renders is a ring with stubs, not the gear described",
+            })
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
 # emission
 # ---------------------------------------------------------------------------------------------
 def emit(spec: dict, policy: str = POLICY_STRICT) -> str:
@@ -427,9 +476,11 @@ def assemble(spec: dict, policy: str = POLICY_STRICT) -> dict:
     if check["verdict"] != EMITTED:
         return {"verdict": check["verdict"], "code": None, "expectations": None,
                 "problems": check["problems"], "notes": check.get("notes", []),
+                "standards_conflicts": standards_conflicts(spec),
                 "spec_version": SPEC_VERSION, "policy": policy}
     return {"verdict": EMITTED, "code": emit(spec, policy=policy),
             "expectations": expectations(spec), "problems": [], "notes": check.get("notes", []),
+            "standards_conflicts": standards_conflicts(spec),
             "spec_version": SPEC_VERSION, "policy": policy}
 
 

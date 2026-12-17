@@ -37,8 +37,15 @@ def dataset_rows() -> dict[str, dict]:
                                  if l.strip())}
 
 
+def cases_path() -> Path:
+    """The run's own output, or the committed copy in reports/ (out/ is regenerated, not tracked)."""
+    return OUT / "cases.jsonl" if (OUT / "cases.jsonl").exists() \
+        else REPO / "reports" / "assembler" / "ceiling_cases.jsonl"
+
+
 def refused_by_id() -> dict[str, dict]:
-    path = OUT / "refused.json"
+    path = OUT / "refused.json" if (OUT / "refused.json").exists() \
+        else REPO / "reports" / "assembler" / "refused.json"
     if not path.exists():
         return {}
     out = {}
@@ -78,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     rows = dataset_rows()
-    cases = [json.loads(l) for l in (OUT / "cases.jsonl").read_text(encoding="utf-8").splitlines()
+    cases = [json.loads(l) for l in cases_path().read_text(encoding="utf-8").splitlines()
              if l.strip()]
     refused = refused_by_id()
 
@@ -101,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
                            if any(c["status"] == "SKIP" for c in g4)
                            else "PASS: no G4 check relates the bore to the root circle"),
             "clause": clause,
+            "standards_conflicts": A.standards_conflicts(rec["spec"]),
         }
         if rec["id"] in refused:
             r = refused[rec["id"]]
@@ -143,10 +151,34 @@ def main(argv: list[str] | None = None) -> int:
         },
         "detail": by_code,
     }
+    # positive fixtures: the same rows, ready to be used as standards-awareness examples rather
+    # than as silent passes.  One record per row, with the clause, the two numbers and the prompt.
+    fixtures = []
+    for code_rows in by_code.values():
+        for e in code_rows:
+            row = rows[e["id"]]
+            fixtures.append({"id": e["id"], "family": e["family"], "split": e["split"],
+                             "language": e["language"], "prompt": row["prompt"],
+                             "code": e["code"], "spec": e["spec"],
+                             "standards_conflicts": e["standards_conflicts"],
+                             "policy_default": "refused (strict)",
+                             "why_not_a_silent_pass": "the code is prompt-faithful; the part "
+                                                      "contradicts its standard, and both facts are "
+                                                      "reported"})
+    fixtures_path = REPO / "prototypes" / "assembler" / "fixtures" / "standards_conflicts.json"
+    fixtures_path.parent.mkdir(parents=True, exist_ok=True)
+    fixtures_path.write_text(json.dumps({
+        "dataset": "v2.0.1",
+        "n": len(fixtures),
+        "note": "rows whose request contradicts a cited standard; kept as fixtures, not deleted",
+        "rows": fixtures,
+    }, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("rows", "by_problem", "families")}, indent=1))
+    print(f"fixtures: {len(fixtures)} rows -> prototypes/assembler/fixtures/standards_conflicts.json")
     return 0
 
 

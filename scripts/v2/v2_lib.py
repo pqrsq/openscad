@@ -478,11 +478,62 @@ def posix(path) -> str:
     return str(path).replace("\\", "/")
 
 
+# Every file the pipeline reads goes through the loaders below, so the loaders can say what was
+# read.  Five separate defects in this project have been "the build reads a file it never declared",
+# the last one silently costing 236 rows from a published corpus; a list of inputs that a human
+# maintains is a list that will be wrong.  This one is measured.
+READS: set[Path] = set()
+
+
+def track_read(path: Path) -> None:
+    try:
+        READS.add(Path(path).resolve())
+    except OSError:
+        pass
+
+
 def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
+    track_read(path)
     with open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
+
+
+def load_json(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    track_read(path)
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+# Artefacts the build writes into its own version and may read back (the schema, the gate table,
+# the summary).  They are outputs, not inputs, so they are legitimately absent from the manifest.
+DERIVED_IN_VERSION = ("build_summary.json", "gates.json", "geometry_triage.json", "manifest.sha256",
+                      "native_divergent.jsonl", "schema.json", "split_summary.json",
+                      "transform_log.jsonl")
+
+
+def undeclared_inputs(data: Path | None = None) -> list[dict]:
+    """Files read from a version directory that the version's manifest does not name.
+
+    Version-relative comparison, so a cache seeded from an older version is fine (its name IS in
+    the manifest) while a native-verdict file read out of a sibling version is not.
+    """
+    declared = set(MANIFEST_ENTRIES) | set(DERIVED_IN_VERSION)
+    out = []
+    for path in sorted(READS):
+        try:
+            rel = path.relative_to((REPO / "data").resolve())
+        except ValueError:
+            continue                      # outside data/: pinned repo content, not version content
+        if len(rel.parts) < 2:
+            continue
+        name = "/".join(rel.parts[1:])
+        if name not in declared:
+            out.append({"path": str(path), "version": rel.parts[0], "relative": name})
+    return out
 
 
 def verdicts() -> dict[str, dict]:
